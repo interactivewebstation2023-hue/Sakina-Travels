@@ -364,23 +364,184 @@ function initFAQ() {
 }
 
 /* ---------------------------------------------------------
-   8. INTERACTIVE DESTINATION OVAL SWITCHER
+   8. INTERACTIVE DESTINATION OVALS + HOVER AIRPLANE + MODAL CAROUSEL
 --------------------------------------------------------- */
 function initDestinationOvals() {
+  const wrap = document.getElementById("destOvalsWrap");
+  const plane = document.getElementById("destFlyingPlane");
   const ovals = document.querySelectorAll(".dest-oval");
   const nameEl = document.getElementById("destName");
   const tagEl = document.getElementById("destTag");
   const copyEl = document.getElementById("destCopy");
+
+  const modal = document.getElementById("destModal");
+  const closeBtn = document.getElementById("destModalCloseBtn");
+  const closeBg = document.getElementById("destModalCloseBg");
+  const dmHeroImg = document.getElementById("dmHeroImg");
+  const dmTag = document.getElementById("dmTag");
+  const dmTitle = document.getElementById("dmTitle");
+  const dmCopy = document.getElementById("dmCopy");
+  const dmLink = document.getElementById("dmLink");
+  const dmCityLabel = document.getElementById("dmCityLabel");
+  const dmTrack = document.getElementById("dmCarouselTrack");
+  const dmDots = document.getElementById("dmCarouselDots");
+  const dmPrev = document.getElementById("dmPrev");
+  const dmNext = document.getElementById("dmNext");
+
   if (!ovals.length || !nameEl || !tagEl || !copyEl) return;
 
+  const CITY_DATA = {
+    Dubai: {
+      hero: "/assets/dubai-sunset.png",
+      link: "/activities/",
+      slides: [
+        { img: "/assets/activities/jeep-safari.png", title: "Evening 4×4 Jeep Desert Safari & BBQ", price: "130.00 AED" },
+        { img: "/assets/activities/skydive-palm.png", title: "Skydive Dubai over Palm Jumeirah", price: "2,199.00 AED" },
+        { img: "/assets/activities/burj-khalifa-at-the-top-entry-tickets.jpg", title: "Burj Khalifa At The Top (124th & 125th)", price: "179.00 AED" },
+        { img: "/assets/activities/museum-of-the-future-motf.webp", title: "Museum of the Future Entry & Tour", price: "149.00 AED" },
+        { img: "/assets/activities/inside-burj-al-arab-tour.jpg", title: "Inside Burj Al Arab Guided Tour", price: "249.00 AED" }
+      ]
+    },
+    Japan: {
+      hero: "/assets/cities/japan.png",
+      link: "/packages/japan-package/",
+      slides: [
+        { img: "/assets/cities/japan.png", title: "Kyoto Crimson Pagoda & Heritage Walk", price: "6-Day Package" },
+        { img: "/assets/dubai-night.png", title: "Tokyo Neon Districts & Shibuya Crossing", price: "Halal-Friendly" },
+        { img: "/assets/cities/georgia.png", title: "Mount Fuji Scenic Day Excursion", price: "Guided Tour" }
+      ]
+    },
+    Thailand: {
+      hero: "/assets/cities/thailand.png",
+      link: "/packages/thailand-package/",
+      slides: [
+        { img: "/assets/cities/thailand.png", title: "Phuket & Phi Phi Limestone Lagoons", price: "8-Day Package" },
+        { img: "/assets/cities/bangkok.png", title: "Bangkok Wat Arun & Chao Phraya Cruise", price: "6-Day Package" },
+        { img: "/assets/activities/aquaventure-water-park.jpg", title: "Island Hopping & Snorkeling Cove", price: "Private Boat" }
+      ]
+    },
+    Georgia: {
+      hero: "/assets/cities/georgia.png",
+      link: "/packages/georgia-package/",
+      slides: [
+        { img: "/assets/cities/georgia.png", title: "Tbilisi Old Town & Narikala Fortress", price: "Custom Tour" },
+        { img: "/assets/dubai-editorial-left.png", title: "Bakuriani & Kazbegi Alpine Cable Car", price: "UAE Departure" },
+        { img: "/assets/cities/baku.png", title: "Caucasus Mountain Scenic Pass", price: "Private Guide" }
+      ]
+    },
+    Azerbaijan: {
+      hero: "/assets/cities/baku.png",
+      link: "/packages/baku-package/",
+      slides: [
+        { img: "/assets/cities/baku.png", title: "Baku Flame Towers & Caspian Boulevard", price: "4 Nights" },
+        { img: "/assets/cities/georgia.png", title: "Icherisheher Old City & Maiden Tower", price: "City Tour" },
+        { img: "/assets/dubai-night.png", title: "Shahdag Mountain Day Excursion", price: "Halal Dining" }
+      ]
+    },
+    USA: {
+      hero: "/assets/cities/usa.png",
+      link: "/packages/usa-package/",
+      slides: [
+        { img: "/assets/cities/usa.png", title: "Manhattan Skyline & Brooklyn Bridge", price: "6-Day Tour" },
+        { img: "/assets/dubai-night.png", title: "Times Square & Broadway Lights", price: "City Explorer" },
+        { img: "/assets/activities/dubai-helicopter-services-by-heli-dubai.jpg", title: "Statue of Liberty Harbor Cruise", price: "Included" }
+      ]
+    }
+  };
+
+  let lastPlaneX = 20;
+  function movePlaneTo(target) {
+    if (!wrap || !plane) return;
+    const wRect = wrap.getBoundingClientRect();
+    const tRect = target.getBoundingClientRect();
+    const x = tRect.left - wRect.left + tRect.width / 2 - 22;
+    const y = tRect.top - wRect.top + 16;
+    const angle = x >= lastPlaneX ? 62 : -62;
+    lastPlaneX = x;
+    plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle}deg)`;
+  }
+
+  // Position plane initially on active oval
+  const initActive = document.querySelector(".dest-oval.is-active");
+  if (initActive) setTimeout(() => movePlaneTo(initActive), 120);
+
+  let slideIndex = 0;
+  let slideCount = 0;
+  let autoTimer = null;
+
+  function goToSlide(idx) {
+    if (!dmTrack || slideCount === 0) return;
+    slideIndex = (idx + slideCount) % slideCount;
+    dmTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+    dmDots?.querySelectorAll("button").forEach((d, i) => d.classList.toggle("is-active", i === slideIndex));
+  }
+
+  function startCarousel() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => goToSlide(slideIndex + 1), 2800);
+  }
+
+  function openModal(cityName, tag, copy) {
+    if (!modal) return;
+    const info = CITY_DATA[cityName] || CITY_DATA.Dubai;
+    if (dmHeroImg) dmHeroImg.src = info.hero;
+    if (dmTag) dmTag.textContent = tag;
+    if (dmTitle) dmTitle.textContent = cityName;
+    if (dmCopy) dmCopy.textContent = copy;
+    if (dmLink) dmLink.href = info.link;
+    if (dmCityLabel) dmCityLabel.textContent = cityName;
+
+    if (dmTrack && dmDots) {
+      dmTrack.innerHTML = info.slides
+        .map(
+          (s) => `<div class="dest-slide"><img src="${s.img}" alt="${s.title}" /><div class="dest-slide-caption"><strong>${s.title}</strong><span>${s.price}</span></div></div>`
+        )
+        .join("");
+      slideCount = info.slides.length;
+      dmDots.innerHTML = info.slides
+        .map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" class="${i === 0 ? "is-active" : ""}"></button>`)
+        .join("");
+      dmDots.querySelectorAll("button").forEach((d, i) => d.addEventListener("click", () => { goToSlide(i); startCarousel(); }));
+      goToSlide(0);
+      startCarousel();
+    }
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    clearInterval(autoTimer);
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
   ovals.forEach((btn) => {
-    btn.addEventListener("click", () => {
+    const activate = () => {
       ovals.forEach((o) => o.classList.remove("is-active"));
       btn.classList.add("is-active");
       nameEl.textContent = btn.dataset.name || "";
       tagEl.textContent = btn.dataset.tag || "";
       copyEl.textContent = btn.dataset.copy || "";
+      movePlaneTo(btn);
+    };
+    btn.addEventListener("mouseenter", activate);
+    btn.addEventListener("focus", activate);
+    btn.addEventListener("click", () => {
+      activate();
+      openModal(btn.dataset.name || "Dubai", btn.dataset.tag || "", btn.dataset.copy || "");
     });
+  });
+
+  if (dmPrev) dmPrev.addEventListener("click", () => { goToSlide(slideIndex - 1); startCarousel(); });
+  if (dmNext) dmNext.addEventListener("click", () => { goToSlide(slideIndex + 1); startCarousel(); });
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (closeBg) closeBg.addEventListener("click", closeModal);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal?.classList.contains("is-open")) closeModal();
   });
 }
 
