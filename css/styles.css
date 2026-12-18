@@ -6010,3 +6010,21 @@ img {
     opacity: 0.65;
   }
 }
+/* Live FT Altitude Pill beside Global Scroll Airplane */
+.scroll-flight-ft {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(38, 17, 71, 0.9);
+  border: 1px solid rgba(246, 217, 142, 0.5);
+  color: #f6d98e;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 14px rgba(38, 17, 71, 0.25);
+  pointer-events: none;
+}
