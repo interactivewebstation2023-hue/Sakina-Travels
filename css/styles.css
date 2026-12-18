@@ -5611,3 +5611,102 @@ img {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================================
+   BOARDING PASS BOOKING TICKET (PACKAGES & BOOKING PAGES)
+   ========================================================= */
+.boarding-section {
+  padding: 28px 0 64px;
+}
+
+.boarding-ticket {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 285px 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  filter: drop-shadow(0 24px 48px rgba(38, 17, 71, 0.14));
+}
+
+.boarding-stub {
+  background: linear-gradient(155deg, #e9b96e 0%, #c59b5f 100%);
+  color: var(--brand-deep);
+  padding: 32px 26px;
+  border-right: 3px dashed rgba(38, 17, 71, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.boarding-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.boarding-stub h3 {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.05;
+  margin: 6px 0 0;
+  color: var(--brand-deep);
+}
+
+.boarding-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin: 22px 0;
+  padding: 12px 0;
+  border-top: 1px solid rgba(38, 17, 71, 0.16);
+  border-bottom: 1px solid rgba(38, 17, 71, 0.16);
+}
+
+.boarding-price-note {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.boarding-form {
+  background: #fffdf9;
+  padding: 32px 30px;
+  color: var(--brand-deep);
+}
+
+.boarding-form label {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.boarding-form label:first-child {
+  margin-top: 0;
+}
+
+.boarding-form input {
+  width: 100%;
+  margin-top: 5px;
+  padding: 11px 13px;
+  border: 1px solid rgba(38, 17, 71, 0.18);
+  border-radius: 10px;
+  font: inherit;
+  background: #ffffff;
+}
+
+@media (max-width: 820px) {
+  .boarding-ticket {
+    grid-template-columns: 1fr;
+  }
+  .boarding-stub {
+    border-right: 0;
+    border-bottom: 3px dashed rgba(38, 17, 71, 0.45);
+  }
+}

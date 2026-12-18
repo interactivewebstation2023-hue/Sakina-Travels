@@ -65,21 +65,46 @@
     <iframe class="detail-map" title="Map of New York, USA" loading="lazy" src="https://maps.google.com/maps?q=New York, USA&z=11&output=embed"></iframe>
   </div>
 
-  <aside class="booking-arch" id="book">
-    <div class="booking-price">Option Price<small>Instant UAE Concierge Booking</small></div>
-    <form id="bookingForm" data-price="0.0" data-title="USA Holiday Package from UAE">
-      <label>Your name<input id="bookName" type="text" required placeholder="Full name" /></label>
-      <label>Travel date<input id="bookDate" type="date" required /></label>
-      <div class="booking-two">
-        <label>Adults<input id="bookAdults" type="number" min="1" value="2" /></label>
-        <label>Children<input id="bookChildren" type="number" min="0" value="0" /></label>
-      </div>
-      <div class="booking-total"><span>Total</span><strong id="bookTotal"></strong></div>
-      <button type="submit" class="booking-btn">Send enquiry on WhatsApp</button>
-      <p class="booking-msg" id="bookMsg" role="alert"></p>
-    </form>
+    <aside class="sidebar-cta">
+    <h3>Ready to Fly?</h3>
+    <p>Customised from Dubai &amp; Abu Dhabi with 4★/5★ halal-friendly stays, airport transfers, and visa guidance.</p>
+    <a href="#book" class="btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;">Open Boarding Pass ↓</a>
+    <a href="tel:00971569243872" class="btn-ghost" style="width:100%;justify-content:center;">Call +971 56 924 3872</a>
   </aside>
 </main>
+  <section class="boarding-section" id="book">
+    <div class="container">
+      <div class="boarding-ticket">
+        <div class="boarding-stub">
+          <div>
+            <span class="boarding-kicker">BOARDING PASS</span>
+            <h3>6 DAYS</h3>
+          </div>
+          <div class="boarding-route">
+            <span>UAE</span>
+            <span>✈</span>
+            <span>JFK</span>
+          </div>
+          <div class="boarding-price-note">
+            <strong>Tailored UAE Package</strong><br />
+            Halal-friendly hotels &amp; transfers<br />
+            <small>Instant concierge quote via WhatsApp</small>
+          </div>
+        </div>
+        <form class="boarding-form" id="bookingForm" data-price="0.0" data-title="USA Holiday Package from UAE">
+          <label>Your name<input id="bookName" type="text" required placeholder="Full name" /></label>
+          <label>Travel date<input id="bookDate" type="date" required /></label>
+          <div class="booking-two">
+            <label>Adults<input id="bookAdults" type="number" min="1" value="2" /></label>
+            <label>Children<input id="bookChildren" type="number" min="0" value="0" /></label>
+          </div>
+          <div class="booking-total"><span>Total</span><strong id="bookTotal"></strong></div>
+          <button type="submit" class="booking-btn">Send enquiry on WhatsApp →</button>
+          <p class="booking-msg" id="bookMsg" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
   <div id="global-footer"></div>
   <script src="/js/subpage.js"></script>
   <script src="/js/detail-page.js"></script>
