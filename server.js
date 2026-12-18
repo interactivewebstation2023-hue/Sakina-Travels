@@ -11,10 +11,11 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 4173);
-const DATA_DIR = path.join(ROOT, "data");
-const UPLOAD_DIR = path.join(ROOT, "assets", "uploads");
+const DATA_DIR = IS_VERCEL ? "/tmp/sakina-data" : path.join(ROOT, "data");
+const UPLOAD_DIR = IS_VERCEL ? "/tmp/sakina-uploads" : path.join(ROOT, "assets", "uploads");
 const AUTH_FILE = path.join(DATA_DIR, "admin-auth.json");
 const SUBMISSIONS_FILE = path.join(DATA_DIR, "submissions.json");
 const TRACKING_FILE = path.join(DATA_DIR, "tracking.json");
@@ -75,6 +76,31 @@ function ensureDirs() {
   }
 }
 
+function safeWriteFile(filePath, content) {
+  try {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, content, "utf8");
+    return true;
+  } catch (e) {
+    if (IS_VERCEL) {
+      const rel = path.relative(ROOT, filePath);
+      const tmpTarget = path.join("/tmp/sakina-overrides", rel);
+      fs.mkdirSync(path.dirname(tmpTarget), { recursive: true });
+      fs.writeFileSync(tmpTarget, content, "utf8");
+      return true;
+    }
+    throw e;
+  }
+}
+
+function safeReadFile(filePath) {
+  if (IS_VERCEL) {
+    const rel = path.relative(ROOT, filePath);
+    const tmpTarget = path.join("/tmp/sakina-overrides", rel);
+    if (fs.existsSync(tmpTarget)) return fs.readFileSync(tmpTarget, "utf8");
+  }
+  return fs.readFileSync(filePath, "utf8");
+}
 function readJson(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -656,12 +682,11 @@ function generateSitemapXml() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-ensureDirs();
-
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
+  ensureDirs();
   const urlObj = new URL(req.url, `http://localhost:${PORT}`);
   const pathname = decodeURIComponent(urlObj.pathname);
-  const ip = req.socket.remoteAddress || "local";
+  const ip = (req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "local").split(",")[0].trim();
 
   // Security headers for Admin
   const adminHeaders = (pathname.startsWith("/admin") || pathname.startsWith("/api/admin"))
@@ -676,7 +701,7 @@ const server = http.createServer(async (req, res) => {
 
   // Public Health & Tracking
   if (pathname === "/api/health" && req.method === "GET") {
-    return sendJson(res, 200, { ok: true, status: "online", port: PORT, time: new Date().toISOString() });
+    return sendJson(res, 200, { ok: true, status: "online", env: IS_VERCEL ? "Vercel" : `Port ${PORT}`, port: PORT, time: new Date().toISOString() });
   }
   if (pathname === "/api/tracking" && req.method === "GET") {
     return sendJson(res, 200, readJson(TRACKING_FILE, { headScripts: "", bodyScripts: "" }));
@@ -780,7 +805,7 @@ const server = http.createServer(async (req, res) => {
         const file = resolvePageFile(body.path);
         if (!file) return sendJson(res, 404, { error: "Page not found" }, adminHeaders);
         const updated = updatePageHtml(fs.readFileSync(file, "utf8"), body);
-        fs.writeFileSync(file, updated, "utf8");
+        safeWriteFile(file, updated);
         return sendJson(res, 200, { ok: true }, adminHeaders);
       }
 
@@ -817,7 +842,7 @@ const server = http.createServer(async (req, res) => {
         const gridRe = /(<div\s+class=["']faq-grid["'][^>]*>)([\s\S]*?)(<\/div>\s*<\/div>\s*<\/section>)/i;
         if (gridRe.test(html)) {
           html = html.replace(gridRe, `$1\n${cards}\n        $3`);
-          fs.writeFileSync(file, html, "utf8");
+          safeWriteFile(file, html);
           return sendJson(res, 200, { ok: true }, adminHeaders);
         }
         return sendJson(res, 400, { error: "Selected page does not have a .faq-grid section" }, adminHeaders);
@@ -845,8 +870,7 @@ const server = http.createServer(async (req, res) => {
         const folder = body.type === "activity" ? "activities" : body.type === "package" ? "packages" : "hotels";
         const slug = slugify(body.slug || body.title);
         const dir = path.join(ROOT, folder, slug);
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(dir, "index.html"), buildCatalogItemHtml({ ...body, slug }), "utf8");
+        safeWriteFile(path.join(dir, "index.html"), buildCatalogItemHtml({ ...body, slug }));
         return sendJson(res, 201, { ok: true, url: `/${folder}/${slug}/` }, adminHeaders);
       }
 
@@ -876,8 +900,7 @@ const server = http.createServer(async (req, res) => {
         const body = await readBody(req);
         const slug = slugify(body.slug || body.title);
         const dir = path.join(ROOT, "blog", slug);
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(dir, "index.html"), buildBlogPostHtml({ ...body, slug }), "utf8");
+        safeWriteFile(path.join(dir, "index.html"), buildBlogPostHtml({ ...body, slug }));
 
         // Prepend card to /blog/index.html if not already present
         const blogIdx = path.join(ROOT, "blog", "index.html");
@@ -886,7 +909,7 @@ const server = http.createServer(async (req, res) => {
           if (!bHtml.includes(`/blog/${slug}/`)) {
             const card = `\n        <article class="blog-journal-card" data-cat="${escHtml(body.category || "Travel Guide")}">\n          <div class="blog-journal-media">\n            <img src="${escHtml(body.image || "/assets/dubai-sunset.png")}" alt="${escHtml(body.title)}" loading="lazy" />\n            <span class="blog-cat-badge">${escHtml(body.category || "Travel Guide")}</span>\n          </div>\n          <div class="blog-journal-body">\n            <span class="blog-journal-meta">New • ${escHtml(body.readTime || "4 min read")}</span>\n            <h3>${escHtml(body.title)}</h3>\n            <p>${escHtml(body.metaDesc || body.title)}</p>\n            <a href="/blog/${slug}/" class="card-link">Read Full Article →</a>\n          </div>\n        </article>`;
             bHtml = bHtml.replace('<div class="blog-journal-grid" id="blogJournalGrid">', `<div class="blog-journal-grid" id="blogJournalGrid">${card}`);
-            fs.writeFileSync(blogIdx, bHtml, "utf8");
+            safeWriteFile(blogIdx, bHtml);
           }
         }
         return sendJson(res, 201, { ok: true, url: `/blog/${slug}/` }, adminHeaders);
@@ -902,7 +925,7 @@ const server = http.createServer(async (req, res) => {
           let bHtml = fs.readFileSync(blogIdx, "utf8");
           const cardRe = new RegExp(`\\s*<article[^>]*>[\\s\\S]*?/blog/${safeSlug}/[\\s\\S]*?</article>`, "gi");
           bHtml = bHtml.replace(cardRe, "");
-          fs.writeFileSync(blogIdx, bHtml, "utf8");
+          safeWriteFile(blogIdx, bHtml);
         }
         return sendJson(res, 200, { ok: true }, adminHeaders);
       }
@@ -916,8 +939,8 @@ const server = http.createServer(async (req, res) => {
 
       if (pathname === "/api/admin/partials" && req.method === "POST") {
         const { header, footer } = await readBody(req);
-        if (typeof header === "string") fs.writeFileSync(path.join(ROOT, "partials", "header.html"), header, "utf8");
-        if (typeof footer === "string") fs.writeFileSync(path.join(ROOT, "partials", "footer.html"), footer, "utf8");
+        if (typeof header === "string") safeWriteFile(path.join(ROOT, "partials", "header.html"), header);
+        if (typeof footer === "string") safeWriteFile(path.join(ROOT, "partials", "footer.html"), footer);
         return sendJson(res, 200, { ok: true }, adminHeaders);
       }
 
@@ -929,8 +952,7 @@ const server = http.createServer(async (req, res) => {
         const { jobs } = await readBody(req);
         writeJson(CAREERS_FILE, jobs || []);
         const cDir = path.join(ROOT, "careers");
-        fs.mkdirSync(cDir, { recursive: true });
-        fs.writeFileSync(path.join(cDir, "index.html"), renderCareersHtml(jobs || []), "utf8");
+        safeWriteFile(path.join(cDir, "index.html"), renderCareersHtml(jobs || []));
         return sendJson(res, 200, { ok: true }, adminHeaders);
       }
 
@@ -969,14 +991,14 @@ const server = http.createServer(async (req, res) => {
       if (pathname === "/api/admin/seo-files" && req.method === "POST") {
         const body = await readBody(req);
         if (body.tracking) writeJson(TRACKING_FILE, body.tracking);
-        if (typeof body.robots === "string") fs.writeFileSync(path.join(ROOT, "robots.txt"), body.robots, "utf8");
-        if (typeof body.sitemap === "string") fs.writeFileSync(path.join(ROOT, "sitemap.xml"), body.sitemap, "utf8");
+        if (typeof body.robots === "string") safeWriteFile(path.join(ROOT, "robots.txt"), body.robots);
+        if (typeof body.sitemap === "string") safeWriteFile(path.join(ROOT, "sitemap.xml"), body.sitemap);
         return sendJson(res, 200, { ok: true }, adminHeaders);
       }
 
       if (pathname === "/api/admin/sitemap/generate" && req.method === "POST") {
         const xml = generateSitemapXml();
-        fs.writeFileSync(path.join(ROOT, "sitemap.xml"), xml, "utf8");
+        safeWriteFile(path.join(ROOT, "sitemap.xml"), xml);
         return sendJson(res, 200, { ok: true, sitemap: xml }, adminHeaders);
       }
 
@@ -1001,8 +1023,12 @@ const server = http.createServer(async (req, res) => {
     ...adminHeaders
   });
   fs.createReadStream(filePath).pipe(res);
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`Sakina Travels Secure CMS running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  http.createServer(handleRequest).listen(PORT, () => {
+    console.log(`Sakina Travels Secure CMS running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = handleRequest;

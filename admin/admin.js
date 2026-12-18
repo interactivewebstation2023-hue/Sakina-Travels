@@ -39,7 +39,7 @@
     try {
       const h = await fetch("/api/health").then((r) => r.json());
       dots.forEach((d) => { if (d) { d.className = "status-dot online"; } });
-      texts.forEach((t) => { if (t) t.textContent = `Server Online (Port ${h.port})`; });
+      texts.forEach((t) => { if (t) t.textContent = `Server Online (${h.env || "Port " + h.port})`; });
     } catch {
       dots.forEach((d) => { if (d) { d.className = "status-dot offline"; } });
       texts.forEach((t) => { if (t) t.textContent = "Server Offline — Run npm start"; });
