@@ -4001,3 +4001,17 @@ img {
   transform: translateY(-10px);
   filter: drop-shadow(0 0 12px rgba(246, 217, 142, 0.9));
 }
+
+/* Single-Image Centered Modal Override */
+.dest-modal-dialog {
+  width: min(820px, 94vw);
+  padding: 26px 28px;
+}
+
+.dest-modal-single {
+  display: block;
+}
+
+.dest-slide img {
+  height: 370px;
+}

@@ -448,13 +448,12 @@ function initDestinationOvals() {
   };
 
   let lastPlaneX = 0;
-  let hasTakenOff = false;
 
   function parkPlaneOnRunway() {
     if (!grid || !runway || !plane) return;
     const gRect = grid.getBoundingClientRect();
     const rRect = runway.getBoundingClientRect();
-    const x = rRect.left - gRect.left + 14;
+    const x = rRect.left - gRect.left + 12;
     const y = rRect.top - gRect.top - 4;
     lastPlaneX = x;
     plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(90deg) scale(0.92)`;
@@ -471,22 +470,12 @@ function initDestinationOvals() {
     plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle}deg) scale(1)`;
   }
 
-  // Park plane on runway initially, then take off smoothly on scroll into #destinations
-  setTimeout(parkPlaneOnRunway, 100);
-  const destSection = document.getElementById("destinations");
-  if (destSection) {
-    const takeoffObs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !hasTakenOff) {
-          hasTakenOff = true;
-          const active = document.querySelector(".dest-oval.is-active") || ovals[0];
-          setTimeout(() => movePlaneTo(active), 220);
-          takeoffObs.disconnect();
-        }
-      },
-      { threshold: 0.35 }
-    );
-    takeoffObs.observe(destSection);
+  // Park plane on DXB Runway by default; return to runway when mouse leaves circles
+  setTimeout(parkPlaneOnRunway, 120);
+  window.addEventListener("resize", parkPlaneOnRunway);
+  const ovalsWrap = document.getElementById("destOvalsWrap");
+  if (ovalsWrap) {
+    ovalsWrap.addEventListener("mouseleave", parkPlaneOnRunway);
   }
 
   let slideIndex = 0;
