@@ -15,21 +15,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Category filter buttons (Packages & Activities)
+  // Category filter buttons (Packages, Hotels & Activities) + ?filter= URL param support
   const filterBtns = document.querySelectorAll(".filter-btn");
   const filterItems = document.querySelectorAll("[data-category]");
+  function applyFilter(cat) {
+    filterBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-filter") === cat));
+    filterItems.forEach((item) => {
+      const itemCat = item.getAttribute("data-category");
+      item.style.display = cat === "all" || itemCat === cat ? "" : "none";
+    });
+  }
   if (filterBtns.length && filterItems.length) {
     filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        const cat = btn.getAttribute("data-filter");
-        filterItems.forEach((item) => {
-          const itemCat = item.getAttribute("data-category");
-          item.style.display = cat === "all" || itemCat === cat ? "" : "none";
-        });
-      });
+      btn.addEventListener("click", () => applyFilter(btn.getAttribute("data-filter")));
     });
+    const urlFilter = new URLSearchParams(window.location.search).get("filter");
+    if (urlFilter) applyFilter(urlFilter);
   }
 
   // Contact / Inquiry Form feedback

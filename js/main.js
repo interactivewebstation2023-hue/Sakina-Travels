@@ -367,7 +367,8 @@ function initFAQ() {
    8. INTERACTIVE DESTINATION OVALS + HOVER AIRPLANE + MODAL CAROUSEL
 --------------------------------------------------------- */
 function initDestinationOvals() {
-  const wrap = document.getElementById("destOvalsWrap");
+  const grid = document.getElementById("destDarkGrid");
+  const runway = document.getElementById("destRunway");
   const plane = document.getElementById("destFlyingPlane");
   const ovals = document.querySelectorAll(".dest-oval");
   const nameEl = document.getElementById("destName");
@@ -378,9 +379,6 @@ function initDestinationOvals() {
   const closeBtn = document.getElementById("destModalCloseBtn");
   const closeBg = document.getElementById("destModalCloseBg");
   const dmHeroImg = document.getElementById("dmHeroImg");
-  const dmTag = document.getElementById("dmTag");
-  const dmTitle = document.getElementById("dmTitle");
-  const dmCopy = document.getElementById("dmCopy");
   const dmLink = document.getElementById("dmLink");
   const dmCityLabel = document.getElementById("dmCityLabel");
   const dmTrack = document.getElementById("dmCarouselTrack");
@@ -449,21 +447,47 @@ function initDestinationOvals() {
     }
   };
 
-  let lastPlaneX = 20;
-  function movePlaneTo(target) {
-    if (!wrap || !plane) return;
-    const wRect = wrap.getBoundingClientRect();
-    const tRect = target.getBoundingClientRect();
-    const x = tRect.left - wRect.left + tRect.width / 2 - 22;
-    const y = tRect.top - wRect.top + 16;
-    const angle = x >= lastPlaneX ? 62 : -62;
+  let lastPlaneX = 0;
+  let hasTakenOff = false;
+
+  function parkPlaneOnRunway() {
+    if (!grid || !runway || !plane) return;
+    const gRect = grid.getBoundingClientRect();
+    const rRect = runway.getBoundingClientRect();
+    const x = rRect.left - gRect.left + 14;
+    const y = rRect.top - gRect.top - 4;
     lastPlaneX = x;
-    plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle}deg)`;
+    plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(90deg) scale(0.92)`;
   }
 
-  // Position plane initially on active oval
-  const initActive = document.querySelector(".dest-oval.is-active");
-  if (initActive) setTimeout(() => movePlaneTo(initActive), 120);
+  function movePlaneTo(target) {
+    if (!grid || !plane || !target) return;
+    const gRect = grid.getBoundingClientRect();
+    const tRect = target.getBoundingClientRect();
+    const x = tRect.left - gRect.left + tRect.width / 2 - 22;
+    const y = tRect.top - gRect.top + 14;
+    const angle = x >= lastPlaneX ? 62 : -62;
+    lastPlaneX = x;
+    plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle}deg) scale(1)`;
+  }
+
+  // Park plane on runway initially, then take off smoothly on scroll into #destinations
+  setTimeout(parkPlaneOnRunway, 100);
+  const destSection = document.getElementById("destinations");
+  if (destSection) {
+    const takeoffObs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasTakenOff) {
+          hasTakenOff = true;
+          const active = document.querySelector(".dest-oval.is-active") || ovals[0];
+          setTimeout(() => movePlaneTo(active), 220);
+          takeoffObs.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    takeoffObs.observe(destSection);
+  }
 
   let slideIndex = 0;
   let slideCount = 0;
@@ -481,13 +505,13 @@ function initDestinationOvals() {
     autoTimer = setInterval(() => goToSlide(slideIndex + 1), 2800);
   }
 
-  function openModal(cityName, tag, copy) {
+  function openModal(cityName) {
     if (!modal) return;
     const info = CITY_DATA[cityName] || CITY_DATA.Dubai;
-    if (dmHeroImg) dmHeroImg.src = info.hero;
-    if (dmTag) dmTag.textContent = tag;
-    if (dmTitle) dmTitle.textContent = cityName;
-    if (dmCopy) dmCopy.textContent = copy;
+    if (dmHeroImg) {
+      dmHeroImg.src = info.hero;
+      dmHeroImg.alt = cityName;
+    }
     if (dmLink) dmLink.href = info.link;
     if (dmCityLabel) dmCityLabel.textContent = cityName;
 
