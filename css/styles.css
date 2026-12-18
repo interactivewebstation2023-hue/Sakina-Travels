@@ -6013,8 +6013,8 @@ img {
 /* Live FT Altitude Pill beside Global Scroll Airplane */
 .scroll-flight-ft {
   position: absolute;
-  right: 28px;
-  top: 50%;
+  top: 0%;
+  right: 32px;
   transform: translateY(-50%);
   white-space: nowrap;
   padding: 3px 9px;
