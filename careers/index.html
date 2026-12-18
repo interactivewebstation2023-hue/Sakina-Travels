@@ -45,16 +45,16 @@
       <div class="legal-doc-card" id="apply-career" style="max-width:760px;margin:0 auto;">
         <h2>Apply Now</h2>
         <p style="margin-bottom:20px;">Submit your details below and our Abu Dhabi HR team will reach out.</p>
-        <form id="careerApplyForm" class="contact-form" style="padding:0;box-shadow:none;border:none;">
+        <form id="careerApplyForm" class="contact-form" style="padding:0;box-shadow:none;border:none;" toolname="apply_sakina_career" tooldescription="Submit a job application to join Sakina Travels in Abu Dhabi or Dubai, UAE.">
           <div class="form-row">
-            <div class="form-field"><label>Full Name</label><input id="cName" type="text" required placeholder="Your full name" /></div>
-            <div class="form-field"><label>Email Address</label><input id="cEmail" type="email" required placeholder="you@example.com" /></div>
+            <div class="form-field"><label>Full Name</label><input id="cName" name="fullName" type="text" required placeholder="Your full name" toolparamdescription="Applicant's full name." /></div>
+            <div class="form-field"><label>Email Address</label><input id="cEmail" name="email" type="email" required placeholder="you@example.com" toolparamdescription="Applicant's email address." /></div>
           </div>
           <div class="form-row">
-            <div class="form-field"><label>Phone / WhatsApp</label><input id="cPhone" type="tel" required placeholder="+971 5X XXX XXXX" /></div>
-            <div class="form-field"><label>Role Applying For</label><input id="careerRole" type="text" required placeholder="e.g. Travel Consultant" /></div>
+            <div class="form-field"><label>Phone / WhatsApp</label><input id="cPhone" name="phone" type="tel" required placeholder="+971 5X XXX XXXX" toolparamdescription="Applicant's phone or WhatsApp number." /></div>
+            <div class="form-field"><label>Role Applying For</label><input id="careerRole" name="role" type="text" required placeholder="e.g. Travel Consultant" toolparamdescription="Job role or position title being applied for." /></div>
           </div>
-          <div class="form-field"><label>Experience / Portfolio Link</label><textarea id="cNotes" rows="3" placeholder="Tell us about your UAE travel/visa experience..."></textarea></div>
+          <div class="form-field"><label>Experience / Portfolio Link</label><textarea id="cNotes" name="experienceNotes" rows="3" placeholder="Tell us about your UAE travel/visa experience..." toolparamdescription="Summary of UAE travel, visa, or hospitality experience and portfolio link."></textarea></div>
           <button type="submit" class="btn-primary" style="margin-top:12px;">Submit Application →</button>
           <p id="careerMsg" style="margin-top:12px;font-weight:600;color:var(--brand-deep);"></p>
         </form>

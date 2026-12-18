@@ -5,3 +5,4 @@ Disallow: /data/
 Disallow: /partials/
 
 Sitemap: https://www.sakinatravel.ae/sitemap.xml
+Agentmap: https://www.sakinatravel.ae/.well-known/ard.json

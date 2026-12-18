@@ -68,17 +68,17 @@
       </div>
 
       <!-- High-Contrast Glassmorphic Inquiry Form -->
-      <form class="contact-form contact-3d-form" id="inquiryForm">
+      <form class="contact-form contact-3d-form" id="inquiryForm" toolname="submit_contact_inquiry" tooldescription="Send a custom holiday, visa, hotel, or UAE activity inquiry to Sakina Travel LLC in Abu Dhabi.">
         <h2 style="font-family:var(--font-display);font-size:1.85rem;color:var(--brand-deep);">Send an Enquiry</h2>
         <div class="form-row">
-          <div class="form-field"><label for="name">Full Name</label><input id="name" type="text" required placeholder="Your full name" /></div>
-          <div class="form-field"><label for="phone">Phone / WhatsApp</label><input id="phone" type="tel" required placeholder="+971 5X XXX XXXX" /></div>
+          <div class="form-field"><label for="name">Full Name</label><input id="name" name="fullName" type="text" required placeholder="Your full name" toolparamdescription="Full name of the traveller." /></div>
+          <div class="form-field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" required placeholder="+971 5X XXX XXXX" toolparamdescription="Phone or WhatsApp number with country code." /></div>
         </div>
         <div class="form-row">
-          <div class="form-field"><label for="email">Email Address</label><input id="email" type="email" required placeholder="you@example.com" /></div>
+          <div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required placeholder="you@example.com" toolparamdescription="Email address for receiving the travel quote." /></div>
           <div class="form-field">
             <label for="service">Service / Package</label>
-            <select id="service">
+            <select id="service" name="service" toolparamdescription="Type of Sakina Travels service or package requested.">
               <option>Custom Holiday Package</option>
               <option>Visa Assistance &amp; Paperwork</option>
               <option>Dubai &amp; Abu Dhabi Activities</option>
@@ -88,7 +88,7 @@
             </select>
           </div>
         </div>
-        <div class="form-field"><label for="message">Tell Us About Your Trip</label><textarea id="message" rows="4" placeholder="Destination, travel dates, number of travellers..."></textarea></div>
+        <div class="form-field"><label for="message">Tell Us About Your Trip</label><textarea id="message" name="message" rows="4" placeholder="Destination, travel dates, number of travellers..." toolparamdescription="Trip destination, preferred travel dates, and number of travellers."></textarea></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <button type="submit" class="btn-call" style="flex:1;justify-content:center;border:0;cursor:pointer;padding:14px 24px;">Send Inquiry</button>
           <a href="https://wa.me/971569243872" target="_blank" rel="noopener" class="btn-secondary" style="flex:1;justify-content:center;">Chat on WhatsApp →</a>

@@ -67,12 +67,12 @@
   </div>
   <aside class="booking-arch" id="book">
     <div class="booking-price">63.00 AED<small>Preferred UAE Partner Rates</small></div>
-    <form id="bookingForm" data-price="0" data-title="Louvre Abu Dhabi">
-      <label>Your name<input id="bookName" type="text" required placeholder="Full name" /></label>
-      <label>Check-in / Travel date<input id="bookDate" type="date" required /></label>
+    <form id="bookingForm" toolname="book_activities_louvre_abu_dhabi" tooldescription="Request a booking or custom quote for Louvre Abu Dhabi with Sakina Travels." data-price="0" data-title="Louvre Abu Dhabi">
+      <label>Your name<input id="bookName" type="text" required placeholder="Full name"  name="fullName" toolparamdescription="Full name of the lead traveller."/></label>
+      <label>Check-in / Travel date<input id="bookDate" type="date" required  name="travelDate" toolparamdescription="Preferred travel or activity date (YYYY-MM-DD)."/></label>
       <div class="booking-two">
-        <label>Adults<input id="bookAdults" type="number" min="1" value="2" /></label>
-        <label>Children<input id="bookChildren" type="number" min="0" value="0" /></label>
+        <label>Adults<input id="bookAdults" type="number" min="1" value="2"  name="adults" toolparamdescription="Number of adult travellers (1 or more)."/></label>
+        <label>Children<input id="bookChildren" type="number" min="0" value="0"  name="children" toolparamdescription="Number of child travellers (0 or more)."/></label>
       </div>
       <div class="booking-total"><span>Status</span><strong id="bookTotal">Custom Quote</strong></div>
       <button type="submit" class="booking-btn">Send enquiry on WhatsApp</button>

@@ -16,7 +16,7 @@
 
     <div class="efooter-grid" id="contact">
       <div class="efooter-brand">
-        <img src="/assets/logo-icon.webp" alt="Sakina Travels" class="efooter-logo" / decoding="async">
+        <img src="/assets/logo-icon.webp" alt="Sakina Travels" class="efooter-logo"  decoding="async" />
         <ul class="efooter-contact">
           <li><a href="tel:00971569243872">+971 56 924 3872</a></li>
           <li><a href="tel:00971503871220">+971 50 387 1220</a></li>
@@ -67,16 +67,16 @@
 
       <div class="efooter-form-col">
         <h4>Contact Us</h4>
-        <form class="efooter-form" id="footerQuickForm">
+        <form class="efooter-form" id="footerQuickForm" toolname="submit_travel_inquiry" tooldescription="Submit a travel, tour, visa, or hotel inquiry to Sakina Travels (Abu Dhabi &amp; Dubai, UAE).">
           <div class="efooter-row">
-            <input type="text" id="fqName" required placeholder="First Name" />
-            <input type="text" id="fqLast" placeholder="Last Name" />
+            <input type="text" id="fqName" name="firstName" required placeholder="First Name" toolparamdescription="Traveller's first name." />
+            <input type="text" id="fqLast" name="lastName" placeholder="Last Name" toolparamdescription="Traveller's last name (optional)." />
           </div>
           <div class="efooter-row">
-            <input type="email" id="fqEmail" required placeholder="Email Address" />
-            <input type="tel" id="fqPhone" required placeholder="Phone Number" />
+            <input type="email" id="fqEmail" name="email" required placeholder="Email Address" toolparamdescription="Contact email address for itinerary and quote replies." />
+            <input type="tel" id="fqPhone" name="phone" required placeholder="Phone Number" toolparamdescription="Phone or WhatsApp number with country code." />
           </div>
-          <textarea id="fqMsg" rows="2" placeholder="Enter Your Message"></textarea>
+          <textarea id="fqMsg" name="message" rows="2" placeholder="Enter Your Message" toolparamdescription="Trip destination, preferred dates, number of travellers, or service inquiry details."></textarea>
           <button type="submit" class="efooter-submit">Submit Now →</button>
         </form>
       </div>

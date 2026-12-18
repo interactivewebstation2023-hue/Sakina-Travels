@@ -1,0 +1,36 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:sakinatravel.ae:catalog:llms-summary",
+      "displayName": "Sakina Travels Knowledge & Catalog Summary",
+      "type": "text/markdown",
+      "url": "https://www.sakinatravel.ae/llms.txt",
+      "representativeQueries": [
+        "What holiday packages does Sakina Travels offer from the UAE?",
+        "How much is the Evening Desert Safari or Burj Khalifa ticket in Dubai?",
+        "Does Sakina Travels provide halal-friendly trips and UAE visa assistance?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sakinatravel.ae:webmcp:booking-and-inquiry",
+      "displayName": "Sakina Travels Booking & Inquiry WebMCP Forms",
+      "type": "application/webmcp+json",
+      "url": "https://www.sakinatravel.ae/packages/",
+      "representativeQueries": [
+        "Book a Dubai activity or international holiday package with Sakina Travels",
+        "Submit a custom travel or hotel booking inquiry from Abu Dhabi or Dubai",
+        "Request UAE visa assistance or airport transfer support"
+      ]
+    },
+    {
+      "identifier": "urn:air:sakinatravel.ae:sitemap:urls",
+      "displayName": "Sakina Travels Sitemap Index",
+      "type": "application/xml",
+      "url": "https://www.sakinatravel.ae/sitemap.xml",
+      "representativeQueries": [
+        "List all activities, hotels, packages, and blog pages on Sakina Travels",
+        "Find the URL for Ferrari World Abu Dhabi or Atlantis Aquaventure tickets"
+      ]
+    }
+  ]
+}

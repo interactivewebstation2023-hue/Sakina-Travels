@@ -1,0 +1,51 @@
+# Sakina Travels
+
+> Sakina Travel LLC (established 2025, Abu Dhabi & Dubai, UAE) is a full-service luxury and halal-friendly travel agency offering bespoke international holiday packages, UAE activities & desert safaris, curated 5-star hotel bookings, visa assistance, airport transfers, and 24/7 concierge support.
+
+## Core Pages
+
+- [Home](https://www.sakinatravel.ae/): Overview of Sakina Travels, flagship Dubai experiences, international holiday packages, traveller reviews, and FAQs.
+- [About Us](https://www.sakinatravel.ae/about/): Story of Sakina Travel LLC in Abu Dhabi, UAE and our personalised travel philosophy.
+- [All Holiday Packages](https://www.sakinatravel.ae/packages/): Curated international tours departing from the UAE (Japan, Bangkok, Thailand, USA, Georgia, Baku, Armenia, Singapore).
+- [All UAE Activities](https://www.sakinatravel.ae/activities/): 30+ Dubai and Abu Dhabi attractions, theme parks, desert safaris, skydiving, and cruises with transparent AED pricing.
+- [Our Services](https://www.sakinatravel.ae/services/): Visa assistance, travel insurance, airport transfers, corporate travel, custom itineraries, and Umrah/Hajj support.
+- [Luxury Hotels](https://www.sakinatravel.ae/hotels/): Handpicked 4-star and 5-star hotels in Dubai, Abu Dhabi, and London.
+- [Gallery](https://www.sakinatravel.ae/gallery/): Location-wise adventure video reels and traveller moments.
+- [Travel Blog](https://www.sakinatravel.ae/blog/): Destination guides, packing tips, and hotel comparisons.
+- [Contact Us](https://www.sakinatravel.ae/contact/): Abu Dhabi & Dubai office details, WhatsApp/phone (+971 56 924 3872 / +971 50 387 1220), and inquiry form.
+
+## Holiday Packages
+
+- [Japan Tour Package (Tokyo & Kyoto)](https://www.sakinatravel.ae/packages/japan-package/): 6-day cultural and modern Japan itinerary from UAE.
+- [Bangkok Holiday Package](https://www.sakinatravel.ae/packages/bangkok-package/): 6-day city, temple, and river cruise experience.
+- [Thailand Holiday Package (Phuket & Bangkok)](https://www.sakinatravel.ae/packages/thailand-package/): 8-day beach and city getaway.
+- [USA Holiday Package (New York City)](https://www.sakinatravel.ae/packages/usa-package/): 6-day New York City explorer tour.
+- [Georgia Tour Package (Tbilisi & Bakuriani)](https://www.sakinatravel.ae/packages/georgia-package/): Caucasus mountains and heritage tour.
+- [Baku Azerbaijan Tour Package](https://www.sakinatravel.ae/packages/baku-package/): 4-night Caspian Sea & Flame Towers holiday.
+- [Armenia Tour Package](https://www.sakinatravel.ae/packages/armenia-package/): Yerevan, Garni Temple, and Lake Sevan tour.
+- [Singapore & Brunei Package](https://www.sakinatravel.ae/packages/singapore-package/): Garden City & Sultanate luxury itinerary.
+
+## Popular UAE Activities
+
+- [Evening Desert Safari Dubai](https://www.sakinatravel.ae/activities/desert-safari-dubai/): 130 AED — 4x4 dune bashing, camel ride, and BBQ dinner.
+- [Burj Khalifa At The Top (124th & 125th Floor)](https://www.sakinatravel.ae/activities/burj-khalifa-at-the-top-entry-tickets/): 179 AED — Iconic Downtown Dubai observation deck tickets.
+- [Skydive Dubai Tandem over Palm Jumeirah](https://www.sakinatravel.ae/activities/sky-dive-dubai/): 2,199 AED — Tandem skydiving above Palm Jumeirah.
+- [Museum of the Future (MOTF)](https://www.sakinatravel.ae/activities/museum-of-the-future-motf/): 149 AED — Entry tickets & tour in Dubai.
+- [Atlantis Aquaventure Waterpark](https://www.sakinatravel.ae/activities/aquaventure-water-park/): 115 AED — Waterpark & beach passes.
+- [Abu Dhabi Full Day City Tour](https://www.sakinatravel.ae/activities/abu-dhabi-city-tour/): Sheikh Zayed Grand Mosque & capital highlights.
+- [Ferrari World Abu Dhabi](https://www.sakinatravel.ae/activities/ferrari-world/): 345 AED — Theme park entry & Formula Rossa.
+- [Al Seef Dhow Cruise](https://www.sakinatravel.ae/activities/al-seef-dhow-cruise/): 65 AED — Traditional creek dinner cruise.
+
+## Hotels & Travel Guides
+
+- [Dubai Luxury Hotels Guide](https://www.sakinatravel.ae/guides/dubai-luxury-hotels/): Curated 5-star beachfront and Downtown Dubai stays.
+- [Abu Dhabi Hotels Guide](https://www.sakinatravel.ae/guides/abu-dhabi-hotels/): Yas Island, Saadiyat Island, and Corniche luxury resorts.
+- [London Luxury Hotels Guide](https://www.sakinatravel.ae/guides/london-luxury-hotels/): Knightsbridge, Mayfair, and Marble Arch stays.
+
+## Contact & Policies
+
+- [Travel Care & 24/7 Support](https://www.sakinatravel.ae/travel-care/): Emergency travel assistance and concierge support.
+- [Privacy Policy](https://www.sakinatravel.ae/privacy-policy/)
+- [Terms & Conditions](https://www.sakinatravel.ae/terms-and-conditions/)
+- [Refund & Cancellation Policy](https://www.sakinatravel.ae/refund-cancellation-policy/)
+- [Cookie Policy](https://www.sakinatravel.ae/cookie-policy/)

@@ -30,7 +30,7 @@
   <div id="global-header"></div>
 
 <section class="detail-hero">
-  <img src="/assets/dubai-sunset.webp" alt="Hotel Accommodation Booking" class="detail-hero-bg" / decoding="async">
+  <img src="/assets/dubai-sunset.webp" alt="Hotel Accommodation Booking" class="detail-hero-bg"  decoding="async" />
   <div class="container">
     <div class="breadcrumb"><a href="/">Home</a> / <a href="/services/">Our Services</a> / <span>Service</span></div>
     <h1>Hotel Accommodation Booking</h1>
@@ -67,12 +67,12 @@
 
   <aside class="booking-arch" id="book">
     <div class="booking-price">Custom Quote<small>Instant UAE Concierge Booking</small></div>
-    <form id="bookingForm" data-price="0.0" data-title="Hotel Accommodation Booking">
-      <label>Your name<input id="bookName" type="text" required placeholder="Full name" /></label>
-      <label>Travel date<input id="bookDate" type="date" required /></label>
+    <form id="bookingForm" toolname="book_services_hotel_accommodation_booking" tooldescription="Request a booking or custom quote for Hotel Accommodation Booking with Sakina Travels." data-price="0.0" data-title="Hotel Accommodation Booking">
+      <label>Your name<input id="bookName" type="text" required placeholder="Full name"  name="fullName" toolparamdescription="Full name of the lead traveller."/></label>
+      <label>Travel date<input id="bookDate" type="date" required  name="travelDate" toolparamdescription="Preferred travel or activity date (YYYY-MM-DD)."/></label>
       <div class="booking-two">
-        <label>Adults<input id="bookAdults" type="number" min="1" value="2" /></label>
-        <label>Children<input id="bookChildren" type="number" min="0" value="0" /></label>
+        <label>Adults<input id="bookAdults" type="number" min="1" value="2"  name="adults" toolparamdescription="Number of adult travellers (1 or more)."/></label>
+        <label>Children<input id="bookChildren" type="number" min="0" value="0"  name="children" toolparamdescription="Number of child travellers (0 or more)."/></label>
       </div>
       <div class="booking-total"><span>Total</span><strong id="bookTotal"></strong></div>
       <button type="submit" class="booking-btn">Send enquiry on WhatsApp</button>
