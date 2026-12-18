@@ -37,23 +37,23 @@ import * as THREE from "three";
     if (sky3) sky3.style.opacity = cl((p - 0.46) / 0.38).toFixed(3);
 
     if (!reducedMotion) {
-      // Mount Fuji: visible from 0% -> 58% scroll, rises & zooms then fades out as Temple enters
+      // Mount Fuji: large & dramatic from 0% -> 58% scroll, rises & zooms then fades out
       if (fuji) {
         const fujiOut = cl((p - 0.42) / 0.22);
         const fujiOp = Math.max(0, 1 - fujiOut);
-        const fujiScale = 0.96 + p * 0.25;
-        const fujiY = 6 - p * 38;
+        const fujiScale = 1.0 + p * 0.22;
+        const fujiY = 4 - p * 30;
         fuji.style.opacity = fujiOp.toFixed(3);
-        fuji.style.transform = `translate3d(${(pointer.x * 14).toFixed(1)}px, ${fujiY.toFixed(2)}vh, 0) perspective(1200px) rotateY(${(pointer.x * 6).toFixed(2)}deg) scale(${fujiScale.toFixed(3)})`;
+        fuji.style.transform = `translate3d(${(pointer.x * 16).toFixed(1)}px, ${fujiY.toFixed(2)}vh, 0) perspective(1200px) rotateY(${(pointer.x * 5).toFixed(2)}deg) scale(${fujiScale.toFixed(3)})`;
       }
 
-      // Kyoto Pagoda Temple: rises smoothly from 38% -> 100% scroll
+      // Kyoto Pagoda Temple: positioned on the right side so it is never hidden behind centered cards
       if (temple) {
-        const tIn = cl((p - 0.32) / 0.28);
-        const tY = 42 - tIn * 44;
-        const tScale = 0.88 + tIn * 0.16;
-        temple.style.opacity = (tIn * 0.95).toFixed(3);
-        temple.style.transform = `translate3d(${(-pointer.x * 12).toFixed(1)}px, ${tY.toFixed(2)}vh, 0) perspective(1200px) rotateY(${(pointer.x * -5).toFixed(2)}deg) scale(${tScale.toFixed(3)})`;
+        const tIn = cl((p - 0.30) / 0.26);
+        const tY = 36 - tIn * 36;
+        const tScale = 0.92 + tIn * 0.12;
+        temple.style.opacity = (tIn * 0.98).toFixed(3);
+        temple.style.transform = `translate3d(${(-pointer.x * 10).toFixed(1)}px, ${tY.toFixed(2)}vh, 0) perspective(1200px) rotateY(${(pointer.x * -5).toFixed(2)}deg) scale(${tScale.toFixed(3)})`;
       }
 
       // Sakura trees frame left & right edges with gentle breeze parallax
