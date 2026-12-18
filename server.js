@@ -457,7 +457,7 @@ function renderCareersHtml(jobs) {
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Careers at Sakina Travels — Abu Dhabi &amp; Dubai" />
   <meta property="og:description" content="Join Sakina Travel LLC in Abu Dhabi &amp; Dubai." />
-  <meta property="og:image" content="https://www.sakinatravel.ae/assets/logo-icon.png" />
+  <meta property="og:image" content="https://www.sakinatravel.ae/assets/logo-icon.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -573,7 +573,7 @@ function buildBlogPostHtml({ title, slug, category, readTime, image, metaTitle, 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="${escHtml(metaTitle || title)}" />
   <meta property="og:description" content="${escHtml(metaDesc || title)}" />
-  <meta property="og:image" content="https://www.sakinatravel.ae${escHtml(image || "/assets/dubai-sunset.png")}" />
+  <meta property="og:image" content="https://www.sakinatravel.ae${escHtml(image || "/assets/dubai-sunset.webp")}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -596,7 +596,7 @@ function buildBlogPostHtml({ title, slug, category, readTime, image, metaTitle, 
         </div>
       </div>
       <div class="article-cover-wrap">
-        <img src="${escHtml(image || "/assets/dubai-sunset.png")}" alt="${escHtml(title)}" />
+        <img src="${escHtml(image || "/assets/dubai-sunset.webp")}" alt="${escHtml(title)}" />
       </div>
     </div>
   </section>
@@ -641,7 +641,7 @@ function buildCatalogItemHtml({ type, title, slug, price, duration, location, im
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${escHtml(title)} — Sakina Travels" />
   <meta property="og:description" content="${escHtml(description)}" />
-  <meta property="og:image" content="https://www.sakinatravel.ae${escHtml(image || "/assets/dubai-sunset.png")}" />
+  <meta property="og:image" content="https://www.sakinatravel.ae${escHtml(image || "/assets/dubai-sunset.webp")}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -650,7 +650,7 @@ function buildCatalogItemHtml({ type, title, slug, price, duration, location, im
 <body>
   <div id="global-header"></div>
   <section class="beach-coastal-hero">
-    <img src="${escHtml(image || "/assets/dubai-sunset.png")}" alt="${escHtml(title)}" class="beach-hero-img" />
+    <img src="${escHtml(image || "/assets/dubai-sunset.webp")}" alt="${escHtml(title)}" class="beach-hero-img" />
     <div class="beach-hero-scrim" aria-hidden="true"></div>
     <div class="container">
       <div class="beach-hero-content">
@@ -970,7 +970,7 @@ async function handleRequest(req, res) {
           title: titleM ? stripTags(titleM[1]) : slug,
           category: catM ? stripTags(catM[1]) : "Dubai Guide",
           readTime: "4 min read",
-          image: imgM ? imgM[1] : "/assets/dubai-sunset.png",
+          image: imgM ? imgM[1] : "/assets/dubai-sunset.webp",
           metaTitle: metaTM ? unescHtml(metaTM[1]).replace(/\s*—\s*Sakina Travels Blog$/i, "") : "",
           metaDesc: metaDM ? unescHtml(metaDM[1]) : "",
           blocks
@@ -1002,7 +1002,7 @@ async function handleRequest(req, res) {
         if (fs.existsSync(blogIdx)) {
           let bHtml = fs.readFileSync(blogIdx, "utf8");
           if (!bHtml.includes(`/blog/${slug}/`)) {
-            const card = `\n        <article class="blog-journal-card" data-cat="${escHtml(body.category || "Travel Guide")}">\n          <div class="blog-journal-media">\n            <img src="${escHtml(body.image || "/assets/dubai-sunset.png")}" alt="${escHtml(body.title)}" loading="lazy" />\n            <span class="blog-cat-badge">${escHtml(body.category || "Travel Guide")}</span>\n          </div>\n          <div class="blog-journal-body">\n            <span class="blog-journal-meta">New • ${escHtml(body.readTime || "4 min read")}</span>\n            <h3>${escHtml(body.title)}</h3>\n            <p>${escHtml(body.metaDesc || body.title)}</p>\n            <a href="/blog/${slug}/" class="card-link">Read Full Article →</a>\n          </div>\n        </article>`;
+            const card = `\n        <article class="blog-journal-card" data-cat="${escHtml(body.category || "Travel Guide")}">\n          <div class="blog-journal-media">\n            <img src="${escHtml(body.image || "/assets/dubai-sunset.webp")}" alt="${escHtml(body.title)}" loading="lazy" />\n            <span class="blog-cat-badge">${escHtml(body.category || "Travel Guide")}</span>\n          </div>\n          <div class="blog-journal-body">\n            <span class="blog-journal-meta">New • ${escHtml(body.readTime || "4 min read")}</span>\n            <h3>${escHtml(body.title)}</h3>\n            <p>${escHtml(body.metaDesc || body.title)}</p>\n            <a href="/blog/${slug}/" class="card-link">Read Full Article →</a>\n          </div>\n        </article>`;
             bHtml = bHtml.replace('<div class="blog-journal-grid" id="blogJournalGrid">', `<div class="blog-journal-grid" id="blogJournalGrid">${card}`);
             safeWriteFile(blogIdx, bHtml);
           }

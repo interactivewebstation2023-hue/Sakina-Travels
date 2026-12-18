@@ -592,7 +592,7 @@
           document.getElementById("blogSlug").value = d.slug || "";
           document.getElementById("blogCat").value = d.category || "Dubai Guide";
           document.getElementById("blogRead").value = d.readTime || "4 min read";
-          document.getElementById("blogImage").value = d.image || "/assets/dubai-sunset.png";
+          document.getElementById("blogImage").value = d.image || "/assets/dubai-sunset.webp";
           document.getElementById("blogMetaTitle").value = d.metaTitle || "";
           document.getElementById("blogMetaDesc").value = d.metaDesc || "";
           blogBlocks = d.blocks || [];

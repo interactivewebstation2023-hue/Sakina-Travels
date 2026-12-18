@@ -390,59 +390,59 @@ function initDestinationOvals() {
 
   const CITY_DATA = {
     Dubai: {
-      hero: "/assets/dubai-sunset.png",
+      hero: "/assets/dubai-sunset.webp",
       link: "/activities/",
       slides: [
-        { img: "/assets/activities/jeep-safari.png", title: "Evening 4×4 Jeep Desert Safari & BBQ", price: "130.00 AED" },
-        { img: "/assets/activities/skydive-palm.png", title: "Skydive Dubai over Palm Jumeirah", price: "2,199.00 AED" },
-        { img: "/assets/activities/burj-khalifa-at-the-top-entry-tickets.jpg", title: "Burj Khalifa At The Top (124th & 125th)", price: "179.00 AED" },
+        { img: "/assets/activities/jeep-safari.webp", title: "Evening 4×4 Jeep Desert Safari & BBQ", price: "130.00 AED" },
+        { img: "/assets/activities/skydive-palm.webp", title: "Skydive Dubai over Palm Jumeirah", price: "2,199.00 AED" },
+        { img: "/assets/activities/burj-khalifa-at-the-top-entry-tickets.webp", title: "Burj Khalifa At The Top (124th & 125th)", price: "179.00 AED" },
         { img: "/assets/activities/museum-of-the-future-motf.webp", title: "Museum of the Future Entry & Tour", price: "149.00 AED" },
-        { img: "/assets/activities/inside-burj-al-arab-tour.jpg", title: "Inside Burj Al Arab Guided Tour", price: "249.00 AED" }
+        { img: "/assets/activities/inside-burj-al-arab-tour.webp", title: "Inside Burj Al Arab Guided Tour", price: "249.00 AED" }
       ]
     },
     Japan: {
-      hero: "/assets/cities/japan.png",
+      hero: "/assets/cities/japan.webp",
       link: "/packages/japan-package/",
       slides: [
-        { img: "/assets/cities/japan.png", title: "Kyoto Crimson Pagoda & Heritage Walk", price: "6-Day Package" },
-        { img: "/assets/dubai-night.png", title: "Tokyo Neon Districts & Shibuya Crossing", price: "Halal-Friendly" },
-        { img: "/assets/cities/georgia.png", title: "Mount Fuji Scenic Day Excursion", price: "Guided Tour" }
+        { img: "/assets/cities/japan.webp", title: "Kyoto Crimson Pagoda & Heritage Walk", price: "6-Day Package" },
+        { img: "/assets/dubai-night.webp", title: "Tokyo Neon Districts & Shibuya Crossing", price: "Halal-Friendly" },
+        { img: "/assets/cities/georgia.webp", title: "Mount Fuji Scenic Day Excursion", price: "Guided Tour" }
       ]
     },
     Thailand: {
-      hero: "/assets/cities/thailand.png",
+      hero: "/assets/cities/thailand.webp",
       link: "/packages/thailand-package/",
       slides: [
-        { img: "/assets/cities/thailand.png", title: "Phuket & Phi Phi Limestone Lagoons", price: "8-Day Package" },
-        { img: "/assets/cities/bangkok.png", title: "Bangkok Wat Arun & Chao Phraya Cruise", price: "6-Day Package" },
-        { img: "/assets/activities/aquaventure-water-park.jpg", title: "Island Hopping & Snorkeling Cove", price: "Private Boat" }
+        { img: "/assets/cities/thailand.webp", title: "Phuket & Phi Phi Limestone Lagoons", price: "8-Day Package" },
+        { img: "/assets/cities/bangkok.webp", title: "Bangkok Wat Arun & Chao Phraya Cruise", price: "6-Day Package" },
+        { img: "/assets/activities/aquaventure-water-park.webp", title: "Island Hopping & Snorkeling Cove", price: "Private Boat" }
       ]
     },
     Georgia: {
-      hero: "/assets/cities/georgia.png",
+      hero: "/assets/cities/georgia.webp",
       link: "/packages/georgia-package/",
       slides: [
-        { img: "/assets/cities/georgia.png", title: "Tbilisi Old Town & Narikala Fortress", price: "Custom Tour" },
-        { img: "/assets/dubai-editorial-left.png", title: "Bakuriani & Kazbegi Alpine Cable Car", price: "UAE Departure" },
-        { img: "/assets/cities/baku.png", title: "Caucasus Mountain Scenic Pass", price: "Private Guide" }
+        { img: "/assets/cities/georgia.webp", title: "Tbilisi Old Town & Narikala Fortress", price: "Custom Tour" },
+        { img: "/assets/dubai-editorial-left.webp", title: "Bakuriani & Kazbegi Alpine Cable Car", price: "UAE Departure" },
+        { img: "/assets/cities/baku.webp", title: "Caucasus Mountain Scenic Pass", price: "Private Guide" }
       ]
     },
     Azerbaijan: {
-      hero: "/assets/cities/baku.png",
+      hero: "/assets/cities/baku.webp",
       link: "/packages/baku-package/",
       slides: [
-        { img: "/assets/cities/baku.png", title: "Baku Flame Towers & Caspian Boulevard", price: "4 Nights" },
-        { img: "/assets/cities/georgia.png", title: "Icherisheher Old City & Maiden Tower", price: "City Tour" },
-        { img: "/assets/dubai-night.png", title: "Shahdag Mountain Day Excursion", price: "Halal Dining" }
+        { img: "/assets/cities/baku.webp", title: "Baku Flame Towers & Caspian Boulevard", price: "4 Nights" },
+        { img: "/assets/cities/georgia.webp", title: "Icherisheher Old City & Maiden Tower", price: "City Tour" },
+        { img: "/assets/dubai-night.webp", title: "Shahdag Mountain Day Excursion", price: "Halal Dining" }
       ]
     },
     USA: {
-      hero: "/assets/cities/usa.png",
+      hero: "/assets/cities/usa.webp",
       link: "/packages/usa-package/",
       slides: [
-        { img: "/assets/cities/usa.png", title: "Manhattan Skyline & Brooklyn Bridge", price: "6-Day Tour" },
-        { img: "/assets/dubai-night.png", title: "Times Square & Broadway Lights", price: "City Explorer" },
-        { img: "/assets/activities/dubai-helicopter-services-by-heli-dubai.jpg", title: "Statue of Liberty Harbor Cruise", price: "Included" }
+        { img: "/assets/cities/usa.webp", title: "Manhattan Skyline & Brooklyn Bridge", price: "6-Day Tour" },
+        { img: "/assets/dubai-night.webp", title: "Times Square & Broadway Lights", price: "City Explorer" },
+        { img: "/assets/activities/dubai-helicopter-services-by-heli-dubai.webp", title: "Statue of Liberty Harbor Cruise", price: "Included" }
       ]
     }
   };
