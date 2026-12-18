@@ -74,29 +74,105 @@
     </div>
   </div>
 
-  <!-- Crisp Travel-Dedicated Dubai Skyline & Flight Path Strip -->
+  <!-- Architectural SAKINA Skyline + Helicopter + Cruise + Airplane -->
   <div class="footer-travel-horizon" aria-hidden="true">
-    <svg viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice" fill="none">
+    <svg viewBox="0 0 1440 175" preserveAspectRatio="xMidYMax slice" fill="none">
       <defs>
         <linearGradient id="fSkyGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="100%" stop-color="#ede4f7" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#efe8f9" stop-opacity="0.96" />
         </linearGradient>
-        <linearGradient id="fCityGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#5a2d9c" stop-opacity="0.32" />
+        <linearGradient id="fSideCity" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6b3fa0" stop-opacity="0.34" />
           <stop offset="100%" stop-color="#261147" stop-opacity="0.72" />
         </linearGradient>
+        <linearGradient id="fSakinaBldg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5a2d9c" />
+          <stop offset="55%" stop-color="#351666" />
+          <stop offset="100%" stop-color="#1b0938" />
+        </linearGradient>
+        <linearGradient id="fGoldTrim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c59b5f" />
+          <stop offset="50%" stop-color="#f6d98e" />
+          <stop offset="100%" stop-color="#d14d9b" />
+        </linearGradient>
       </defs>
-      <rect width="1440" height="130" fill="url(#fSkyGrad)" />
+
+      <rect width="1440" height="175" fill="url(#fSkyGrad)" />
+
       <!-- Golden Flight Path & Airplane -->
-      <path d="M-40,78 Q460,12 960,42 T1480,24" stroke="#c59b5f" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.75" />
-      <g transform="translate(640, 26) rotate(4)">
-        <path d="M16 0 L-6 -6 L-2 0 L-6 6 Z" fill="#d14d9b" />
+      <path d="M-40,72 Q420,10 880,34 T1480,22" stroke="#c59b5f" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.72" />
+      <g transform="translate(1070, 26) rotate(-4)">
+        <path d="M18 0 L-6 -6 L-2 0 L-6 6 Z" fill="#d14d9b" />
       </g>
-      <!-- Dubai Skyline Silhouettes (Burj Al Arab, Museum of the Future, Burj Khalifa, Palm Trees) -->
-      <path d="M0,130 L0,96 L48,96 L48,74 L74,74 L74,102 L120,102 L120,62 L145,54 L170,62 L170,98 L240,98 L240,42 Q295,62 285,112 L335,112 L335,84 L390,84 L390,106 L480,106 L480,72 L525,72 L525,108 L610,108 L610,82 Q650,62 690,82 L690,110 L765,110 L765,68 L792,68 L792,48 L802,48 L802,16 L805,4 L808,16 L808,48 L818,48 L818,68 L842,68 L842,104 L925,104 L925,76 L975,76 L975,98 L1060,98 L1060,58 L1095,58 L1095,96 L1185,96 L1185,70 L1235,70 L1235,102 L1320,102 L1320,78 L1370,78 L1370,98 L1440,98 L1440,130 Z" fill="url(#fCityGrad)" />
-      <!-- Golden Desert Dune Foreground -->
-      <path d="M0,118 Q320,92 680,116 T1440,106 L1440,130 L0,130 Z" fill="#261147" opacity="0.88" />
+
+      <!-- HeliDubai Helicopter -->
+      <g transform="translate(390, 32)">
+        <line x1="-14" y1="0" x2="14" y2="0" stroke="#261147" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="0" y1="0" x2="0" y2="4" stroke="#261147" stroke-width="1.5" />
+        <ellipse cx="0" cy="7" rx="9" ry="4.5" fill="#5a2d9c" />
+        <ellipse cx="2" cy="6.5" rx="4" ry="2.2" fill="#f6d98e" />
+        <line x1="-8" y1="7" x2="-17" y2="5.5" stroke="#261147" stroke-width="1.6" />
+        <line x1="-17" y1="2.5" x2="-17" y2="8.5" stroke="#d14d9b" stroke-width="1.4" />
+        <path d="M-6,12 L6,12 M-4,11.5 L-4,9.5 M4,11.5 L4,9.5" stroke="#261147" stroke-width="1.2" />
+      </g>
+
+      <!-- Left Coastline Towers + Palm -->
+      <path d="M0,152 L0,110 L36,110 L36,86 L62,86 L62,118 L104,118 L104,76 L132,68 L160,76 L160,116 L210,116 L210,64 Q260,82 252,130 L320,130 L320,96 L365,96 L365,152 Z" fill="url(#fSideCity)" />
+
+      <!-- Luxury Cruise Ship on Left Water -->
+      <g transform="translate(215, 134)">
+        <path d="M0,12 L78,12 L68,22 L8,22 Z" fill="#261147" />
+        <rect x="14" y="5" width="44" height="7" rx="2" fill="#ffffff" stroke="#5a2d9c" stroke-width="1" />
+        <rect x="22" y="0" width="26" height="5" rx="1.5" fill="#f6d98e" />
+        <rect x="30" y="-4" width="6" height="4" fill="#d14d9b" />
+        <circle cx="24" cy="8.5" r="1.2" fill="#5a2d9c" />
+        <circle cx="34" cy="8.5" r="1.2" fill="#5a2d9c" />
+        <circle cx="44" cy="8.5" r="1.2" fill="#5a2d9c" />
+      </g>
+
+      <!-- =====================================================
+           CENTERPIECE: "S A K I N A" ARCHITECTURAL BUILDINGS
+      ====================================================== -->
+      <g transform="translate(465, 0)">
+        <!-- S: Curved S-Tower (Cayan-inspired) -->
+        <path d="M12,152 L12,126 L56,126 L56,102 L12,102 L12,56 L72,56 L72,72 L30,72 L30,86 L74,86 L74,142 L12,142 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
+        <line x1="42" y1="42" x2="42" y2="56" stroke="#c59b5f" stroke-width="2" />
+        <circle cx="42" cy="40" r="2.2" fill="#d14d9b" />
+
+        <!-- A: Dubai Frame / A-Tower -->
+        <path d="M96,152 L122,52 L144,52 L170,152 L150,152 L144,126 L122,126 L116,152 Z M126,110 L140,110 L133,76 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" fill-rule="evenodd" />
+
+        <!-- K: Cantilevered Twin-Wing Tower -->
+        <path d="M192,152 L192,52 L212,52 L212,96 L246,52 L268,52 L230,100 L270,152 L246,152 L212,108 L212,152 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
+
+        <!-- I: Towering Burj Khalifa Needle Spire -->
+        <path d="M292,152 L292,124 L297,124 L297,94 L301,94 L301,62 L305,62 L305,22 L307,8 L309,22 L309,62 L313,62 L313,94 L317,94 L317,124 L322,124 L322,152 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
+        <circle cx="307" cy="7" r="2.6" fill="#f6d98e" />
+
+        <!-- N: Twin Towers + Diagonal Skybridge -->
+        <path d="M346,152 L346,52 L364,52 L400,114 L400,52 L418,52 L418,152 L400,152 L364,90 L364,152 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
+
+        <!-- A: Tapered Sail/Arch Tower -->
+        <path d="M440,152 L466,52 L488,52 L514,152 L494,152 L488,126 L466,126 L460,152 Z M470,110 L484,110 L477,76 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" fill-rule="evenodd" />
+
+        <!-- Illuminated Gold Building Windows on SAKINA -->
+        <g fill="#f6d98e" opacity="0.85">
+          <rect x="20" y="62" width="4" height="5"/><rect x="46" y="62" width="4" height="5"/><rect x="60" y="92" width="4" height="5"/>
+          <rect x="131" y="58" width="4" height="5"/><rect x="112" y="134" width="4" height="5"/><rect x="150" y="134" width="4" height="5"/>
+          <rect x="200" y="64" width="4" height="5"/><rect x="200" y="84" width="4" height="5"/><rect x="200" y="124" width="4" height="5"/>
+          <rect x="305" y="72" width="4" height="6"/><rect x="305" y="102" width="4" height="6"/><rect x="305" y="130" width="4" height="6"/>
+          <rect x="353" y="64" width="4" height="5"/><rect x="407" y="64" width="4" height="5"/><rect x="407" y="126" width="4" height="5"/>
+          <rect x="475" y="58" width="4" height="5"/><rect x="456" y="134" width="4" height="5"/><rect x="494" y="134" width="4" height="5"/>
+        </g>
+      </g>
+
+      <!-- Right Coastline: Museum of the Future + Downtown Towers -->
+      <path d="M1015,152 L1015,112 L1065,112 L1065,86 Q1105,64 1145,86 L1145,118 L1200,118 L1200,72 L1245,72 L1245,108 L1305,108 L1305,82 L1355,82 L1355,110 L1405,110 L1405,92 L1440,92 L1440,152 Z" fill="url(#fSideCity)" />
+
+      <!-- Golden Horizon Line & Desert Dune Base -->
+      <path d="M0,150 Q360,132 720,148 T1440,140" stroke="url(#fGoldTrim)" stroke-width="2" fill="none" />
+      <path d="M0,154 Q360,136 720,152 T1440,144 L1440,175 L0,175 Z" fill="#261147" />
     </svg>
   </div>
 </footer>
