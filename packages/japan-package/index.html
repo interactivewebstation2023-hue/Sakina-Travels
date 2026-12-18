@@ -54,7 +54,7 @@
     #fuji { left: 50%; bottom: 15vh; width: min(110vw, 1100px); margin-left: calc(min(110vw, 1100px) / -2); z-index: 2; }
     #pagoda { left: 50%; bottom: 8vh; height: min(60vh, 520px); margin-left: calc(min(60vh, 520px) * -0.28); z-index: 3; filter: drop-shadow(8px 14px 10px #0006); }
     #ground { left: 0; bottom: 0; width: 100%; height: 18vh; z-index: 4; }
-    .tree { bottom: 0; height: 100vh; z-index: 3; transform-origin: 50% 100%; animation: jpSway 7s ease-in-out infinite alternate; }
+    .tree { bottom: 0; height: 100vh; z-index: 3; overflow: visible; transform-origin: 50% 100%; animation: jpSway 7s ease-in-out infinite alternate; }
     #tl { left: -9vw; }
     #tr { right: -9vw; --f: -1; }
     @keyframes jpSway {
@@ -88,18 +88,7 @@
     .mid .card { max-width: 580px; }
     .mid .chips { justify-content: center; }
     #book { min-height: 100vh; display: grid; place-items: center; padding: 90px 18px; }
-    #book form {
-      width: min(460px, 100%); padding: 32px; border-radius: 24px;
-      background: #1a1633cc; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid #ffffff33; color: #fff8ec;
-    }
-    #book form h3 { color: #fff8ec; font-size: 1.8rem; }
-    #book form p { color: #e5dcf4; }
-    #book label { display: block; margin-top: 12px; font-size: .9rem; color: #fff8ec; }
-    #book input { width: 100%; margin-top: 4px; padding: 12px; border: 0; border-radius: 10px; font: inherit; background: var(--ivory); color: var(--ink); }
-    #book .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    #book button { width: 100%; margin-top: 20px; padding: 15px; border: 0; border-radius: 40px; background: var(--pink); color: var(--ink); font: 600 1rem Outfit, sans-serif; cursor: pointer; }
-    #msg { min-height: 1.5em; margin: 8px 0 0; color: #ffb59a; font-size: .9rem; }
+    #book .boarding-ticket { width: min(900px, 100%); }
     @media(max-width:800px) {
       .stop, .stop:nth-of-type(even) { justify-content: center; }
       .tree { opacity: .75; }
@@ -172,23 +161,41 @@
     </section>
 
     <section id="book">
-      <form id="f">
-        <h3>Plan your Japan trip</h3>
-        <p>Tell us when you want to travel from the UAE. Our desk replies with live rates &amp; visa checklist.</p>
-        <label>Your name<input id="name" required placeholder="Full name" /></label>
-        <label>Preferred date<input id="date" type="date" required /></label>
-        <div class="two">
-          <label>Adults<input id="a" type="number" min="1" value="2" /></label>
-          <label>Children<input id="c" type="number" min="0" value="0" /></label>
+      <div class="boarding-ticket">
+        <div class="boarding-stub">
+          <div>
+            <span class="boarding-kicker">BOARDING PASS</span>
+            <h3>6 DAYS</h3>
+          </div>
+          <div class="boarding-route">
+            <span>UAE</span>
+            <span>✈</span>
+            <span>TYO</span>
+          </div>
+          <div class="boarding-price-note">
+            <strong>Tokyo &amp; Kyoto in Bloom</strong><br />
+            Halal-friendly hotels &amp; Shinkansen<br />
+            <small>Instant concierge quote via WhatsApp</small>
+          </div>
         </div>
-        <button type="submit">Send enquiry on WhatsApp →</button>
-        <p id="msg" role="alert"></p>
-      </form>
+        <form class="boarding-form" id="bookingForm" data-price="0.0" data-title="Japan Tour Package from UAE (Tokyo & Kyoto)">
+          <label>Your name<input id="bookName" type="text" required placeholder="Full name" /></label>
+          <label>Preferred date<input id="bookDate" type="date" required /></label>
+          <div class="booking-two">
+            <label>Adults<input id="bookAdults" type="number" min="1" value="2" /></label>
+            <label>Children<input id="bookChildren" type="number" min="0" value="0" /></label>
+          </div>
+          <div class="booking-total"><span>Total</span><strong id="bookTotal"></strong></div>
+          <button type="submit" class="booking-btn">Send enquiry on WhatsApp →</button>
+          <p class="booking-msg" id="bookMsg" role="alert"></p>
+        </form>
+      </div>
     </section>
   </main>
 
   <div id="global-footer" style="position:relative;z-index:10;background:#ffffff;"></div>
   <script src="/js/subpage.js"></script>
+  <script src="/js/detail-page.js"></script>
   <script src="/js/layout.js"></script>
   <script>
     const $ = (id) => document.getElementById(id), cl = (v) => Math.min(1, Math.max(0, v)), R = Math.random;
@@ -256,15 +263,6 @@
     addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
     addEventListener('resize', tick);
     tick();
-
-    const n = new Date();
-    $('date').min = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-    const cnt = (id) => Math.max(0, parseInt($(id).value) || 0);
-    $('f').onsubmit = (e) => {
-      e.preventDefault();
-      if (cnt('a') < 1) { $('msg').textContent = 'Add at least 1 adult.'; return; }
-      window.open('https://wa.me/971569243872?text=' + encodeURIComponent(`Hi Sakina Travels, I am ${$('name').value}. Japan (Tokyo & Kyoto) trip around ${$('date').value} for ${cnt('a')} adults and ${cnt('c')} children. Please share price and availability.`), '_blank');
-    };
   </script>
 </body>
 </html>
