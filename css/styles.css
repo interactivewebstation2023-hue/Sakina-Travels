@@ -5710,3 +5710,211 @@ img {
     border-bottom: 3px dashed rgba(38, 17, 71, 0.45);
   }
 }
+/* =========================================================
+   PACKAGES 3D SCROLL JOURNEY (SKY TRANSITION + HUD + DAY CARDS)
+   ========================================================= */
+.pkg-sky-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#pkgSky1 {
+  background: linear-gradient(180deg, #2d5c9a 0%, #c87b6f 58%, #f2b777 100%);
+}
+
+#pkgSky2 {
+  background: linear-gradient(180deg, #1b2862 0%, #4b3d8f 62%, #8a5ca8 100%);
+  opacity: 0;
+}
+
+#pkgSky3 {
+  background: linear-gradient(180deg, #070b1f 0%, #170e38 65%, #2b1557 100%);
+  opacity: 0;
+}
+
+.pkg-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pkg-journey-main {
+  position: relative;
+  z-index: 2;
+  color: #fff8ec;
+}
+
+.pkg-hud {
+  position: fixed;
+  z-index: 15;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 248, 236, 0.88);
+  pointer-events: none;
+}
+
+.pkg-hud b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0;
+  color: #f6d98e;
+}
+
+.pkg-hud-bar {
+  width: 3px;
+  height: 110px;
+  margin: 10px 0 0 auto;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
+  position: relative;
+}
+
+.pkg-hud-bar i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: #e9b96e;
+  border-radius: 3px;
+}
+
+.pkg-hero-3d {
+  min-height: 92vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 130px 22px 40px;
+}
+
+.pkg-hero-3d h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 1.06;
+  color: #ffffff;
+  text-shadow: 0 8px 34px rgba(13, 27, 61, 0.55);
+  margin-bottom: 14px;
+}
+
+.pkg-hero-3d p {
+  max-width: 58ch;
+  margin: 0 auto;
+  color: #fff3dc;
+  font-size: 1.08rem;
+}
+
+.pkg-scroll-cue {
+  display: inline-block;
+  margin-top: 28px;
+  letter-spacing: 0.25em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f6d98e;
+}
+
+.pkg-stop {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  padding: 20px 6vw;
+}
+
+.pkg-stop:nth-of-type(even) {
+  justify-content: flex-end;
+}
+
+.pkg-stop.is-mid {
+  justify-content: center;
+  text-align: center;
+}
+
+.pkg-stop-card {
+  max-width: 440px;
+  padding: 28px 30px;
+  border-radius: 22px;
+  background: rgba(18, 9, 42, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 22px 48px rgba(10, 5, 24, 0.35);
+  opacity: 0;
+  transform: translateY(44px) scale(0.97);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pkg-stop.is-mid .pkg-stop-card {
+  max-width: 660px;
+}
+
+.pkg-stop.is-in .pkg-stop-card {
+  opacity: 1;
+  transform: none;
+}
+
+.pkg-stop-alt {
+  color: #f6d98e;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.pkg-stop-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.pkg-stop-card p {
+  color: #ebe2f8;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.pkg-chips-3d {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.pkg-chips-3d li {
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 217, 142, 0.65);
+  color: #fff8ec;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 820px) {
+  .pkg-hud {
+    right: 10px;
+  }
+  .pkg-stop,
+  .pkg-stop:nth-of-type(even) {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pkg-stop-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
