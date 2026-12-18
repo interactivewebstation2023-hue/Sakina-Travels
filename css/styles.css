@@ -831,7 +831,8 @@ img {
 }
 
 .section-footer {
-  margin-top: 44px;
+  margin-top: 56px;
+  padding-top: 8px;
   text-align: center;
 }
 
@@ -1915,6 +1916,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-top: 28px;
   padding: 12px 32px;
   border-radius: var(--radius-pill);
   background: linear-gradient(135deg, #c59b5f 0%, #9f7942 100%);
@@ -2552,8 +2554,8 @@ img {
 
 .efooter-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.8fr 0.85fr 1.45fr;
-  gap: 32px;
+  grid-template-columns: 1.1fr 0.78fr 0.85fr 0.85fr 1.32fr;
+  gap: 28px;
   padding-bottom: 36px;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -4611,5 +4613,133 @@ img {
 @media (max-width: 640px) {
   .blog-journal-grid {
     grid-template-columns: 1fr;
+  }
+}
+/* Plan Trip Banner Actions & Legal / Traveler Care Pages */
+.plan-trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn-plan-phone,
+.btn-plan-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.btn-plan-phone {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(10px);
+}
+
+.btn-plan-phone:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-2px);
+}
+
+.btn-plan-wa {
+  background: rgba(37, 211, 102, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-plan-wa:hover {
+  background: #22c35e;
+  transform: translateY(-2px);
+}
+
+.legal-doc-card {
+  background: #ffffff;
+  border: 1px solid rgba(90, 45, 156, 0.1);
+  border-radius: 24px;
+  padding: 36px 40px;
+  box-shadow: 0 14px 36px rgba(38, 17, 71, 0.05);
+}
+
+.legal-doc-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--brand-deep);
+  margin: 26px 0 10px;
+}
+
+.legal-doc-card h2:first-child {
+  margin-top: 0;
+}
+
+.legal-doc-card p,
+.legal-doc-card li {
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.legal-doc-card ul {
+  padding-left: 20px;
+  margin: 10px 0 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.care-card {
+  background: #ffffff;
+  border: 1px solid rgba(90, 45, 156, 0.1);
+  border-radius: 22px;
+  padding: 28px 26px;
+  box-shadow: 0 12px 32px rgba(38, 17, 71, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.care-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(38, 17, 71, 0.09);
+}
+
+.care-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--brand-deep);
+  margin: 12px 0 10px;
+}
+
+.care-card p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 1100px) {
+  .efooter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .care-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .efooter-grid,
+  .care-grid {
+    grid-template-columns: 1fr;
+  }
+  .legal-doc-card {
+    padding: 24px 20px;
   }
 }
