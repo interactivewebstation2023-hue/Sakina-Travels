@@ -5918,3 +5918,20 @@ img {
     transition: none;
   }
 }
+/* Photorealistic 3D Parallax Landmark Layer for Package Pages */
+.pkg-landmark-bg {
+  position: fixed;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  transition: filter 0.35s ease;
+  will-change: transform, filter;
+}
+
+#pkgSky1 {
+  opacity: 0.46;
+}
