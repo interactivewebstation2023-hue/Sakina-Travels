@@ -237,7 +237,10 @@
     }
   }
 
+  registerWebMCPTools();
+
   document.addEventListener("DOMContentLoaded", async () => {
+    registerWebMCPTools();
     await Promise.all([
       injectPartial("global-header", "/partials/header.html"),
       injectPartial("global-footer", "/partials/footer.html")
@@ -247,14 +250,28 @@
     injectTrackingTags();
     initTopToBottomAirplane();
     initGlobalGSAPScroll();
-    registerWebMCPTools();
   });
 
+  function getModelContext() {
+    if (typeof document !== "undefined" && document.modelContext && typeof document.modelContext.registerTool === "function") {
+      return document.modelContext;
+    }
+    if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+      return navigator.modelContext;
+    }
+    return null;
+  }
+
   function registerWebMCPTools() {
-    if (!document.modelContext || typeof document.modelContext.registerTool !== "function") return;
-    const controller = new AbortController();
-    const signal = controller.signal;
-    window.addEventListener("pagehide", () => controller.abort(), { once: true });
+    const mc = getModelContext();
+    if (!mc) return;
+    if (!window.__sakinaWebMCPController) {
+      window.__sakinaWebMCPController = new AbortController();
+      window.__sakinaWebMCPTools = new Set();
+      window.addEventListener("pagehide", () => window.__sakinaWebMCPController.abort(), { once: true });
+    }
+    const signal = window.__sakinaWebMCPController.signal;
+    const registered = window.__sakinaWebMCPTools;
 
     const tools = [
       {
@@ -270,7 +287,8 @@
               description: "Catalog section to search."
             }
           },
-          required: ["query"]
+          required: ["query"],
+          additionalProperties: false
         },
         annotations: { readOnlyHint: true, consequentialHint: false },
         execute: async ({ query = "", category = "all" }) => {
@@ -313,7 +331,8 @@
             phone: { type: "string", description: "Phone or WhatsApp number." },
             message: { type: "string", description: "Travel dates, destination, or service request." }
           },
-          required: ["firstName", "email", "phone", "message"]
+          required: ["firstName", "email", "phone", "message"],
+          additionalProperties: false
         },
         annotations: { readOnlyHint: false, consequentialHint: true },
         execute: async ({ firstName, lastName = "", email, phone, message }) => {
@@ -350,7 +369,8 @@
             adults: { type: "integer", minimum: 1, description: "Number of adult travellers." },
             children: { type: "integer", minimum: 0, description: "Number of child travellers." }
           },
-          required: ["fullName", "travelDate", "adults"]
+          required: ["fullName", "travelDate", "adults"],
+          additionalProperties: false
         },
         annotations: { readOnlyHint: false, consequentialHint: false },
         execute: async ({ fullName, travelDate, adults = 2, children = 0 }) => {
@@ -380,8 +400,12 @@
     }
 
     for (const tool of tools) {
+      if (registered.has(tool.name)) continue;
+      registered.add(tool.name);
       try {
-        document.modelContext.registerTool(tool, { signal });
+        Promise.resolve(mc.registerTool(tool, { signal })).catch((err) => {
+          console.warn("WebMCP registration skipped:", err);
+        });
       } catch (err) {
         console.warn("WebMCP registration skipped:", err);
       }
