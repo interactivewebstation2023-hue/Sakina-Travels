@@ -170,11 +170,17 @@
     await initDashboard();
   }
 
-  // Check existing HttpOnly session
-  api("/api/admin/session").then((s) => {
-    if (s.authenticated) showAdmin();
-    else showLock();
-  }).catch(showLock);
+  // Strict Lock Policy: ALWAYS lock on page load / refresh, and clear server session on leave
+  showLock();
+  fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
+
+  window.addEventListener("pagehide", () => {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("/api/admin/logout");
+    } else {
+      fetch("/api/admin/logout", { method: "POST", credentials: "same-origin", keepalive: true }).catch(() => {});
+    }
+  });
 
   // Logout
   document.getElementById("logoutBtn").addEventListener("click", async () => {
