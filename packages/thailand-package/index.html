@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thailand Holiday Package from UAE — Sakina Travels</title>
   <meta name="description" content="8-Day Phuket Andaman Islands, Phi Phi Lagoon &amp; Bangkok City holiday from Dubai &amp; Abu Dhabi." />
-  <meta name="keywords" content="Sakina Travels, Thailand Holiday Package from UAE, UAE holiday packages, halal-friendly travel, Dubai travel agency" />
+  <meta name="keywords" content="Sakina Travels, Thailand Holiday Package from UAE, UAE holiday packages, halal-friendly travel" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.sakinatravel.ae/packages/thailand-package/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
@@ -23,65 +23,95 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae", "logo": "https://www.sakinatravel.ae/assets/logo-icon.png", "description": "8-Day Phuket Andaman Islands, Phi Phi Lagoon &amp; Bangkok City holiday from Dubai &amp; Abu Dhabi.", "telephone": ["+971569243872", "+971503871220"], "email": "info@sakinatravel.ae", "address": {"@type": "PostalAddress", "streetAddress": "F9RM+G5J", "addressLocality": "Abu Dhabi", "addressCountry": "AE"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
-  <script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0"}}</script>
+  <style>
+    body.pkg-bloom-body { margin: 0; background: #0a0b1c; color: #fff8ec; font: 300 17px/1.65 Outfit, sans-serif; overflow-x: hidden; }
+    .pkg-bloom-body main h1, .pkg-bloom-body main h2, .pkg-bloom-body main h3 { font-family: Marcellus, serif; font-weight: 400; line-height: 1.15; margin: 0 0 10px; }
+    .fx { position: fixed; pointer-events: none; }
+    .full { inset: 0; width: 100%; height: 100%; }
+    #s1, #s2, #s3 { z-index: 0; }
+    #s2, #s3, #stars, #moon { opacity: 0; }
+    #stars { z-index: 1; }
+    .orb { width: min(16vw, 120px); aspect-ratio: 1; border-radius: 50%; z-index: 1; }
+    #sun { left: 70%; background: radial-gradient(circle at 35% 35%, #fff7d0, #ffd36b 60%, #ff9d4d); box-shadow: 0 0 80px 30px #ffd36b66; }
+    #moon { left: 26%; background: radial-gradient(circle at 35% 35%, #fff, #dcd8f5 65%, #a9a4d6); box-shadow: 0 0 70px 20px #cfd0ff55; }
+    #bk { left: 50%; bottom: 15vh; width: min(110vw, 1100px); margin-left: calc(min(110vw, 1100px) / -2); z-index: 2; }
+    #fr { left: 50%; bottom: 8vh; height: min(60vh, 520px); margin-left: calc(min(60vh, 520px) * -0.28); z-index: 3; filter: drop-shadow(8px 14px 10px #0006); }
+    #gr { left: 0; bottom: 0; width: 100%; height: 18vh; z-index: 4; }
+    .side { bottom: 0; height: 100vh; z-index: 3; overflow: visible; transform-origin: 50% 100%; animation: pkgSway 7s ease-in-out infinite alternate; }
+    #sl { left: -9vw; }
+    #sr { right: -9vw; --f: -1; }
+    @keyframes pkgSway { from { transform: scaleX(var(--f, 1)) rotate(-1deg); } to { transform: scaleX(var(--f, 1)) rotate(1deg); } }
+    #fxc { z-index: 5; }
+    .pkg-bloom-main { position: relative; z-index: 6; }
+    .pkg-bloom-hero { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 100px 22px 0; }
+    .pkg-bloom-hero h1 { font-size: clamp(3rem, 9vw, 6.8rem); color: #fff8ec; text-shadow: 0 4px 30px #0a0b1c88; animation: pkgRise 1.4s both; }
+    .pkg-bloom-hero p { max-width: 34em; margin: 0 auto; color: #fff8ec; text-shadow: 0 2px 14px #0a0b1caa; animation: pkgRise 1.4s .3s both; }
+    .pkg-bloom-hero small { display: block; margin-top: 28px; letter-spacing: .3em; animation: pkgBob 1.8s infinite; color: #fff8ec; }
+    @keyframes pkgRise { from { opacity: 0; transform: translateY(40px); } }
+    @keyframes pkgBob { 50% { transform: translateY(10px); } }
+    .stop { min-height: 92vh; display: flex; align-items: center; padding: 0 max(5vw, 24px); }
+    .stop:nth-of-type(odd) { justify-content: flex-start; }
+    .stop:nth-of-type(even) { justify-content: flex-end; }
+    .stop .card {
+      max-width: 360px; padding: 26px; border-radius: 22px;
+      background: #0a0b1cb3; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid #ffffff2b; opacity: 0; transform: translateY(60px) scale(.96); transition: .8s; color: #fff8ec;
+    }
+    .stop.in .card { opacity: 1; transform: none; }
+    .stop .card h3 { color: #ffffff; font-size: 1.45rem; }
+    .stop .card p { color: #f1eaf9; margin: 0; }
+    .day { color: var(--acc); font: 600 .8rem Outfit, sans-serif; letter-spacing: .18em; margin-bottom: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 12px 0 0; list-style: none; justify-content: center; }
+    .chips li { padding: 5px 14px; border: 1px solid var(--acc); border-radius: 30px; font-size: .92rem; color: #fff8ec; }
+    .mid { justify-content: center !important; text-align: center; }
+    .mid .card { max-width: 580px; }
+    #book { min-height: 90vh; display: grid; place-items: center; padding: 70px 18px; }
+    #book .boarding-ticket { width: min(900px, 100%); }
+    @media(max-width:800px) {
+      .stop, .stop:nth-of-type(even) { justify-content: center; }
+      .side { opacity: .75; }
+      #sl { left: -22vw; }
+      #sr { right: -22vw; }
+    }
+    @media(prefers-reduced-motion:reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
 </head>
-<body>
+<body class="pkg-bloom-body">
   <div id="global-header"></div>
 
-  <!-- 3D SKY TRANSITION + WEBGL JETLINER -->
-  <img id="pkgLandmarkImg" class="pkg-landmark-bg" src="/assets/cities/thailand.png" alt="Phuket Andaman Karsts Thailand" />
-  <div class="pkg-sky-fx" id="pkgSky1" aria-hidden="true"></div>
-  <div class="pkg-sky-fx" id="pkgSky2" aria-hidden="true"></div>
-  <div class="pkg-sky-fx" id="pkgSky3" aria-hidden="true"></div>
-  <canvas id="pkg3dCanvas" data-landmark="andaman-karsts" class="pkg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="fx full" id="s1"></div>
+  <div class="fx full" id="s2"></div>
+  <div class="fx full" id="s3"></div>
+  <svg class="fx full" id="stars" aria-hidden="true"></svg>
+  <div class="fx orb" id="sun"></div>
+  <div class="fx orb" id="moon"></div>
+  <svg class="fx" id="bk" viewBox="0 0 800 400" aria-hidden="true"></svg>
+  <svg class="fx side" id="sl" viewBox="0 0 320 760" aria-hidden="true"></svg>
+  <svg class="fx side" id="sr" viewBox="0 0 320 760" aria-hidden="true"></svg>
+  <svg class="fx" id="fr" viewBox="0 0 200 360" aria-hidden="true"></svg>
+  <svg class="fx" id="gr" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path id="gp" d="M0 95Q360 20 720 70T1440 55V200H0Z"/></svg>
+  <canvas class="fx full" id="fxc"></canvas>
 
-  <main class="pkg-journey-main">
-    <section class="pkg-hero-3d">
-      <div class="container">
-        <div class="breadcrumb" style="color:#f6d98e;"><a href="/">Home</a> / <a href="/packages/">Packages</a> / <span>8 DAYS</span></div>
+  <main class="pkg-bloom-main">
+    <section class="pkg-bloom-hero">
+      <div>
         <h1>Thailand Holiday Package from UAE</h1>
         <p>8-Day Phuket Andaman Islands, Phi Phi Lagoon &amp; Bangkok City holiday from Dubai &amp; Abu Dhabi.</p>
-        <span class="pkg-scroll-cue">SCROLL TO FLY THROUGH YOUR ITINERARY ↓</span>
+        <small>SCROLL ↓</small>
       </div>
     </section>
 
-    <section class="pkg-stop">
-      <div class="pkg-stop-card">
-        <div class="pkg-stop-alt">DAY 1 · 8,000 FT</div>
-        <h3>Phuket Arrival &amp; Coastal Sunset</h3>
-        <p>Private Phuket airport transfer to your beachfront resort along the Andaman Sea.</p>
-      </div>
-    </section>
-    <section class="pkg-stop">
-      <div class="pkg-stop-card">
-        <div class="pkg-stop-alt">DAY 2 · 16,000 FT</div>
-        <h3>Phi Phi &amp; Maya Bay Speedboat</h3>
-        <p>Island-hop emerald limestone cliffs, snorkel crystal lagoons, and enjoy a halal beachside lunch.</p>
-      </div>
-    </section>
-    <section class="pkg-stop">
-      <div class="pkg-stop-card">
-        <div class="pkg-stop-alt">DAY 3 · 24,000 FT</div>
-        <h3>Phang Nga Bay &amp; James Bond Island</h3>
-        <p>Sea-canoe through hidden limestone caves and turquoise mangrove lagoons.</p>
-      </div>
-    </section>
-    <section class="pkg-stop">
-      <div class="pkg-stop-card">
-        <div class="pkg-stop-alt">DAY 4 · 32,000 FT</div>
-        <h3>Flight to Bangkok &amp; Chao Phraya</h3>
-        <p>Fly north to Bangkok for riverfront shopping, halal street food, and skyline views.</p>
-      </div>
-    </section>
+    <section class="stop"><div class="card"><div class="day">DAY 1</div><h3>Phuket Arrival &amp; Coastal Sunset</h3><p>Private Phuket airport transfer to your beachfront resort along the Andaman Sea.</p></div></section>
+    <section class="stop"><div class="card"><div class="day">DAY 2</div><h3>Phi Phi &amp; Maya Bay Speedboat</h3><p>Island-hop emerald limestone cliffs, snorkel crystal lagoons, and enjoy a halal beachside lunch.</p></div></section>
+    <section class="stop"><div class="card"><div class="day">DAY 3</div><h3>Phang Nga Bay &amp; James Bond Island</h3><p>Sea-canoe through hidden limestone caves and turquoise mangrove lagoons.</p></div></section>
+    <section class="stop"><div class="card"><div class="day">DAY 4</div><h3>Flight to Bangkok &amp; Chao Phraya</h3><p>Fly north to Bangkok for riverfront shopping, halal street food, and skyline views.</p></div></section>
 
-    <section class="pkg-stop is-mid">
-      <div class="pkg-stop-card">
-        <div class="pkg-stop-alt">INCLUDED IN YOUR PASS</div>
-        <h3>Packed for the Journey</h3>
-        <p>Every detail handled by our Abu Dhabi &amp; Dubai travel specialists.</p>
-        <ul class="pkg-chips-3d">
+    <section class="stop mid">
+      <div class="card">
+        <h3>What’s Included with Sakina</h3>
+        <ul class="chips">
           <li>4★ / 5★ Hotels</li>
           <li>Daily Breakfast</li>
           <li>Private Transfers</li>
@@ -89,52 +119,129 @@
           <li>Visa Guidance</li>
           <li>24/7 UAE Concierge</li>
         </ul>
+        <p style="margin-top:14px">Customised from Dubai &amp; Abu Dhabi with 24/7 WhatsApp concierge support.</p>
       </div>
     </section>
 
-    <section class="boarding-section" id="book">
-      <div class="container">
-        <div class="boarding-ticket">
-          <div class="boarding-stub">
-            <div>
-              <span class="boarding-kicker">BOARDING PASS</span>
-              <h3>8 DAYS</h3>
-            </div>
-            <div class="boarding-route">
-              <span>UAE</span>
-              <span>✈</span>
-              <span>HKT</span>
-            </div>
-            <div class="boarding-price-note">
-              <strong>Tailored UAE Package</strong><br />
-              Halal-friendly hotels &amp; transfers<br />
-              <small>Instant concierge quote via WhatsApp</small>
-            </div>
+    <section id="book">
+      <div class="boarding-ticket">
+        <div class="boarding-stub">
+          <div>
+            <span class="boarding-kicker">BOARDING PASS</span>
+            <h3>8 DAYS</h3>
           </div>
-          <form class="boarding-form" id="bookingForm" data-price="0.0" data-title="Thailand Holiday Package from UAE">
-            <label>Your name<input id="bookName" type="text" required placeholder="Full name" /></label>
-            <label>Travel date<input id="bookDate" type="date" required /></label>
-            <div class="booking-two">
-              <label>Adults<input id="bookAdults" type="number" min="1" value="2" /></label>
-              <label>Children<input id="bookChildren" type="number" min="0" value="0" /></label>
-            </div>
-            <div class="booking-total"><span>Total</span><strong id="bookTotal"></strong></div>
-            <button type="submit" class="booking-btn">Send enquiry on WhatsApp →</button>
-            <p class="booking-msg" id="bookMsg" role="alert"></p>
-          </form>
+          <div class="boarding-route">
+            <span>UAE</span>
+            <span>✈</span>
+            <span>HKT</span>
+          </div>
+          <div class="boarding-price-note">
+            <strong>Tailored UAE Package</strong><br />
+            Halal-friendly hotels &amp; transfers<br />
+            <small>Instant concierge quote via WhatsApp</small>
+          </div>
         </div>
-
-        <div style="max-width:920px;margin:28px auto 0;">
-          <iframe class="detail-map" title="Map of Thailand Holiday Package from UAE" loading="lazy" src="https://maps.google.com/maps?q=Phuket,Thailand&z=10&output=embed"></iframe>
-        </div>
+        <form class="boarding-form" id="bookingForm" data-price="0.0" data-title="Thailand Holiday Package from UAE">
+          <label>Your name<input id="bookName" type="text" required placeholder="Full name" /></label>
+          <label>Travel date<input id="bookDate" type="date" required /></label>
+          <div class="booking-two">
+            <label>Adults<input id="bookAdults" type="number" min="1" value="2" /></label>
+            <label>Children<input id="bookChildren" type="number" min="0" value="0" /></label>
+          </div>
+          <div class="booking-total"><span>Total</span><strong id="bookTotal"></strong></div>
+          <button type="submit" class="booking-btn">Send enquiry on WhatsApp →</button>
+          <p class="booking-msg" id="bookMsg" role="alert"></p>
+        </form>
+      </div>
+      <div style="width:min(900px,100%);margin-top:28px;">
+        <iframe class="detail-map" title="Map of Thailand Holiday Package from UAE" loading="lazy" src="https://maps.google.com/maps?q=Phuket,Thailand&z=10&output=embed"></iframe>
       </div>
     </section>
   </main>
 
-  <div id="global-footer" style="position:relative;z-index:5;background:#ffffff;"></div>
+  <div id="global-footer" style="position:relative;z-index:10;background:#ffffff;"></div>
   <script src="/js/subpage.js"></script>
   <script src="/js/detail-page.js"></script>
   <script src="/js/layout.js"></script>
-  <script type="module" src="/js/package3d.js"></script>
+  <script>
+    const C = {"acc": "#5fe0d0", "sky": [["#5ec6ff", "#d8f6ff"], ["#3b2f7a", "#ff8f5a", "#ffd27a"], ["#06122e", "#0d3a5c", "#1b4f6b"]], "g": "#1d8fa8", "back": ["karst"], "front": "boat", "side": ["palm"], "fx": {"c": "#fff3a0", "up": 1, "n": 40, "s": 3, "glow": 1, "round": 1}};
+    const R = Math.random, $ = (id) => document.getElementById(id), cl = (v) => Math.min(1, Math.max(0, v));
+    const P = (d, f) => `<path d="${d}" fill="${f}"/>`;
+    const dup = (s, id) => s + `<g clip-path="url(#${id})" opacity=".3" style="filter:brightness(0)">${s}</g>`;
+    const clip = (id, x, w, h) => `<clipPath id="${id}"><rect x="${x}" width="${w}" height="${h}"/></clipPath>`;
+    const BK = {
+      spires: () => dup([[400,60,40,250],[250,140,35,290],[550,140,35,290],[110,230,28,330],[690,230,28,330]].map(([x,y,w,b]) => P(`M${x-w} 400V${b}L${x} ${y}L${x+w} ${b}V400Z`,'#d9a441') + `<rect x="${x-w-6}" y="${b}" width="${2*w+12}" height="14" fill="#b8452a"/>`).join(''), 'rhB'),
+      karst: () => dup(P('M0 400L90 240Q140 150 200 240L260 400Z','#4f7f6a') + P('M210 400L320 130Q360 70 410 130L530 400Z','#4a7a66') + P('M480 400L600 210Q650 160 700 230L800 400Z','#527f6b'), 'rhB'),
+      skyline: () => { let s='', x=0, i=0; while(x<800){ const w=30+(i*17)%30, h=70+(i*53)%150; s += `<rect x="${x}" y="${400-h}" width="${w}" height="${h}" fill="#2b3566"/>`; x += w+4; i++; } s += P('M380 400V215H420V400Z','#2b3566') + P('M386 215V175H414V215ZM393 175V135H407V175Z','#2b3566') + `<rect x="399" y="70" width="2" height="66" fill="#2b3566"/>`; return dup(s, 'rhB'); },
+      flames: () => dup([[300,300,38],[400,350,42],[510,260,36]].map(([cx,h,w]) => P(`M${cx-w} 400C${cx-w-24} ${400-h*.45} ${cx-12} ${400-h*.6} ${cx} ${400-h}C${cx+14} ${400-h*.6} ${cx+w+24} ${400-h*.45} ${cx+w} 400Z`,'#4a9cc4')).join('') + `<rect x="150" y="360" width="500" height="40" fill="#35556e"/>`, 'rhB'),
+      bay: () => dup(P('M268 400L285 130H335L318 400Z','#c9c4b8') + P('M368 400L385 130H435L418 400Z','#c9c4b8') + P('M468 400L485 130H535L518 400Z','#c9c4b8') + P('M225 125H600L575 150H250Z','#e3ddd0') + [110,170,660,720].map(x => `<path d="M${x} 400V250" stroke="#4a3a52" stroke-width="10"/><ellipse cx="${x}" cy="240" rx="40" ry="22" fill="#2f8f6b"/>`).join(''), 'rhB'),
+      peaks: (pts, c) => { let d='M0 400', s=''; pts.forEach(([x,y], i) => { if(i) d += `L${(pts[i-1][0]+x)/2} 330`; d += `L${x} ${y}`; }); d += 'L800 400Z'; pts.forEach(([x,y]) => s += P(`M${x} ${y}L${x-40} ${y+52}L${x-18} ${y+44}L${x} ${y+62}L${x+20} ${y+44}L${x+40} ${y+52}Z`,'#fff')); return dup(P(d,c)+s, 'rhB'); }
+    };
+    const FR = {
+      prang: () => dup(P('M50 340V292H150V340Z','#e8dcc8') + P('M60 292V250H140V292Z','#e8dcc8') + P('M72 250V215L100 70L128 215V250Z','#efe4d0') + P('M50 250V205L64 165L78 205V250Z','#e8dcc8') + P('M122 250V205L136 165L150 205V250Z','#e8dcc8') + P('M92 130H108V215H92Z','#c9a24b') + P('M97 20h6v60h-6z','#c9a24b') + P('M100 40L112 90H88Z','#c9a24b'), 'rhF'),
+      boat: () => dup(P('M8 292Q40 332 110 332H188L172 318H112Q58 316 8 292Z','#c9632e') + `<path d="M82 318V272M150 318V272" stroke="#5a3a1c" stroke-width="4"/>` + P('M76 272H160L148 250H88Z','#2a6f8f') + `<rect x="10" y="284" width="5" height="26" fill="#e84a5f"/><rect x="17" y="288" width="5" height="26" fill="#f4c45a"/><rect x="24" y="292" width="5" height="26" fill="#4ac0e8"/>`, 'rhF'),
+      liberty: () => dup(P('M58 340V282H142V340Z','#b9b4a6') + P('M78 282L84 160Q100 140 116 160L122 282Z','#5fa593') + `<circle cx="100" cy="142" r="14" fill="#5fa593"/><path d="M112 160L140 76" stroke="#5fa593" stroke-width="9" stroke-linecap="round"/>` + P('M132 76H148L144 56H136Z','#e2b23c') + `<circle cx="140" cy="48" r="9" fill="#ffd98a"/><path d="M88 134L82 118M94 130L92 112M100 128V108M106 130L108 112M112 134L118 118" stroke="#5fa593" stroke-width="4"/>` + P('M80 190H94V240H80Z','#4a8f7d'), 'rhF'),
+      church: () => dup(P('M50 340V240H150V340Z','#a9a29a') + P('M80 240V196H120V240Z','#b8b1a8') + P('M74 196L100 112L126 196Z','#6a5d57') + `<rect x="98" y="84" width="4" height="30" fill="#6a5d57"/><rect x="92" y="94" width="16" height="4" fill="#6a5d57"/>` + P('M92 340V290Q100 276 108 290V340Z','#3a332f'), 'rhF'),
+      maiden: () => dup(P('M62 340V130Q100 108 138 130V340Z','#c8b08a') + P('M138 150Q168 200 150 270L138 270Z','#b89c74') + `<rect x="62" y="120" width="76" height="14" fill="#b89c74"/><rect x="94" y="170" width="6" height="30" fill="#4a3a2a"/><rect x="94" y="240" width="6" height="30" fill="#4a3a2a"/>`, 'rhF'),
+      garni: () => dup(P('M14 340V322H186V340ZM26 322V312H174V322Z','#cdb892') + [40,60,80,100,120,140].map(x => `<rect x="${x}" y="232" width="10" height="80" fill="#d9c4a0"/>`).join('') + P('M20 232H180V216H20Z','#d9c4a0') + P('M16 216L100 166L184 216Z','#cdb892'), 'rhF'),
+      mosque: () => dup(P('M36 340V250H164V340Z','#f2eadb') + P('M54 250Q100 140 146 250Z','#e2b23c') + `<rect x="97" y="110" width="6" height="34" fill="#e2b23c"/>` + P('M168 340V150H182V340Z','#f2eadb') + P('M165 150L175 108L185 150Z','#e2b23c') + P('M30 250Q45 215 60 250Z','#e2b23c'), 'rhF')
+    };
+    const SD = {
+      tree: (a) => { let s = `<defs><linearGradient id="bkg" x1="0" x2="1"><stop offset="0" stop-color="#7a5242"/><stop offset=".5" stop-color="#4a2e24"/><stop offset="1" stop-color="#25140f"/></linearGradient></defs><path d="M140 760C132 610 172 530 122 430C98 385 90 335 110 282L152 300C150 380 192 440 192 520C196 620 202 700 214 760Z" fill="url(#bkg)"/><g stroke="#3b241c" stroke-linecap="round" fill="none"><path d="M130 390Q60 330 24 250" stroke-width="14"/><path d="M122 300Q150 200 204 130" stroke-width="12"/><path d="M158 340Q236 296 300 200" stroke-width="12"/></g>`; [[40,230],[110,140],[210,110],[290,190],[160,220],[70,330],[250,300]].forEach(([x,y]) => { [[a[0],1],[a[1],.8],[a[2],.5]].forEach(([c,k]) => { for(let i=0;i<5;i++) s += `<circle cx="${x+(R()-.5)*90*k-(k<1?8:0)}" cy="${y+(R()-.5)*80*k-(k<1?8:0)}" r="${(26+R()*24)*k}" fill="${c}" opacity=".93"/>`; }); }); return s; },
+      palm: () => { let s = `<path d="M135 760C125 600 175 450 158 290" stroke="#6b4a32" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M145 760C135 600 185 450 168 290" stroke="#2c1c10" stroke-width="10" fill="none" opacity=".5"/>`; [-160,-125,-90,-55,-20,15,50].forEach((a,i) => s += `<path d="M160 290Q230 220 310 270Q230 250 160 300Z" fill="${i%2?'#2e8b57':'#3fae6a'}" transform="rotate(${a} 160 290)"/>`); return s; },
+      pine: (c) => { let s = ''; for(let i=0;i<6;i++){ const y=690-i*100, w=120-i*14; s += P(`M${160-w} ${y}L160 ${y-130}L${160+w} ${y}Z`, c); } return dup(`<rect x="150" y="690" width="20" height="70" fill="#4a2e24"/>` + s, 'rhS'); },
+      tower: () => { let s='', w=''; for(let r=0;r<20;r++) for(let c=0;c<4;c++) if((r*3+c)%4) w += `<rect x="${88+c*40}" y="${170+r*28}" width="14" height="14"/>`; return dup(`<rect x="70" y="140" width="180" height="620" fill="#2b3566"/><rect x="60" y="130" width="200" height="14" fill="#3a4580"/>`, 'rhS') + `<g class="win" fill="#ffd98a" opacity="0">${w}</g>`; }
+    };
+
+    $('bk').innerHTML = clip('rhB',400,400,400) + BK[C.back[0]](...C.back.slice(1));
+    $('fr').innerHTML = clip('rhF',100,100,360) + FR[C.front]();
+    const sd = clip('rhS',160,160,760) + SD[C.side[0]](C.side[1]);
+    $('sl').innerHTML = sd; $('sr').innerHTML = sd;
+    $('gp').setAttribute('fill', C.g);
+    document.documentElement.style.setProperty('--acc', C.acc);
+    $('s1').style.background = `linear-gradient(${C.sky[0].join(',')})`;
+    $('s2').style.background = `linear-gradient(${C.sky[1].join(',')})`;
+    $('s3').style.background = `linear-gradient(${C.sky[2].join(',')})`;
+    $('stars').innerHTML = Array.from({length:90}, (_,i) => `<circle cx="${(i*37.7)%100}%" cy="${(i*23.1)%75}%" r="${i%4?1:1.8}" fill="#fff"/>`).join('');
+
+    const cv = $('fxc'), cx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = C.fx;
+    let W, H;
+    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+    size(); addEventListener('resize', size);
+    const spawn = (q) => { q.x = R()*W; q.y = F.up ? H+10 : -10; return q; };
+    const Q = Array.from({length:F.n}, () => { const q = spawn({s:F.s*(.6+R()*.9), v:(.5+R()*1.1)*(F.up?-.8:1), r:R()*6, w:R()*6}); q.y = R()*H; return q; });
+    function loop() {
+      cx.clearRect(0,0,W,H); cx.fillStyle = F.c; cx.shadowColor = F.c; cx.shadowBlur = F.glow ? 12 : 0;
+      for(const q of Q){
+        q.y += q.v; q.x += Math.sin(q.w += .02)*.8; q.r += .03;
+        if(q.y > H+12 || q.y < -12) spawn(q);
+        cx.save(); cx.translate(q.x,q.y); cx.rotate(q.r); cx.scale(1, F.round ? 1 : .55+.45*Math.sin(q.r*2));
+        cx.beginPath(); cx.ellipse(0,0,q.s, F.round ? q.s : q.s*.6, 0,0,7); cx.fill(); cx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    if(!still) loop();
+
+    const ease = (t) => 1 - Math.pow(1-t, 3), stops = [...document.querySelectorAll('.stop')], wins = [...document.querySelectorAll('.win')];
+    function tick() {
+      const p = cl(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)), n = cl((p-.55)/.3);
+      $('s2').style.opacity = cl(1 - Math.abs(p-.5)/.3);
+      $('s3').style.opacity = $('stars').style.opacity = n;
+      $('bk').style.transform = `translateY(${(1-ease(cl((p-.04)/.3)))*75}vh)`;
+      $('fr').style.transform = `translateY(${(1-ease(cl((p-.28)/.3)))*70}vh)`;
+      $('bk').style.filter = `brightness(${1-.5*n}) drop-shadow(0 20px 20px #0004)`;
+      $('fr').style.filter = `brightness(${1-.25*n}) drop-shadow(0 0 ${n*22}px #ffd98a) drop-shadow(8px 14px 10px #0006)`;
+      ['sl','sr','gr'].forEach((i) => $(i).style.filter = `brightness(${1-.55*n})`);
+      wins.forEach((w) => w.style.opacity = n);
+      $('sun').style.top = (12 + cl((p-.08)/.5)*66) + 'vh';
+      $('sun').style.opacity = 1 - cl((p-.55)/.1);
+      $('moon').style.top = (82 - cl((p-.55)/.35)*68) + 'vh';
+      $('moon').style.opacity = cl((p-.55)/.12);
+      stops.forEach((s) => s.classList.toggle('in', s.getBoundingClientRect().top < innerHeight*.7));
+    }
+    addEventListener('scroll', () => requestAnimationFrame(tick), {passive:true});
+    addEventListener('resize', tick);
+    tick();
+  </script>
 </body>
 </html>
