@@ -275,19 +275,33 @@ function parsePageSeoAndSections(html) {
   let idx = 0;
   while ((m = secRe.exec(html)) !== null) {
     const inner = m[3];
-    const hM = inner.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i);
+    const hM = inner.match(/<(h[1-6])([^>]*)>([\s\S]*?)<\/\1>/i);
     const pM = inner.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
     const imgM = inner.match(/<img\s+[^>]*src=["']([^"']*)["'][^>]*>/i);
     const altM = imgM ? imgM[0].match(/alt=["']([^"']*)["']/i) : null;
     sections.push({
       index: idx++,
       tag: m[1].toLowerCase(),
-      heading: hM ? stripTags(hM[1]) : "",
+      headingTag: hM ? hM[1].toLowerCase() : "h2",
+      heading: hM ? stripTags(hM[3]) : "",
       text: pM ? stripTags(pM[1]) : "",
       image: imgM ? imgM[1] : "",
       imageAlt: altM ? unescHtml(altM[1]) : ""
     });
-    if (idx >= 25) break;
+    if (idx >= 30) break;
+  }
+
+  const images = [];
+  const allImgRe = /<img\s+[^>]*>/gi;
+  let im;
+  let imgIdx = 0;
+  while ((im = allImgRe.exec(html)) !== null) {
+    const srcM = im[0].match(/src=["']([^"']*)["']/i);
+    const altM2 = im[0].match(/alt=["']([^"']*)["']/i);
+    if (srcM) {
+      images.push({ index: imgIdx++, src: srcM[1], alt: altM2 ? unescHtml(altM2[1]) : "" });
+    }
+    if (imgIdx >= 60) break;
   }
 
   return {
@@ -299,7 +313,8 @@ function parsePageSeoAndSections(html) {
     ogDescription: getMeta("property", "og:description"),
     ogImage: getMeta("property", "og:image"),
     schemaJson: ldM ? ldM[1].trim() : "",
-    sections
+    sections,
+    images
   };
 }
 
@@ -357,13 +372,25 @@ function updatePageHtml(html, payload) {
       if (!ed) return full;
       let nextInner = inner;
       if (typeof ed.heading === "string" && ed.heading.trim()) {
-        nextInner = nextInner.replace(/(<h[1-3][^>]*>)([\s\S]*?)(<\/h[1-3]>)/i, `$1${escHtml(ed.heading)}$3`);
+        const nextTag = /^h[1-6]$/i.test(ed.headingTag || "") ? ed.headingTag.toLowerCase() : null;
+        nextInner = nextInner.replace(/<(h[1-6])([^>]*)>([\s\S]*?)<\/\1>/i, (hf, oldT, hAttrs) => {
+          const t = nextTag || oldT.toLowerCase();
+          return `<${t}${hAttrs}>${escHtml(ed.heading)}</${t}>`;
+        });
       }
       if (typeof ed.text === "string" && ed.text.trim()) {
         nextInner = nextInner.replace(/(<p[^>]*>)([\s\S]*?)(<\/p>)/i, `$1${escHtml(ed.text)}$3`);
       }
       if (typeof ed.image === "string" && ed.image.trim()) {
         nextInner = nextInner.replace(/(<img\s+[^>]*src=["'])([^"']*)(["'])/i, `$1${escHtml(ed.image)}$3`);
+      }
+      if (typeof ed.imageAlt === "string") {
+        nextInner = nextInner.replace(/<img\s+[^>]*>/i, (imgTag) => {
+          if (/alt=["'][^"']*["']/i.test(imgTag)) {
+            return imgTag.replace(/alt=["'][^"']*["']/i, `alt="${escHtml(ed.imageAlt)}"`);
+          }
+          return imgTag.replace(/<img\s+/i, `<img alt="${escHtml(ed.imageAlt)}" `);
+        });
       }
       return `<${tag}${attrs}>${nextInner}</${tag}>`;
     });
@@ -372,13 +399,39 @@ function updatePageHtml(html, payload) {
     const newSecs = payload.sections.filter((s) => s.isNew && (s.heading || s.text));
     if (newSecs.length) {
       const newHtml = newSecs.map((s) => {
-        const imgTag = s.image ? `<img src="${escHtml(s.image)}" alt="${escHtml(s.heading || "Sakina Travels")}" style="width:100%;max-height:360px;object-fit:cover;border-radius:18px;margin-bottom:18px;" loading="lazy" />` : "";
-        return `\n  <section class="section">\n    <div class="container">\n      <div class="detail-box">\n        ${imgTag}\n        <h2>${escHtml(s.heading || "")}</h2>\n        <p>${escHtml(s.text || "")}</p>\n      </div>\n    </div>\n  </section>`;
+        const hTag = /^h[1-6]$/i.test(s.headingTag || "") ? s.headingTag.toLowerCase() : "h2";
+        const imgTag = s.image ? `<img src="${escHtml(s.image)}" alt="${escHtml(s.imageAlt || s.heading || "Sakina Travels")}" style="width:100%;max-height:360px;object-fit:cover;border-radius:18px;margin-bottom:18px;" loading="lazy" />` : "";
+        return `\n  <section class="section">\n    <div class="container">\n      <div class="detail-box">\n        ${imgTag}\n        <${hTag}>${escHtml(s.heading || "")}</${hTag}>\n        <p>${escHtml(s.text || "")}</p>\n      </div>\n    </div>\n  </section>`;
       }).join("\n");
       if (out.includes('<div id="global-footer"></div>')) {
         out = out.replace('<div id="global-footer"></div>', `${newHtml}\n  <div id="global-footer"></div>`);
       }
     }
+  }
+
+  // Apply page-wide image src & alt text updates
+  if (Array.isArray(payload.images) && payload.images.length) {
+    const imgMap = new Map();
+    payload.images.forEach((im) => {
+      if (typeof im.index === "number") imgMap.set(im.index, im);
+    });
+    let curImgIdx = 0;
+    out = out.replace(/<img\s+[^>]*>/gi, (imgTag) => {
+      const ed = imgMap.get(curImgIdx++);
+      if (!ed) return imgTag;
+      let nextTag = imgTag;
+      if (typeof ed.src === "string" && ed.src.trim()) {
+        nextTag = nextTag.replace(/(src=["'])([^"']*)(["'])/i, `$1${escHtml(ed.src)}$3`);
+      }
+      if (typeof ed.alt === "string") {
+        if (/alt=["'][^"']*["']/i.test(nextTag)) {
+          nextTag = nextTag.replace(/alt=["'][^"']*["']/i, `alt="${escHtml(ed.alt)}"`);
+        } else {
+          nextTag = nextTag.replace(/<img\s+/i, `<img alt="${escHtml(ed.alt)}" `);
+        }
+      }
+      return nextTag;
+    });
   }
   return out;
 }
@@ -825,7 +878,7 @@ async function handleRequest(req, res) {
         if (!file) return sendJson(res, 404, { error: "Page not found" }, adminHeaders);
         const html = fs.readFileSync(file, "utf8");
         const faqs = [];
-        const re = /<article\s+class=["']faq-card["'][^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/article>/gi;
+        const re = /<article\s+class=["'](?:faq-card|faq-phys-card)["'][^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/article>/gi;
         let m;
         while ((m = re.exec(html)) !== null) {
           faqs.push({ q: stripTags(m[1]), a: stripTags(m[2]) });
@@ -838,14 +891,21 @@ async function handleRequest(req, res) {
         const file = resolvePageFile(pagePath || "/");
         if (!file) return sendJson(res, 404, { error: "Page not found" }, adminHeaders);
         let html = fs.readFileSync(file, "utf8");
-        const cards = (faqs || []).map((f) => `          <article class="faq-card">\n            <h3>${escHtml(f.q)}</h3>\n            <p>${escHtml(f.a)}</p>\n          </article>`).join("\n");
+        const physRe = /(<div\s+class=["']faq-physics-hint["'][\s\S]*?<\/div>)([\s\S]*?)(<\/div>\s*<\/section>)/i;
         const gridRe = /(<div\s+class=["']faq-grid["'][^>]*>)([\s\S]*?)(<\/div>\s*<\/div>\s*<\/section>)/i;
+        if (physRe.test(html)) {
+          const physCards = (faqs || []).map((f) => `        <article class="faq-phys-card">\n          <h3>${escHtml(f.q)}</h3>\n          <p>${escHtml(f.a)}</p>\n        </article>`).join("\n\n");
+          html = html.replace(physRe, `$1\n\n${physCards}\n      $3`);
+          safeWriteFile(file, html);
+          return sendJson(res, 200, { ok: true }, adminHeaders);
+        }
         if (gridRe.test(html)) {
+          const cards = (faqs || []).map((f) => `          <article class="faq-card">\n            <h3>${escHtml(f.q)}</h3>\n            <p>${escHtml(f.a)}</p>\n          </article>`).join("\n");
           html = html.replace(gridRe, `$1\n${cards}\n        $3`);
           safeWriteFile(file, html);
           return sendJson(res, 200, { ok: true }, adminHeaders);
         }
-        return sendJson(res, 400, { error: "Selected page does not have a .faq-grid section" }, adminHeaders);
+        return sendJson(res, 400, { error: "Selected page does not have an FAQ section" }, adminHeaders);
       }
 
       if (pathname === "/api/admin/catalog" && req.method === "GET") {
@@ -880,6 +940,41 @@ async function handleRequest(req, res) {
         const dir = path.join(ROOT, folder, slugify(slug));
         if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true });
         return sendJson(res, 200, { ok: true }, adminHeaders);
+      }
+
+      if (pathname === "/api/admin/blog" && req.method === "GET") {
+        const slug = slugify(urlObj.searchParams.get("slug") || "");
+        const idx = path.join(ROOT, "blog", slug, "index.html");
+        if (!fs.existsSync(idx)) return sendJson(res, 404, { error: "Blog not found" }, adminHeaders);
+        const h = fs.readFileSync(idx, "utf8");
+        const titleM = h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+        const metaTM = h.match(/<title>([\s\S]*?)<\/title>/i);
+        const metaDM = h.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+        const catM = h.match(/<span\s+class=["']blog-cat-badge["'][^>]*>([\s\S]*?)<\/span>/i);
+        const imgM = h.match(/<div\s+class=["']article-cover-wrap["'][^>]*>[\s\S]*?<img\s+[^>]*src=["']([^"']*)["']/i);
+        const blocks = [];
+        const artM = h.match(/<article\s+class=["']article-body["'][^>]*>([\s\S]*?)<\/article>/i);
+        const artHtml = artM ? artM[1] : h;
+        const secRe = /<div\s+class=["']article-section-block["'][^>]*>([\s\S]*?)<\/div>/gi;
+        let sm;
+        while ((sm = secRe.exec(artHtml)) !== null) {
+          const inner = sm[1];
+          const hm = inner.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+          const pm = inner.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+          if (hm) blocks.push({ type: "heading", content: stripTags(hm[1]) });
+          if (pm) blocks.push({ type: "paragraph", content: stripTags(pm[1]) });
+          if (!hm && !pm && inner.trim()) blocks.push({ type: "html", content: inner.trim() });
+        }
+        return sendJson(res, 200, {
+          slug,
+          title: titleM ? stripTags(titleM[1]) : slug,
+          category: catM ? stripTags(catM[1]) : "Dubai Guide",
+          readTime: "4 min read",
+          image: imgM ? imgM[1] : "/assets/dubai-sunset.png",
+          metaTitle: metaTM ? unescHtml(metaTM[1]).replace(/\s*—\s*Sakina Travels Blog$/i, "") : "",
+          metaDesc: metaDM ? unescHtml(metaDM[1]) : "",
+          blocks
+        }, adminHeaders);
       }
 
       if (pathname === "/api/admin/blogs" && req.method === "GET") {

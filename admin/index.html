@@ -99,10 +99,17 @@
 
         <div class="card" style="margin-top:20px;">
           <div class="card-head-row">
-            <h3>Section-wise Content &amp; Image Editor</h3>
+            <h3>Section-wise Content, Heading Tag &amp; Image Editor</h3>
             <button type="button" class="btn-outline" id="addSectionBtn">+ Add New Section</button>
           </div>
           <div id="sectionsList" class="sections-list"></div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <div class="card-head-row">
+            <h3>Page-Wise Images &amp; Alt Text Editor</h3>
+          </div>
+          <div id="pageImagesList" class="sections-list"></div>
         </div>
       </section>
 
@@ -188,7 +195,10 @@
               <button type="button" class="btn-outline btn-sm" data-block="iframe">+ Iframe</button>
             </div>
             <div id="blogBlocks" class="sections-list"></div>
-            <button type="button" class="btn-primary" id="publishBlogBtn" style="margin-top:14px;">Publish Blog Post →</button>
+            <div class="panel-actions" style="margin-top:14px;">
+              <button type="button" class="btn-primary" id="publishBlogBtn">Publish Blog Post →</button>
+              <button type="button" class="btn-outline" id="cancelEditBlogBtn" hidden>Cancel Edit</button>
+            </div>
           </div>
 
           <div class="card">

@@ -232,9 +232,11 @@
 
   // State
   let currentSections = [];
+  let currentPageImages = [];
   let deletedIndices = [];
   let currentFaqs = [];
   let blogBlocks = [];
+  let editingBlogSlug = null;
   let currentJobs = [];
 
   async function initDashboard() {
@@ -261,8 +263,10 @@
     document.getElementById("seoOgImage").value = data.ogImage || "";
     document.getElementById("seoSchema").value = data.schemaJson || "";
     currentSections = data.sections || [];
+    currentPageImages = data.images || [];
     deletedIndices = [];
     renderSections();
+    renderPageImages();
   }
 
   function updateDescCounter() {
@@ -292,21 +296,33 @@
           <strong>${s.isNew ? "New Section" : `Section #${s.index + 1} (&lt;${s.tag}&gt;)`}</strong>
           <button type="button" class="btn-danger btn-sm del-sec-btn">Delete Section</button>
         </div>
-        <label>Heading<input type="text" class="sec-h" value="${(s.heading || "").replace(/"/g, "&quot;")}" /></label>
+        <div class="grid-2-tight">
+          <label>Heading Tag
+            <select class="sec-htag">
+              ${["h1", "h2", "h3", "h4", "h5", "h6"].map((t) => `<option value="${t}" ${(s.headingTag || "h2") === t ? "selected" : ""}>&lt;${t.toUpperCase()}&gt;</option>`).join("")}
+            </select>
+          </label>
+          <label>Heading Text<input type="text" class="sec-h" value="${(s.heading || "").replace(/"/g, "&quot;")}" /></label>
+        </div>
         <label>Text / Paragraph<textarea rows="2" class="sec-p">${s.text || ""}</textarea></label>
-        <label>Image URL or Upload
-          <div class="upload-row">
-            <input type="text" class="sec-img" value="${(s.image || "").replace(/"/g, "&quot;")}" />
-            <input type="file" accept="image/*" class="sec-file" />
-          </div>
-        </label>
+        <div class="grid-2-tight">
+          <label>Image URL or Upload
+            <div class="upload-row">
+              <input type="text" class="sec-img" value="${(s.image || "").replace(/"/g, "&quot;")}" />
+              <input type="file" accept="image/*" class="sec-file" />
+            </div>
+          </label>
+          <label>Image Alt Text<input type="text" class="sec-alt" value="${(s.imageAlt || "").replace(/"/g, "&quot;")}" placeholder="Describe image for SEO" /></label>
+        </div>
       </div>
     `).join("");
 
     wrap.querySelectorAll(".sub-card").forEach((card, i) => {
+      card.querySelector(".sec-htag").onchange = (e) => { currentSections[i].headingTag = e.target.value; };
       card.querySelector(".sec-h").oninput = (e) => { currentSections[i].heading = e.target.value; };
       card.querySelector(".sec-p").oninput = (e) => { currentSections[i].text = e.target.value; };
       card.querySelector(".sec-img").oninput = (e) => { currentSections[i].image = e.target.value; };
+      card.querySelector(".sec-alt").oninput = (e) => { currentSections[i].imageAlt = e.target.value; };
       card.querySelector(".sec-file").onchange = async (e) => {
         if (!e.target.files[0]) return;
         const url = await uploadFile(e.target.files[0]);
@@ -324,8 +340,46 @@
     });
   }
 
+  function renderPageImages() {
+    const wrap = document.getElementById("pageImagesList");
+    if (!wrap) return;
+    if (!currentPageImages.length) {
+      wrap.innerHTML = "<p style='color:var(--muted);font-size:0.88rem;'>No &lt;img&gt; elements found on this page.</p>";
+      return;
+    }
+    wrap.innerHTML = currentPageImages.map((im, i) => `
+      <div class="sub-card" data-im="${i}">
+        <div class="sub-card-head">
+          <strong>Image #${im.index + 1}</strong>
+          <img src="${im.src}" alt="" style="width:64px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />
+        </div>
+        <div class="grid-2-tight">
+          <label>Image URL or Upload
+            <div class="upload-row">
+              <input type="text" class="pi-src" value="${(im.src || "").replace(/"/g, "&quot;")}" />
+              <input type="file" accept="image/*" class="pi-file" />
+            </div>
+          </label>
+          <label>Alt Text (SEO)<input type="text" class="pi-alt" value="${(im.alt || "").replace(/"/g, "&quot;")}" placeholder="Descriptive alt text" /></label>
+        </div>
+      </div>
+    `).join("");
+
+    wrap.querySelectorAll(".sub-card").forEach((card, i) => {
+      card.querySelector(".pi-src").oninput = (e) => { currentPageImages[i].src = e.target.value; };
+      card.querySelector(".pi-alt").oninput = (e) => { currentPageImages[i].alt = e.target.value; };
+      card.querySelector(".pi-file").onchange = async (e) => {
+        if (!e.target.files[0]) return;
+        const url = await uploadFile(e.target.files[0]);
+        currentPageImages[i].src = url;
+        card.querySelector(".pi-src").value = url;
+        toast("Image uploaded!");
+      };
+    });
+  }
+
   document.getElementById("addSectionBtn").onclick = () => {
-    currentSections.push({ isNew: true, tag: "section", heading: "", text: "", image: "" });
+    currentSections.push({ isNew: true, tag: "section", headingTag: "h2", heading: "", text: "", image: "", imageAlt: "" });
     renderSections();
   };
 
@@ -344,10 +398,11 @@
           ogImage: document.getElementById("seoOgImage").value,
           schemaJson: document.getElementById("seoSchema").value,
           sections: currentSections,
+          images: currentPageImages,
           deletedIndices
         })
       });
-      toast("Page SEO & Content saved!");
+      toast("Page SEO, Headings, Images & Content saved!");
     } catch (e) { toast(e.message); }
   };
 
@@ -474,13 +529,26 @@
     renderBlogBlocks();
   });
 
+  function resetBlogForm() {
+    editingBlogSlug = null;
+    document.getElementById("blogTitle").value = "";
+    document.getElementById("blogSlug").value = "";
+    document.getElementById("blogMetaTitle").value = "";
+    document.getElementById("blogMetaDesc").value = "";
+    blogBlocks = [];
+    renderBlogBlocks();
+    document.getElementById("publishBlogBtn").textContent = "Publish Blog Post →";
+    document.getElementById("cancelEditBlogBtn").hidden = true;
+  }
+  document.getElementById("cancelEditBlogBtn").onclick = resetBlogForm;
+
   document.getElementById("publishBlogBtn").onclick = async () => {
     try {
       const r = await api("/api/admin/blogs", {
         method: "POST",
         body: JSON.stringify({
           title: document.getElementById("blogTitle").value,
-          slug: document.getElementById("blogSlug").value,
+          slug: editingBlogSlug || document.getElementById("blogSlug").value,
           category: document.getElementById("blogCat").value,
           readTime: document.getElementById("blogRead").value,
           image: document.getElementById("blogImage").value,
@@ -489,9 +557,8 @@
           blocks: blogBlocks
         })
       });
-      toast(`Published ${r.url}`);
-      blogBlocks = [];
-      renderBlogBlocks();
+      toast(editingBlogSlug ? `Updated ${r.url}` : `Published ${r.url}`);
+      resetBlogForm();
       loadBlogs();
     } catch (e) { toast(e.message); }
   };
@@ -504,11 +571,32 @@
       <div class="item-row">
         <div><strong>${b.title}</strong><small>${b.url}</small></div>
         <div class="panel-actions">
+          <button type="button" class="btn-outline btn-sm edit-blog-btn" data-slug="${b.slug}">Edit</button>
           <a href="${b.url}" target="_blank" class="btn-outline btn-sm">Read</a>
           <button type="button" class="btn-danger btn-sm del-blog-btn" data-slug="${b.slug}">Delete</button>
         </div>
       </div>
     `).join("");
+    wrap.querySelectorAll(".edit-blog-btn").forEach((btn) => {
+      btn.onclick = async () => {
+        try {
+          const d = await api(`/api/admin/blog?slug=${encodeURIComponent(btn.dataset.slug)}`);
+          editingBlogSlug = d.slug;
+          document.getElementById("blogTitle").value = d.title || "";
+          document.getElementById("blogSlug").value = d.slug || "";
+          document.getElementById("blogCat").value = d.category || "Dubai Guide";
+          document.getElementById("blogRead").value = d.readTime || "4 min read";
+          document.getElementById("blogImage").value = d.image || "/assets/dubai-sunset.png";
+          document.getElementById("blogMetaTitle").value = d.metaTitle || "";
+          document.getElementById("blogMetaDesc").value = d.metaDesc || "";
+          blogBlocks = d.blocks || [];
+          renderBlogBlocks();
+          document.getElementById("publishBlogBtn").textContent = "Update Blog Post →";
+          document.getElementById("cancelEditBlogBtn").hidden = false;
+          toast(`Loaded "${d.title}" for editing`);
+        } catch (e) { toast(e.message); }
+      };
+    });
     wrap.querySelectorAll(".del-blog-btn").forEach((btn) => {
       btn.onclick = async () => {
         if (!confirm(`Delete blog ${btn.dataset.slug}?`)) return;
