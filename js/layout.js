@@ -150,6 +150,33 @@
     const ring = document.getElementById("scrollTopRingCircle");
     const CIRC = 138;
 
+    const pkgMilestones = Array.from(document.querySelectorAll(".pkg-stop-alt")).map((el) => {
+      const m = el.textContent.match(/^(DAY\s+\d+)\s*·\s*([\d,]+)\s*FT$/i);
+      if (!m) return null;
+      return { el, day: m[1], ft: parseInt(m[2].replace(/,/g, ""), 10) || 8000 };
+    }).filter(Boolean);
+
+    function getSyncedFt(p) {
+      if (!pkgMilestones.length) return Math.round(p * 38000);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pts = [{ y: 0, ft: 0 }];
+      pkgMilestones.forEach((m) => {
+        const cardTop = m.el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45;
+        pts.push({ y: Math.max(1, Math.min(maxScroll, cardTop)), ft: m.ft });
+      });
+      pts.push({ y: maxScroll, ft: 38000 });
+
+      const curY = window.scrollY;
+      for (let i = 0; i < pts.length - 1; i++) {
+        if (curY >= pts[i].y && curY <= pts[i + 1].y) {
+          const span = Math.max(1, pts[i + 1].y - pts[i].y);
+          const t = (curY - pts[i].y) / span;
+          return Math.round(pts[i].ft + (pts[i + 1].ft - pts[i].ft) * t);
+        }
+      }
+      return 38000;
+    }
+
     function updateProgress() {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
@@ -158,8 +185,9 @@
         plane.style.top = (p * 100).toFixed(2) + "%";
       }
       if (ftEl) {
+        const curFt = getSyncedFt(p);
         ftEl.style.top = (p * 100).toFixed(2) + "%";
-        ftEl.textContent = `${Math.round(p * 38000).toLocaleString("en-US")} FT`;
+        ftEl.textContent = `${curFt.toLocaleString("en-US")} FT`;
       }
       if (ring) {
         ring.style.strokeDashoffset = (CIRC * (1 - p)).toFixed(1);

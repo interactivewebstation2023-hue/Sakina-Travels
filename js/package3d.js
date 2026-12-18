@@ -17,18 +17,6 @@ import * as THREE from "three";
   const altEl = document.getElementById("pkgAltVal");
   const fillEl = document.getElementById("pkgHudFill");
   const stops = Array.from(document.querySelectorAll(".pkg-stop"));
-  const altLabels = stops.map((s) => {
-    const el = s.querySelector(".pkg-stop-alt");
-    if (!el) return null;
-    const m = el.textContent.match(/^(DAY\s+\d+)\s*·\s*([\d,]+)\s*FT$/i);
-    if (!m) return null;
-    return {
-      stop: s,
-      el,
-      day: m[1],
-      targetFt: parseInt(m[2].replace(/,/g, ""), 10) || 8000
-    };
-  }).filter(Boolean);
   const cl = (v) => Math.min(1, Math.max(0, v));
 
   const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
@@ -44,16 +32,6 @@ import * as THREE from "three";
     const p = cl(window.scrollY / maxScroll);
     if (sky2) sky2.style.opacity = cl((p - 0.12) / 0.35).toFixed(3);
     if (sky3) sky3.style.opacity = cl((p - 0.45) / 0.4).toFixed(3);
-
-    if (!reducedMotion) {
-      altLabels.forEach((item, idx) => {
-        const rect = item.stop.getBoundingClientRect();
-        const localP = cl((window.innerHeight * 0.92 - rect.top) / (window.innerHeight * 0.52));
-        const prevFt = idx === 0 ? 0 : altLabels[idx - 1].targetFt;
-        const curFt = Math.round(prevFt + (item.targetFt - prevFt) * localP);
-        item.el.textContent = `${item.day} · ${curFt.toLocaleString("en-US")} FT`;
-      });
-    }
 
     if (landmarkImg && !reducedMotion) {
       const scale = 1.04 + p * 0.14;

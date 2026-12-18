@@ -16,18 +16,6 @@ import * as THREE from "three";
   const sky2 = document.getElementById("pkgSky2");
   const sky3 = document.getElementById("pkgSky3");
   const stops = Array.from(document.querySelectorAll(".pkg-stop"));
-  const altLabels = stops.map((s) => {
-    const el = s.querySelector(".pkg-stop-alt");
-    if (!el) return null;
-    const m = el.textContent.match(/^(DAY\s+\d+)\s*·\s*([\d,]+)\s*FT$/i);
-    if (!m) return null;
-    return {
-      stop: s,
-      el,
-      day: m[1],
-      targetFt: parseInt(m[2].replace(/,/g, ""), 10) || 8000
-    };
-  }).filter(Boolean);
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cl = (v) => Math.min(1, Math.max(0, v));
@@ -47,17 +35,6 @@ import * as THREE from "three";
     // Day/Sunset -> Twilight -> Starry Night
     if (sky2) sky2.style.opacity = cl((p - 0.14) / 0.32).toFixed(3);
     if (sky3) sky3.style.opacity = cl((p - 0.46) / 0.38).toFixed(3);
-
-    // Live scroll-driven FT climb on each Day card
-    if (!reducedMotion) {
-      altLabels.forEach((item, idx) => {
-        const rect = item.stop.getBoundingClientRect();
-        const localP = cl((window.innerHeight * 0.92 - rect.top) / (window.innerHeight * 0.52));
-        const prevFt = idx === 0 ? 0 : altLabels[idx - 1].targetFt;
-        const curFt = Math.round(prevFt + (item.targetFt - prevFt) * localP);
-        item.el.textContent = `${item.day} · ${curFt.toLocaleString("en-US")} FT`;
-      });
-    }
 
     if (!reducedMotion) {
       // Mount Fuji: large & dramatic from 0% -> 58% scroll, rises & zooms then fades out
