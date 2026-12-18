@@ -36,23 +36,23 @@ import * as THREE from "three";
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-  camera.position.set(0, 0.15, 4.9);
+  camera.position.set(0, 0.2, 6.8);
 
-  // Studio lighting for crisp 3D globe inside dedicated light stage
-  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
-  const keyLight = new THREE.DirectionalLight(0xf6d98e, 1.8);
+  // Studio lighting for full-hero 3D globe
+  scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+  const keyLight = new THREE.DirectionalLight(0xf6d98e, 1.75);
   keyLight.position.set(5, 6, 5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(0xd14d9b, 6, 18);
+  const rimLight = new THREE.PointLight(0xd14d9b, 5, 18);
   rimLight.position.set(-4, -2, 3);
   scene.add(rimLight);
 
   const globeGroup = new THREE.Group();
-  globeGroup.position.set(0, 0, 0);
+  globeGroup.position.set(-0.35, 0.05, 0);
   scene.add(globeGroup);
 
-  const GLOBE_R = 1.28;
+  const GLOBE_R = 1.65;
 
   // 1. Rich Royal Violet-Indigo Globe (clearly visible, zero text overlap)
   const sphereGeo = new THREE.SphereGeometry(GLOBE_R, 48, 36);
