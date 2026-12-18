@@ -35,28 +35,33 @@ import * as THREE from "three";
   renderer.setSize(w, h, false);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-  camera.position.set(0, 0.4, 7.2);
+  const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+  camera.position.set(0, 0.2, 7.6);
 
-  // Lighting
-  scene.add(new THREE.AmbientLight(0xdcc8ff, 0.85));
-  const keyLight = new THREE.DirectionalLight(0xf6d98e, 1.8);
+  // Soft daylight-balanced studio lighting for light luxury theme
+  scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+  const keyLight = new THREE.DirectionalLight(0xf6d98e, 1.65);
   keyLight.position.set(5, 6, 5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(0xd14d9b, 8, 20);
+  const rimLight = new THREE.PointLight(0xd14d9b, 5, 18);
   rimLight.position.set(-4, -2, 3);
   scene.add(rimLight);
 
   const globeGroup = new THREE.Group();
+  globeGroup.position.set(-0.55, 0.05, 0);
   scene.add(globeGroup);
 
-  // 1. Core Royal Violet Globe
-  const sphereGeo = new THREE.SphereGeometry(2.05, 48, 36);
+  const GLOBE_R = 1.38;
+
+  // 1. Core Royal Violet-Indigo Globe (compact & crisp)
+  const sphereGeo = new THREE.SphereGeometry(GLOBE_R, 48, 36);
   const sphereMat = new THREE.MeshStandardMaterial({
-    color: 0x261147,
-    roughness: 0.48,
-    metalness: 0.55
+    color: 0x452282,
+    emissive: 0x261147,
+    emissiveIntensity: 0.32,
+    roughness: 0.38,
+    metalness: 0.35
   });
   globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
@@ -65,21 +70,21 @@ import * as THREE from "three";
     color: 0xc59b5f,
     wireframe: true,
     transparent: true,
-    opacity: 0.18
+    opacity: 0.3
   });
-  globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.07, 24, 18), wireMat));
+  globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(GLOBE_R + 0.02, 24, 18), wireMat));
 
   // 3. Equatorial Gold Orbital Ring
   const orbitRing = new THREE.Mesh(
-    new THREE.TorusGeometry(2.65, 0.015, 12, 96),
-    new THREE.MeshBasicMaterial({ color: 0xf6d98e, transparent: true, opacity: 0.55 })
+    new THREE.TorusGeometry(GLOBE_R + 0.44, 0.013, 12, 96),
+    new THREE.MeshBasicMaterial({ color: 0xc59b5f, transparent: true, opacity: 0.6 })
   );
   orbitRing.rotation.x = Math.PI * 0.42;
   orbitRing.rotation.y = -0.25;
   globeGroup.add(orbitRing);
 
   // Helper: lat/lon -> 3D Vector3 on sphere
-  function latLonToVec3(lat, lon, radius = 2.08) {
+  function latLonToVec3(lat, lon, radius = GLOBE_R + 0.03) {
     const phi = (90 - lat) * (Math.PI / 180);
     const theta = (lon + 180) * (Math.PI / 180);
     return new THREE.Vector3(
@@ -90,10 +95,10 @@ import * as THREE from "three";
   }
 
   // UAE Hub (Dubai / Abu Dhabi: 24.45° N, 54.37° E)
-  const uaePos = latLonToVec3(24.45, 54.37, 2.09);
+  const uaePos = latLonToVec3(24.45, 54.37, GLOBE_R + 0.04);
   const uaeBeacon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.075, 16, 16),
-    new THREE.MeshBasicMaterial({ color: 0xf6d98e })
+    new THREE.SphereGeometry(0.06, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xd14d9b })
   );
   uaeBeacon.position.copy(uaePos);
   globeGroup.add(uaeBeacon);
@@ -113,14 +118,14 @@ import * as THREE from "three";
   const nodeMat = new THREE.MeshBasicMaterial({ color: 0xffe39e });
 
   hubs.forEach((hPos) => {
-    const dest = latLonToVec3(hPos.lat, hPos.lon, 2.09);
+    const dest = latLonToVec3(hPos.lat, hPos.lon, GLOBE_R + 0.04);
     const node = new THREE.Mesh(nodeGeo, nodeMat);
     node.position.copy(dest);
     globeGroup.add(node);
 
-    const mid = uaePos.clone().add(dest).multiplyScalar(0.5).normalize().multiplyScalar(2.75);
+    const mid = uaePos.clone().add(dest).multiplyScalar(0.5).normalize().multiplyScalar(GLOBE_R + 0.52);
     const curve = new THREE.QuadraticBezierCurve3(uaePos, mid, dest);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.014, 6, false), arcMat);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.012, 6, false), arcMat);
     globeGroup.add(tube);
   });
 

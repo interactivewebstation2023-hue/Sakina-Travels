@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://www.sakinatravel.ae/blog/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sakina Travels" />
   <meta property="og:title" content="Travel Blog &amp; UAE Guides" />
   <meta property="og:description" content="Stories, visa tips, Dubai &amp; Abu Dhabi activity guides, and luxury hotel insights from Sakina Travel LLC." />
@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="Travel Blog &amp; UAE Guides" />
   <meta name="twitter:description" content="Stories, visa tips, Dubai &amp; Abu Dhabi activity guides, and luxury hotel insights from Sakina Travel LLC." />
   <meta name="twitter:image" content="https://www.sakinatravel.ae/assets/dubai-sunset.png" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Travel Blog & UAE Guides", "description": "Stories, visa tips, Dubai & Abu Dhabi activity guides, and luxury hotel insights from Sakina Travel LLC.", "image": "https://www.sakinatravel.ae/assets/dubai-sunset.png", "publisher": {"@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Travel Blog &amp; UAE Guides", "description": "Stories, visa tips, Dubai &amp; Abu Dhabi activity guides, and luxury hotel insights from Sakina Travel LLC.", "image": "https://www.sakinatravel.ae/assets/dubai-sunset.png", "publisher": {"@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,71 +28,134 @@
 </head>
 <body>
   <div id="global-header"></div>
-  <section class="page-hero">
+
+  <section class="blog-editorial-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / <span>Blog</span></div>
+      <div class="breadcrumb"><a href="/">Home</a> / <span>Sakina Travel Journal</span></div>
       <h1>Sakina Travel Journal &amp; Guides</h1>
-      <p>Insider tips for UAE travellers — Dubai &amp; Abu Dhabi guides, visa checklists, and halal-friendly destination stories.</p>
+      <p>Curated insider stories for UAE travellers — Dubai &amp; Abu Dhabi guides, visa checklists, luxury hotel reviews, and halal-friendly family itineraries.</p>
+      <div class="blog-filter-row" id="blogFilterRow">
+        <button type="button" class="blog-filter-btn is-active" data-cat="All Stories">All Stories</button>
+        <button type="button" class="blog-filter-btn" data-cat="Dubai Guide">Dubai Guide</button>
+        <button type="button" class="blog-filter-btn" data-cat="Travel Tips">Travel Tips</button>
+        <button type="button" class="blog-filter-btn" data-cat="Visa Guidance">Visa Guidance</button>
+        <button type="button" class="blog-filter-btn" data-cat="Abu Dhabi &amp; Dubai">Abu Dhabi &amp; Dubai</button>
+        <button type="button" class="blog-filter-btn" data-cat="Luxury Stays">Luxury Stays</button>
+        <button type="button" class="blog-filter-btn" data-cat="Weekend Getaways">Weekend Getaways</button>
+      </div>
     </div>
   </section>
-  <section class="section"><div class="container"><div class="blog-grid">
-        <article class="blog-card">
-          <img src="/assets/dubai-sunset.png" alt="Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss" loading="lazy" />
-          <div class="blog-body">
-            <span class="blog-meta">Dubai Guide • December 2026 • 4 min read</span>
-            <h2>Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss</h2>
+
+  <section class="section">
+    <div class="container">
+      <article class="blog-featured-card" id="blogFeatured">
+        <div class="blog-featured-media">
+          <img src="/assets/dubai-sunset.png" alt="Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss" />
+        </div>
+        <div class="blog-featured-body">
+          <span class="blog-cat-badge">Featured Story • Dubai Guide</span>
+          <h2>Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss</h2>
+          <p>Dubai reveals its true magic between 4:30 PM and midnight — when golden desert light softens the skyline, old Dubai souks come alive with oud and cardamom, and the Marina glows across the water.</p>
+          <a href="/blog/dubai-sunset-to-night-guide/" class="btn-primary">Read Featured Story →</a>
+        </div>
+      </article>
+
+      <div class="blog-journal-grid" id="blogJournalGrid">
+        <article class="blog-journal-card" data-cat="Dubai Guide">
+          <div class="blog-journal-media">
+            <img src="/assets/dubai-sunset.png" alt="Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss" loading="lazy" />
+            <span class="blog-cat-badge">Dubai Guide</span>
+          </div>
+          <div class="blog-journal-body">
+            <span class="blog-journal-meta">December 2026 • 4 min read</span>
+            <h3>Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss</h3>
             <p>From eating dates in Al Seef souks and 4x4 Jeep desert safaris to Burj Khalifa At The Top and Marina yacht cruises.</p>
             <a href="/blog/dubai-sunset-to-night-guide/" class="card-link">Read Full Article →</a>
           </div>
         </article>
-        <article class="blog-card">
-          <img src="/assets/cities/japan.png" alt="How to Plan a Halal-Friendly Family Trip from the UAE" loading="lazy" />
-          <div class="blog-body">
-            <span class="blog-meta">Travel Tips • December 2026 • 5 min read</span>
-            <h2>How to Plan a Halal-Friendly Family Trip from the UAE</h2>
+        <article class="blog-journal-card" data-cat="Travel Tips">
+          <div class="blog-journal-media">
+            <img src="/assets/cities/japan.png" alt="How to Plan a Halal-Friendly Family Trip from the UAE" loading="lazy" />
+            <span class="blog-cat-badge">Travel Tips</span>
+          </div>
+          <div class="blog-journal-body">
+            <span class="blog-journal-meta">December 2026 • 5 min read</span>
+            <h3>How to Plan a Halal-Friendly Family Trip from the UAE</h3>
             <p>Our step-by-step guide to choosing halal-friendly resorts, private transfers, and stress-free itineraries across Europe and Asia.</p>
             <a href="/blog/halal-friendly-family-travel-uae/" class="card-link">Read Full Article →</a>
           </div>
         </article>
-        <article class="blog-card">
-          <img src="/assets/cities/georgia.png" alt="UAE Residents’ Complete Checklist for Schengen, UK &amp; Japan Visas" loading="lazy" />
-          <div class="blog-body">
-            <span class="blog-meta">Visa Guidance • December 2026 • 4 min read</span>
-            <h2>UAE Residents’ Complete Checklist for Schengen, UK &amp; Japan Visas</h2>
+        <article class="blog-journal-card" data-cat="Visa Guidance">
+          <div class="blog-journal-media">
+            <img src="/assets/cities/georgia.png" alt="UAE Residents’ Complete Checklist for Schengen, UK &amp; Japan Visas" loading="lazy" />
+            <span class="blog-cat-badge">Visa Guidance</span>
+          </div>
+          <div class="blog-journal-body">
+            <span class="blog-journal-meta">December 2026 • 4 min read</span>
+            <h3>UAE Residents’ Complete Checklist for Schengen, UK &amp; Japan Visas</h3>
             <p>Avoid embassy delays with our verified document checklist, travel insurance rules, and appointment tips from Abu Dhabi &amp; Dubai.</p>
             <a href="/blog/uae-residents-visa-checklist/" class="card-link">Read Full Article →</a>
           </div>
         </article>
-        <article class="blog-card">
-          <img src="/assets/activities/skydive-palm.png" alt="Yas Island vs Dubai Theme Parks: Which Should Your Family Pick?" loading="lazy" />
-          <div class="blog-body">
-            <span class="blog-meta">Abu Dhabi &amp; Dubai • December 2026 • 4 min read</span>
-            <h2>Yas Island vs Dubai Theme Parks: Which Should Your Family Pick?</h2>
+        <article class="blog-journal-card" data-cat="Abu Dhabi &amp; Dubai">
+          <div class="blog-journal-media">
+            <img src="/assets/activities/skydive-palm.png" alt="Yas Island vs Dubai Theme Parks: Which Should Your Family Pick?" loading="lazy" />
+            <span class="blog-cat-badge">Abu Dhabi &amp; Dubai</span>
+          </div>
+          <div class="blog-journal-body">
+            <span class="blog-journal-meta">December 2026 • 4 min read</span>
+            <h3>Yas Island vs Dubai Theme Parks: Which Should Your Family Pick?</h3>
             <p>Compare Ferrari World, Warner Bros. World, SeaWorld Abu Dhabi, IMG Worlds, and Atlantis Aquaventure before you book.</p>
             <a href="/blog/yas-island-vs-dubai-theme-parks/" class="card-link">Read Full Article →</a>
           </div>
         </article>
-        <article class="blog-card">
-          <img src="/assets/dubai-night.png" alt="Top 5 Luxury Beachfront Hotels in Dubai &amp; Abu Dhabi for 2026" loading="lazy" />
-          <div class="blog-body">
-            <span class="blog-meta">Luxury Stays • December 2026 • 5 min read</span>
-            <h2>Top 5 Luxury Beachfront Hotels in Dubai &amp; Abu Dhabi for 2026</h2>
+        <article class="blog-journal-card" data-cat="Luxury Stays">
+          <div class="blog-journal-media">
+            <img src="/assets/dubai-night.png" alt="Top 5 Luxury Beachfront Hotels in Dubai &amp; Abu Dhabi for 2026" loading="lazy" />
+            <span class="blog-cat-badge">Luxury Stays</span>
+          </div>
+          <div class="blog-journal-body">
+            <span class="blog-journal-meta">December 2026 • 5 min read</span>
+            <h3>Top 5 Luxury Beachfront Hotels in Dubai &amp; Abu Dhabi for 2026</h3>
             <p>Inside Atlantis The Royal, Emirates Palace Mandarin Oriental, St. Regis Saadiyat Island, and Jumeirah Marsa Al Arab.</p>
             <a href="/blog/top-luxury-hotels-dubai-abu-dhabi/" class="card-link">Read Full Article →</a>
           </div>
         </article>
-        <article class="blog-card">
-          <img src="/assets/cities/baku.png" alt="4 Nights in Baku or Tbilisi? Choosing Your Next Quick UAE Escape" loading="lazy" />
-          <div class="blog-body">
-            <span class="blog-meta">Weekend Getaways • December 2026 • 4 min read</span>
-            <h2>4 Nights in Baku or Tbilisi? Choosing Your Next Quick UAE Escape</h2>
+        <article class="blog-journal-card" data-cat="Weekend Getaways">
+          <div class="blog-journal-media">
+            <img src="/assets/cities/baku.png" alt="4 Nights in Baku or Tbilisi? Choosing Your Next Quick UAE Escape" loading="lazy" />
+            <span class="blog-cat-badge">Weekend Getaways</span>
+          </div>
+          <div class="blog-journal-body">
+            <span class="blog-journal-meta">December 2026 • 4 min read</span>
+            <h3>4 Nights in Baku or Tbilisi? Choosing Your Next Quick UAE Escape</h3>
             <p>Just a 3-hour flight from Dubai — compare Azerbaijan’s Flame Towers and Caspian breeze with Georgia’s alpine peaks.</p>
             <a href="/blog/baku-vs-tbilisi-weekend-escape/" class="card-link">Read Full Article →</a>
           </div>
         </article>
-      </div></div></section>
+      </div>
+    </div>
+  </section>
+
   <div id="global-footer"></div>
   <script src="/js/subpage.js"></script>
   <script src="/js/layout.js"></script>
+  <script>
+    (function () {
+      var row = document.getElementById('blogFilterRow');
+      var cards = document.querySelectorAll('#blogJournalGrid .blog-journal-card');
+      if (!row) return;
+      row.addEventListener('click', function (e) {
+        var btn = e.target.closest('.blog-filter-btn');
+        if (!btn) return;
+        row.querySelectorAll('.blog-filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var cat = btn.getAttribute('data-cat');
+        cards.forEach(function (card) {
+          card.style.display = (cat === 'All Stories' || card.getAttribute('data-cat') === cat) ? '' : 'none';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
