@@ -3,145 +3,518 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luxury Hotels &amp; Guides — Sakina Travels</title>
+  <title>Luxury Hotels &amp; Guides — Dubai, Abu Dhabi &amp; London | Sakina Travels</title>
   <meta name="description" content="Handpicked 5-star beachfront resorts, Downtown icons, and Mayfair/Knightsbridge addresses with Sakina Travels’ preferred UAE partner rates." />
-  <meta name="keywords" content="Sakina Travels, Dubai travel agency, Abu Dhabi travel agency, UAE holiday packages, halal-friendly travel, Dubai activities, visa assistance UAE" />
+  <meta name="keywords" content="Sakina Travels, Dubai luxury hotels, Abu Dhabi hotels, London Knightsbridge hotels, UAE travel agency" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.sakinatravel.ae/hotels/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sakina Travels" />
-  <meta property="og:title" content="Luxury Hotels &amp; Guides — Sakina Travels" />
+  <meta property="og:title" content="Luxury Hotels &amp; Guides — Dubai, Abu Dhabi &amp; London | Sakina Travels" />
   <meta property="og:description" content="Handpicked 5-star beachfront resorts, Downtown icons, and Mayfair/Knightsbridge addresses with Sakina Travels’ preferred UAE partner rates." />
   <meta property="og:url" content="https://www.sakinatravel.ae/hotels/" />
-  <meta property="og:image" content="https://www.sakinatravel.ae/assets/logo-icon.png" />
+  <meta property="og:image" content="https://www.sakinatravel.ae/assets/dubai-sunset.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Luxury Hotels &amp; Guides — Sakina Travels" />
+  <meta name="twitter:title" content="Luxury Hotels &amp; Guides — Dubai, Abu Dhabi &amp; London | Sakina Travels" />
   <meta name="twitter:description" content="Handpicked 5-star beachfront resorts, Downtown icons, and Mayfair/Knightsbridge addresses with Sakina Travels’ preferred UAE partner rates." />
-  <meta name="twitter:image" content="https://www.sakinatravel.ae/assets/logo-icon.png" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae", "logo": "https://www.sakinatravel.ae/assets/logo-icon.png", "image": "https://www.sakinatravel.ae/assets/logo-icon.png", "description": "Handpicked 5-star beachfront resorts, Downtown icons, and Mayfair/Knightsbridge addresses with Sakina Travels’ preferred UAE partner rates.", "telephone": ["+971569243872", "+971503871220"], "email": "info@sakinatravel.ae", "address": {"@type": "PostalAddress", "streetAddress": "F9RM+G5J", "addressLocality": "Abu Dhabi", "addressCountry": "AE"}}</script>
+  <meta name="twitter:image" content="https://www.sakinatravel.ae/assets/dubai-sunset.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae", "logo": "https://www.sakinatravel.ae/assets/logo-icon.png", "description": "Handpicked 5-star beachfront resorts, Downtown icons, and Mayfair/Knightsbridge addresses with Sakina Travels’ preferred UAE partner rates.", "telephone": ["+971569243872", "+971503871220"], "email": "info@sakinatravel.ae", "address": {"@type": "PostalAddress", "streetAddress": "F9RM+G5J", "addressLocality": "Abu Dhabi", "addressCountry": "AE"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0"}}</script>
 </head>
 <body>
   <div id="global-header"></div>
-  <section class="page-hero">
+
+  <section class="hotels-3d-hero" id="hotels3dStage">
+    <canvas id="hotels3dCanvas" class="hotels-3d-canvas" aria-hidden="true"></canvas>
     <div class="container">
-      <div class="breadcrumb"><a href="/">Home</a> / <span>Luxury Hotels</span></div>
-      <h1>Dubai, Abu Dhabi &amp; London Luxury Hotels</h1>
-      <p>Handpicked 5-star beachfront resorts, Downtown icons, and Mayfair/Knightsbridge addresses with Sakina Travels’ preferred UAE partner rates.</p>
+      <div class="breadcrumb" style="color:var(--gold-bright);"><a href="/">Home</a> / <span>Luxury Hotels</span></div>
+      <h1>Dubai, Abu Dhabi &amp; London<br />Luxury Hotels</h1>
+      <p>21 handpicked 5-star &amp; boutique properties with preferred UAE partner rates, complimentary breakfast perks, and 24/7 concierge care.</p>
     </div>
   </section>
-  <section class="section">
+
+  <div class="container">
+    <div class="hotel-search-float">
+      <div class="hs-field">
+        <label for="hsDest">Destination</label>
+        <select id="hsDest">
+          <option value="all">All Cities (21 Hotels)</option>
+          <option value="dubai">Dubai (7 Hotels)</option>
+          <option value="abu-dhabi">Abu Dhabi (9 Hotels)</option>
+          <option value="london">London (5 Hotels)</option>
+        </select>
+      </div>
+      <div class="hs-field">
+        <label for="hsDate">Check-In Date</label>
+        <input id="hsDate" type="date" />
+      </div>
+      <div class="hs-field">
+        <label for="hsGuests">Guests</label>
+        <select id="hsGuests">
+          <option>2 Adults</option>
+          <option>2 Adults, 2 Children</option>
+          <option>Family Suite (4+ Guests)</option>
+        </select>
+      </div>
+      <button type="button" id="hsSearchBtn" class="btn-primary">Search Hotels →</button>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:16px;">
     <div class="container">
-      <div class="regions-bar" style="margin-top:0; margin-bottom:32px;">
-        <div class="regions-header"><h3>Hotel Guides</h3></div>
+      <div class="regions-bar" style="margin-top:0;margin-bottom:28px;">
+        <div class="regions-header"><h3>City Hospitality Dossiers</h3></div>
         <div class="regions-chips">
-          <a href="/guides/dubai-luxury-hotels/" class="region-chip">Dubai Luxury Hotels Guide →</a>
-          <a href="/guides/abu-dhabi-hotels/" class="region-chip">Abu Dhabi Hotel Guide →</a>
-          <a href="/guides/london-luxury-hotels/" class="region-chip">London Luxury Hotels Guide →</a>
+          <a href="/guides/dubai-luxury-hotels/" class="region-chip">Dubai Luxury Hotels Guide (7) →</a>
+          <a href="/guides/abu-dhabi-hotels/" class="region-chip">Abu Dhabi Hotel Guide (9) →</a>
+          <a href="/guides/london-luxury-hotels/" class="region-chip">London Luxury Hotels Guide (5) →</a>
         </div>
       </div>
-      <div class="filter-bar">
-        <button class="filter-btn is-active" data-filter="all">All Hotels (21)</button>
-        <button class="filter-btn" data-filter="dubai">Dubai</button>
-        <button class="filter-btn" data-filter="abu-dhabi">Abu Dhabi</button>
-        <button class="filter-btn" data-filter="london">London</button>
-      </div>
-      <div class="packages-grid">
-        <article class="package-card" data-category="dubai">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="Atlantis The Royal" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Dubai</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Atlantis The Royal</h3><p class="card-meta">Palm Jumeirah • Crescent Road, The Palm...</p><a href="/hotels/atlantis-the-royal/" class="card-link">View Hotel →</a></div>
+
+      <div class="hotel-catalog-layout">
+        <aside class="hotel-filter-sidebar">
+          <div class="hf-group">
+            <h3>City / Portfolio</h3>
+            <label class="hf-check"><input type="checkbox" class="hf-city" value="dubai" /> Dubai Luxury (7)</label>
+            <label class="hf-check"><input type="checkbox" class="hf-city" value="abu-dhabi" /> Abu Dhabi (9)</label>
+            <label class="hf-check"><input type="checkbox" class="hf-city" value="london" /> London Mayfair &amp; Knightsbridge (5)</label>
+          </div>
+          <div class="hf-group">
+            <h3>Rating Tier</h3>
+            <label class="hf-check"><input type="checkbox" class="hf-star" value="5-Star" /> 5-Star Flagship Luxury</label>
+            <label class="hf-check"><input type="checkbox" class="hf-star" value="4-Star" /> 4-Star Deluxe Boutique</label>
+            <label class="hf-check"><input type="checkbox" class="hf-star" value="3-Star" /> 3-Star Smart Value</label>
+          </div>
+          <div class="hf-group">
+            <h3>Ideal Experience</h3>
+            <label class="hf-check"><input type="checkbox" class="hf-tag" value="beach" /> Private Beach &amp; Resort</label>
+            <label class="hf-check"><input type="checkbox" class="hf-tag" value="family" /> Family &amp; Theme Parks</label>
+            <label class="hf-check"><input type="checkbox" class="hf-tag" value="shopping" /> Shopping &amp; City Landmarks</label>
+            <label class="hf-check"><input type="checkbox" class="hf-tag" value="wellness" /> Spa, Golf &amp; Wellness</label>
+          </div>
+          <button type="button" id="hfClearBtn" class="btn-outline" style="width:100%;justify-content:center;">Clear Filters</button>
+        </aside>
+
+        <div>
+          <div class="hotel-results-toolbar">
+            <strong id="hotelCountNum">21 Properties Found</strong>
+            <div class="hotel-view-controls">
+              <select id="hotelSort" class="view-toggle-btn">
+                <option value="featured">Sort: Curated Order</option>
+                <option value="az">Sort: Name A–Z</option>
+                <option value="city">Sort: By City</option>
+              </select>
+              <button type="button" class="view-toggle-btn is-active" data-view="grid">Grid</button>
+              <button type="button" class="view-toggle-btn" data-view="list">List</button>
+            </div>
+          </div>
+          <div class="hotels-results-grid" id="hotelsResultsGrid">
+        <article class="hotel-prop-card" data-city="dubai" data-stars="5-Star" data-tag="shopping" data-name="address dubai mall">
+          <div class="hotel-prop-media">
+            <img src="/assets/hotels/address-dubai-mall.png" alt="Address Dubai Mall" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Dubai</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Downtown Dubai • Sheikh Mohammed Bin Rashid Boulevard</span>
+            <h3>Address Dubai Mall</h3>
+            <p>Direct indoor link to Dubai Mall & Burj Khalifa infinity pool. Flagship urban luxury hotel directly connected to Dubai Mall and Chinatown, framing uninterrupted front-row views of Burj Khalifa and The Dubai Fountain.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Address Hotels + Resorts</span>
+              <a href="/hotels/address-dubai-mall/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="dubai">
-          <div class="card-visual"><img src="/assets/dubai-night.png" alt="Address Dubai Mall" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Dubai</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Address Dubai Mall</h3><p class="card-meta">Downtown Dubai • Sheikh Mohammed Bin Rashid Boulevard...</p><a href="/hotels/address-dubai-mall/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="dubai" data-stars="5-Star" data-tag="beach" data-name="atlantis the royal">
+          <div class="hotel-prop-media">
+            <img src="/assets/hotels/atlantis-the-royal.png" alt="Atlantis The Royal" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Dubai</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Palm Jumeirah • Crescent Road, The Palm</span>
+            <h3>Atlantis The Royal</h3>
+            <p>795 rooms/suites, Cloud 22 sky pool & celebrity chef dining. Architectural ultra-luxury beachfront landmark designed by Kohn Pedersen Fox with cantilevered sky-courts, 2km private beach, and Skyblaze fire-and-water fountain.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Kerzner International</span>
+              <a href="/hotels/atlantis-the-royal/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="dubai">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="Jumeirah Marsa Al Arab" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Dubai</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Jumeirah Marsa Al Arab</h3><p class="card-meta">Umm Suqeim 3 • Jumeirah Beach Road Peninsula...</p><a href="/hotels/jumeirah-marsa-al-arab/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="dubai" data-stars="5-Star" data-tag="beach" data-name="the ritz-carlton, dubai">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="The Ritz-Carlton, Dubai" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Dubai</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">JBR / Dubai Marina • Al Mamsha Street</span>
+            <h3>The Ritz-Carlton, Dubai</h3>
+            <p>Low-rise boutique beachfront estate with lush private gardens. Intimate Mediterranean-inspired low-rise beachfront resort nestled amid 35,000 sq. m. of manicured gardens along The Walk at JBR.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">The Ritz-Carlton</span>
+              <a href="/hotels/ritz-carlton-dubai/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="dubai">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="Mandarin Oriental Jumeira, Dubai" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Dubai</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Mandarin Oriental Jumeira, Dubai</h3><p class="card-meta">Mandarin Oriental Jumeira, Dubai...</p><a href="/hotels/mandarin-oriental-jumeira/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="dubai" data-stars="5-Star" data-tag="wellness" data-name="park hyatt dubai">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Park Hyatt Dubai" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Dubai</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Dubai Creek • Dubai Creek Resort, Port Saeed</span>
+            <h3>Park Hyatt Dubai</h3>
+            <p>100m Lagoon Beach Club, championship golf & creek views. Serene Moorish- and Mediterranean-inspired waterfront sanctuary inside the 225-acre Dubai Creek Resort estate, 10–15 min from DXB Airport.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Hyatt Hotels</span>
+              <a href="/hotels/park-hyatt-dubai/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="dubai">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="Park Hyatt Dubai" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Dubai</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Park Hyatt Dubai</h3><p class="card-meta">Dubai Creek • Dubai Creek Resort, Port Saeed...</p><a href="/hotels/park-hyatt-dubai/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="dubai" data-stars="5-Star" data-tag="beach" data-name="mandarin oriental jumeira, dubai">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Mandarin Oriental Jumeira, Dubai" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Dubai</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Jumeirah 1 • Jumeirah Beach Road</span>
+            <h3>Mandarin Oriental Jumeira, Dubai</h3>
+            <p>Private sandy beach, Tasca by José Avillez & Netsu steakhouse. Contemporary beachfront resort designed by Jeffrey Wilkes with warm timber louvers, sunlit marble interiors, and views of both the Arabian Gulf and Downtown skyline.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Mandarin Oriental</span>
+              <a href="/hotels/mandarin-oriental-jumeira/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="dubai">
-          <div class="card-visual"><img src="/assets/dubai-night.png" alt="The Lana" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Dubai</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>The Lana</h3><p class="card-meta">Business Bay • Marasi Bay Marina...</p><a href="/hotels/the-lana-dubai/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="dubai" data-stars="5-Star" data-tag="wellness" data-name="the lana">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="The Lana" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Dubai</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Business Bay • Marasi Bay Marina</span>
+            <h3>The Lana</h3>
+            <p>Foster + Partners design, Dior Spa & High Society rooftop. Dorchester Collection’s Middle East debut — a 30-story Foster + Partners architectural tower with Parisian Gilles & Boissier interiors overlooking Marasi Bay.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Dorchester Collection</span>
+              <a href="/hotels/the-lana-dubai/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="dubai">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="The Ritz-Carlton, Dubai" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Dubai</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>The Ritz-Carlton, Dubai</h3><p class="card-meta">Jumeirah Beach Residence (JBR) • Al Mamsha Street, Dubai Marina...</p><a href="/hotels/ritz-carlton-dubai/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="dubai" data-stars="5-Star" data-tag="beach" data-name="jumeirah marsa al arab">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Jumeirah Marsa Al Arab" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Dubai</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Umm Suqeim 3 • Jumeirah Beach Road Peninsula</span>
+            <h3>Jumeirah Marsa Al Arab</h3>
+            <p>Private superyacht marina, 4 pools & Burj Al Arab views. Superyacht-inspired coastal flagship designed by Shaun Killa at the tip of a private peninsula beside Jumeirah Burj Al Arab, anchored by an 82-berth marina.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Jumeirah Group</span>
+              <a href="/hotels/jumeirah-marsa-al-arab/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="Emirates Palace Mandarin Oriental" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Emirates Palace Mandarin Oriental</h3><p class="card-meta">Emirates Palace Mandarin Oriental...</p><a href="/hotels/emirates-palace-abu-dhabi/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="family" data-name="the wb abu dhabi, curio collection by hilton">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="The WB Abu Dhabi, Curio Collection by Hilton" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Yas Island • Yas Leisure Drive</span>
+            <h3>The WB Abu Dhabi, Curio Collection by Hilton</h3>
+            <p>World’s first Warner Bros. hotel with theme park access. World’s first Warner Bros.-themed hotel featuring 257 rooms decorated with film memorabilia, direct walking access to Warner Bros. World & Yas Waterworld.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Curio Collection by Hilton</span>
+              <a href="/hotels/wb-abu-dhabi/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-night.png" alt="Four Seasons Hotel Abu Dhabi at Al Maryah Island" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Four Seasons Hotel Abu Dhabi at Al Maryah Island</h3><p class="card-meta">Four Seasons Hotel Abu Dhabi at Al Maryah Island...</p><a href="/hotels/four-seasons-abu-dhabi/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="shopping" data-name="grand millennium al wahda">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Grand Millennium Al Wahda" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Al Wahda / Downtown • Hazza Bin Zayed First St</span>
+            <h3>Grand Millennium Al Wahda</h3>
+            <p>840-room city landmark directly connected to Al Wahda Mall. Landmark 840-room urban hotel and serviced apartment tower directly connected to Al Wahda Mall in central Abu Dhabi with easy Corniche access.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Millennium Hotels</span>
+              <a href="/hotels/grand-millennium-abu-dhabi/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-night.png" alt="Grand Millennium Al Wahda" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Grand Millennium Al Wahda</h3><p class="card-meta">Hazza Bin Zayed The First Street, Al Wahda Complex, Abu Dhabi, UAE...</p><a href="/hotels/grand-millennium-abu-dhabi/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="beach" data-name="the st. regis saadiyat island resort">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="The St. Regis Saadiyat Island Resort" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Saadiyat Island • Saadiyat Beach</span>
+            <h3>The St. Regis Saadiyat Island Resort</h3>
+            <p>Natural white-sand beach, St. Regis Butler & Louvre proximity. Mediterranean-inspired beachfront sanctuary overlooking a pristine natural white-sand beach, protected coastal dunes, and turquoise Arabian Gulf.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">St. Regis (Marriott)</span>
+              <a href="/hotels/st-regis-saadiyat/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="Hilton Abu Dhabi Yas Island" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Hilton Abu Dhabi Yas Island</h3><p class="card-meta">Yas Bay Waterfront, Yas Island, Abu Dhabi, UAE...</p><a href="/hotels/hilton-yas-island/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="3-Star" data-tag="shopping" data-name="ibis abu dhabi gate">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="ibis Abu Dhabi Gate" loading="lazy" />
+            <span class="hotel-star-pill">3-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Al Maqta / Bain Al Jessrain • 222 Al Maqta St</span>
+            <h3>ibis Abu Dhabi Gate</h3>
+            <p>Smart, budget-friendly stay near Grand Mosque & Airport. Smart, budget-friendly 294-room hotel and studio apartment property between Abu Dhabi Island and Mussafah with quick highway links to AUH Airport.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Accor</span>
+              <a href="/hotels/ibis-abu-dhabi-gate/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="ibis Abu Dhabi Gate" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>ibis Abu Dhabi Gate</h3><p class="card-meta">222 Al Maqta Street, Rabdan / Bain Al Jessrain, Abu Dhabi, UAE...</p><a href="/hotels/ibis-abu-dhabi-gate/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="family" data-name="hilton abu dhabi yas island">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Hilton Abu Dhabi Yas Island" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Yas Bay Waterfront • Yas Island</span>
+            <h3>Hilton Abu Dhabi Yas Island</h3>
+            <p>Includes Yas Island theme park access & Etihad Arena boardwalk. Contemporary 545-room waterfront resort directly on the vibrant Yas Bay promenade beside Etihad Arena, with Yas theme park access per registered guest.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Hilton Hotels & Resorts</span>
+              <a href="/hotels/hilton-yas-island/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="Rixos Marina Abu Dhabi" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Rixos Marina Abu Dhabi</h3><p class="card-meta">Marina Mall Ring Road, Al Marina, Abu Dhabi, UAE...</p><a href="/hotels/rixos-marina-abu-dhabi/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="wellness" data-name="four seasons hotel abu dhabi at al maryah island">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Four Seasons Hotel Abu Dhabi at Al Maryah Island" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Al Maryah Island • Abu Dhabi Global Market Square</span>
+            <h3>Four Seasons Hotel Abu Dhabi at Al Maryah Island</h3>
+            <p>34-story waterfront tower linked to The Galleria Luxury Mall. Sleek 34-story waterfront tower featuring 200 residential-style rooms and suites connected via air-conditioned walkways to The Galleria Mall.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Four Seasons</span>
+              <a href="/hotels/four-seasons-abu-dhabi/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="The Ritz-Carlton Abu Dhabi, Grand Canal" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>The Ritz-Carlton Abu Dhabi, Grand Canal</h3><p class="card-meta">The Ritz-Carlton Abu Dhabi, Grand Canal...</p><a href="/hotels/ritz-carlton-abu-dhabi/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="beach" data-name="emirates palace mandarin oriental">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Emirates Palace Mandarin Oriental" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">West Corniche • Al Ras Al Akhdar</span>
+            <h3>Emirates Palace Mandarin Oriental</h3>
+            <p>Iconic 100-hectare Arabian palace with 1.3km private white-sand bay. Abu Dhabi’s most iconic architectural landmark set across 100 hectares of manicured gardens and a 1.3km private white-sand bay.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Mandarin Oriental</span>
+              <a href="/hotels/emirates-palace-abu-dhabi/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-sunset.png" alt="The St. Regis Saadiyat Island Resort" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>The St. Regis Saadiyat Island Resort</h3><p class="card-meta">The St. Regis Saadiyat Island Resort...</p><a href="/hotels/st-regis-saadiyat/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="family" data-name="rixos marina abu dhabi">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="Rixos Marina Abu Dhabi" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Marina / Breakwater • Marina Mall Ring Road</span>
+            <h3>Rixos Marina Abu Dhabi</h3>
+            <p>All-inclusive family beach resort right beside Marina Mall. Striking arched architectural landmark bridging the Arabian Gulf shoreline and city skyline beside Marina Mall, offering Bed & Breakfast or Ultra All-Inclusive.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Rixos Hotels</span>
+              <a href="/hotels/rixos-marina-abu-dhabi/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="abu-dhabi">
-          <div class="card-visual"><img src="/assets/dubai-night.png" alt="The WB™ Abu Dhabi, Curio Collection by Hilton" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">Abu Dhabi</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>The WB™ Abu Dhabi, Curio Collection by Hilton</h3><p class="card-meta">The WB™ Abu Dhabi, Curio Collection by Hilton...</p><a href="/hotels/wb-abu-dhabi/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="abu-dhabi" data-stars="5-Star" data-tag="wellness" data-name="the ritz-carlton abu dhabi, grand canal">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-sunset.png" alt="The Ritz-Carlton Abu Dhabi, Grand Canal" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • Abu Dhabi</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Al Maqta / Khor Al Maqta</span>
+            <h3>The Ritz-Carlton Abu Dhabi, Grand Canal</h3>
+            <p>Venetian-inspired crescent resort facing Sheikh Zayed Grand Mosque. Venetian-inspired beachfront resort arranged in crescent buildings around lush gardens and a private canal, framed directly opposite Sheikh Zayed Grand Mosque.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">The Ritz-Carlton</span>
+              <a href="/hotels/ritz-carlton-abu-dhabi/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="london">
-          <div class="card-visual"><img src="/assets/cities/usa.png" alt="Inter Continental London Park Lane" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">London</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Inter Continental London Park Lane</h3><p class="card-meta">Inter Continental London Park Lane...</p><a href="/hotels/intercontinental-london/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="london" data-stars="5-Star" data-tag="shopping" data-name="intercontinental london park lane">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-night.png" alt="InterContinental London Park Lane" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • London</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Mayfair (W1J) • One Hamilton Place, Park Lane</span>
+            <h3>InterContinental London Park Lane</h3>
+            <p>Overlooks Hyde Park & Green Park; Club InterContinental & Theo Randall. Prestigious Mayfair flagship standing at the corner of Park Lane and Piccadilly on Queen Elizabeth II’s former childhood residence site.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">InterContinental (IHG)</span>
+              <a href="/hotels/intercontinental-london/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="london">
-          <div class="card-visual"><img src="/assets/cities/usa.png" alt="Jumeirah Carlton Tower" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">London</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Jumeirah Carlton Tower</h3><p class="card-meta">Knightsbridge • 1 Cadogan Place, London SW1X 9PY...</p><a href="/hotels/jumeirah-carlton-london/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="london" data-stars="4-Star" data-tag="shopping" data-name="millennium hotel london knightsbridge">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-night.png" alt="Millennium Hotel London Knightsbridge" loading="lazy" />
+            <span class="hotel-star-pill">4-Star • London</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Knightsbridge (SW1X) • 17 Sloane Street</span>
+            <h3>Millennium Hotel London Knightsbridge</h3>
+            <p>Prime Sloane Street shopping address steps from Harrods & Harvey Nichols. Contemporary four-star deluxe boutique-scale hotel on designer-lined Sloane Street, two minutes on foot from Knightsbridge Underground and five minutes from Harrods.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Millennium Hotels</span>
+              <a href="/hotels/millennium-knightsbridge-london/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="london">
-          <div class="card-visual"><img src="/assets/cities/usa.png" alt="London Marriott Hotel Marble Arch" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">London</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>London Marriott Hotel Marble Arch</h3><p class="card-meta">London Marriott Hotel Marble Arch...</p><a href="/hotels/marriott-marble-arch-london/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="london" data-stars="5-Star" data-tag="wellness" data-name="jumeirah carlton tower">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-night.png" alt="Jumeirah Carlton Tower" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • London</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Knightsbridge (SW1X) • 1 Cadogan Place</span>
+            <h3>Jumeirah Carlton Tower</h3>
+            <p>The Peak Fitness Club & Spa with 20m glass-roofed pool & Cadogan Gardens. Modern five-star flagship sanctuary following a £100M architectural transformation, overlooking private gated Cadogan Place Gardens in Knightsbridge.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Jumeirah Group</span>
+              <a href="/hotels/jumeirah-carlton-london/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="london">
-          <div class="card-visual"><img src="/assets/cities/usa.png" alt="Millennium Hotel London Knightsbridge" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">London</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>Millennium Hotel London Knightsbridge</h3><p class="card-meta">Millennium Hotel London Knightsbridge...</p><a href="/hotels/millennium-knightsbridge-london/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="london" data-stars="4-Star" data-tag="family" data-name="london marriott hotel marble arch">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-night.png" alt="London Marriott Hotel Marble Arch" loading="lazy" />
+            <span class="hotel-star-pill">4-Star • London</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Marylebone / Marble Arch (W1H) • 134 George Street</span>
+            <h3>London Marriott Hotel Marble Arch</h3>
+            <p>Walking distance to Oxford Street, Hyde Park & Edgware Road halal dining. Well-connected Marylebone hotel minutes from Marble Arch, Hyde Park, Selfridges, Oxford Street, Paddington Heathrow Express, and Edgware Road halal dining.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">Marriott Hotels</span>
+              <a href="/hotels/marriott-marble-arch-london/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
-        <article class="package-card" data-category="london">
-          <div class="card-visual"><img src="/assets/cities/usa.png" alt="The Park Tower Knightsbridge" class="card-photo" loading="lazy" /><span class="card-duration">5★ / Luxury</span><span class="card-region" style="font-size:1.45rem;">London</span><div class="card-scrim"></div></div>
-          <div class="card-body"><h3>The Park Tower Knightsbridge</h3><p class="card-meta">Mayfair • One Hamilton Place, Park Lane, London W1J 7QY...</p><a href="/hotels/park-tower-knightsbridge-london/" class="card-link">View Hotel →</a></div>
+        <article class="hotel-prop-card" data-city="london" data-stars="5-Star" data-tag="shopping" data-name="the park tower knightsbridge">
+          <div class="hotel-prop-media">
+            <img src="/assets/dubai-night.png" alt="The Park Tower Knightsbridge" loading="lazy" />
+            <span class="hotel-star-pill">5-Star • London</span>
+          </div>
+          <div class="hotel-prop-body">
+            <span class="hotel-prop-loc">Knightsbridge (SW1X) • 101 Knightsbridge</span>
+            <h3>The Park Tower Knightsbridge</h3>
+            <p>251 panoramic rooms/suites with butler service & Knightsbridge views. Iconic circular five-star tower in the heart of Knightsbridge directly across from Hyde Park and three minutes from Harrods, offering 360-degree skyline views.</p>
+            <div class="hotel-prop-footer">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--brand-violet);">The Luxury Collection (Marriott)</span>
+              <a href="/hotels/park-tower-knightsbridge-london/" class="card-link">Explore Property →</a>
+            </div>
+          </div>
         </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
   <div id="global-footer"></div>
   <script src="/js/subpage.js"></script>
-  <script src="/js/detail-page.js"></script>
   <script src="/js/layout.js"></script>
+  <script type="module" src="/js/hotels3d.js"></script>
+  <script>
+    (function () {
+      var cards = Array.from(document.querySelectorAll('#hotelsResultsGrid .hotel-prop-card'));
+      var countEl = document.getElementById('hotelCountNum');
+      var gridEl = document.getElementById('hotelsResultsGrid');
+      var citySel = document.getElementById('hsDest');
+      var sortSel = document.getElementById('hotelSort');
+      var searchBtn = document.getElementById('hsSearchBtn');
+      var clearBtn = document.getElementById('hfClearBtn');
+
+      function applyFilters() {
+        var dest = citySel ? citySel.value : 'all';
+        var checkedCities = Array.from(document.querySelectorAll('.hf-city:checked')).map(function (c) { return c.value; });
+        var checkedStars = Array.from(document.querySelectorAll('.hf-star:checked')).map(function (c) { return c.value; });
+        var checkedTags = Array.from(document.querySelectorAll('.hf-tag:checked')).map(function (c) { return c.value; });
+
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cCity = card.dataset.city;
+          var cStar = card.dataset.stars;
+          var cTag = card.dataset.tag;
+          var okDest = (dest === 'all' || cCity === dest);
+          var okCity = (!checkedCities.length || checkedCities.indexOf(cCity) !== -1);
+          var okStar = (!checkedStars.length || checkedStars.indexOf(cStar) !== -1);
+          var okTag = (!checkedTags.length || checkedTags.indexOf(cTag) !== -1);
+          var show = okDest && okCity && okStar && okTag;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = visible + ' Properties Found';
+      }
+
+      if (searchBtn) searchBtn.addEventListener('click', applyFilters);
+      if (citySel) citySel.addEventListener('change', applyFilters);
+      document.querySelectorAll('.hf-city, .hf-star, .hf-tag').forEach(function (el) {
+        el.addEventListener('change', applyFilters);
+      });
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          if (citySel) citySel.value = 'all';
+          document.querySelectorAll('.hf-city, .hf-star, .hf-tag').forEach(function (el) { el.checked = false; });
+          applyFilters();
+        });
+      }
+      if (sortSel && gridEl) {
+        sortSel.addEventListener('change', function () {
+          var mode = sortSel.value;
+          var sorted = cards.slice().sort(function (a, b) {
+            if (mode === 'az') return a.dataset.name.localeCompare(b.dataset.name);
+            if (mode === 'city') return a.dataset.city.localeCompare(b.dataset.city);
+            return 0;
+          });
+          sorted.forEach(function (c) { gridEl.appendChild(c); });
+        });
+      }
+      document.querySelectorAll('.view-toggle-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.view-toggle-btn').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          if (gridEl) gridEl.classList.toggle('is-list', btn.dataset.view === 'list');
+        });
+      });
+
+      // Cross-city tabs
+      document.querySelectorAll('.other-city-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.other-city-tab').forEach(function (t) { t.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          var target = tab.dataset.city;
+          document.querySelectorAll('#otherHotelsGrid .hotel-prop-card').forEach(function (c) {
+            c.style.display = (c.dataset.city === target) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
