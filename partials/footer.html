@@ -132,11 +132,20 @@
       </g>
 
       <!-- =====================================================
-           CENTERPIECE: "S A K I N A" ARCHITECTURAL BUILDINGS (HOVERABLE)
+           CENTERPIECE: "S A K I N A" ARCHITECTURAL BUILDINGS (SPOTLIGHT HOVER)
       ====================================================== -->
       <g transform="translate(465, 0)">
+        <defs>
+          <linearGradient id="skyBeamGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#f6d98e" stop-opacity="0.72" />
+            <stop offset="55%" stop-color="#d14d9b" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#d14d9b" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
         <!-- S: Curved S-Tower -->
         <g class="sakina-letter">
+          <polygon class="sakina-beam" points="16,56 68,56 84,-20 0,-20" fill="url(#skyBeamGrad)" />
           <path d="M12,152 L12,126 L56,126 L56,102 L12,102 L12,56 L72,56 L72,72 L30,72 L30,86 L74,86 L74,142 L12,142 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
           <line x1="42" y1="42" x2="42" y2="56" stroke="#c59b5f" stroke-width="2" />
           <circle cx="42" cy="40" r="2.2" fill="#d14d9b" />
@@ -144,27 +153,32 @@
 
         <!-- A: Dubai Frame / A-Tower -->
         <g class="sakina-letter">
+          <polygon class="sakina-beam" points="118,52 148,52 168,-20 98,-20" fill="url(#skyBeamGrad)" />
           <path d="M96,152 L122,52 L144,52 L170,152 L150,152 L144,126 L122,126 L116,152 Z M126,110 L140,110 L133,76 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" fill-rule="evenodd" />
         </g>
 
         <!-- K: Cantilevered Twin-Wing Tower -->
         <g class="sakina-letter">
+          <polygon class="sakina-beam" points="196,52 264,52 284,-20 176,-20" fill="url(#skyBeamGrad)" />
           <path d="M192,152 L192,52 L212,52 L212,96 L246,52 L268,52 L230,100 L270,152 L246,152 L212,108 L212,152 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
         </g>
 
         <!-- I: Towering Burj Khalifa Needle Spire -->
         <g class="sakina-letter">
+          <polygon class="sakina-beam" points="295,12 319,12 344,-30 270,-30" fill="url(#skyBeamGrad)" />
           <path d="M292,152 L292,124 L297,124 L297,94 L301,94 L301,62 L305,62 L305,22 L307,8 L309,22 L309,62 L313,62 L313,94 L317,94 L317,124 L322,124 L322,152 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
           <circle cx="307" cy="7" r="2.6" fill="#f6d98e" />
         </g>
 
         <!-- N: Twin Towers + Diagonal Skybridge -->
         <g class="sakina-letter">
+          <polygon class="sakina-beam" points="348,52 416,52 436,-20 328,-20" fill="url(#skyBeamGrad)" />
           <path d="M346,152 L346,52 L364,52 L400,114 L400,52 L418,52 L418,152 L400,152 L364,90 L364,152 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" />
         </g>
 
         <!-- A: Tapered Sail/Arch Tower -->
         <g class="sakina-letter">
+          <polygon class="sakina-beam" points="462,52 492,52 512,-20 442,-20" fill="url(#skyBeamGrad)" />
           <path d="M440,152 L466,52 L488,52 L514,152 L494,152 L488,126 L466,126 L460,152 Z M470,110 L484,110 L477,76 Z" fill="url(#fSakinaBldg)" stroke="#f6d98e" stroke-width="1.2" fill-rule="evenodd" />
         </g>
 

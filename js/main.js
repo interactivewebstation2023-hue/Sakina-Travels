@@ -453,21 +453,49 @@ function initDestinationOvals() {
     if (!grid || !runway || !plane) return;
     const gRect = grid.getBoundingClientRect();
     const rRect = runway.getBoundingClientRect();
-    const x = rRect.left - gRect.left + 12;
-    const y = rRect.top - gRect.top - 4;
+    const x = rRect.left - gRect.left + 8;
+    const y = rRect.top - gRect.top - 18;
     lastPlaneX = x;
-    plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(90deg) scale(0.92)`;
+    if (typeof gsap !== "undefined") {
+      gsap.to(plane, {
+        x,
+        y,
+        rotation: 90,
+        rotationX: 0,
+        rotationY: 0,
+        scale: 0.72,
+        duration: 0.9,
+        ease: "power3.inOut"
+      });
+    } else {
+      plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(90deg) scale(0.72)`;
+    }
   }
 
   function movePlaneTo(target) {
     if (!grid || !plane || !target) return;
     const gRect = grid.getBoundingClientRect();
     const tRect = target.getBoundingClientRect();
-    const x = tRect.left - gRect.left + tRect.width / 2 - 22;
-    const y = tRect.top - gRect.top + 14;
-    const angle = x >= lastPlaneX ? 62 : -62;
+    const x = tRect.left - gRect.left + tRect.width / 2 - 37;
+    const y = tRect.top - gRect.top - 6;
+    const goingRight = x >= lastPlaneX;
+    const angle = goingRight ? 58 : -58;
+    const bankY = goingRight ? 22 : -22;
     lastPlaneX = x;
-    plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle}deg) scale(1)`;
+    if (typeof gsap !== "undefined") {
+      gsap.to(plane, {
+        x,
+        y,
+        rotation: angle,
+        rotationX: 18,
+        rotationY: bankY,
+        scale: 1.08,
+        duration: 0.85,
+        ease: "power3.out"
+      });
+    } else {
+      plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle}deg) scale(1.08)`;
+    }
   }
 
   // Park plane on DXB Runway by default; return to runway when mouse leaves circles

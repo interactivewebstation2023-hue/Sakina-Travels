@@ -4015,3 +4015,36 @@ img {
 .dest-slide img {
   height: 370px;
 }
+
+/* Realistic 3D Jet Overrides (No Gold Circle) + 3D Footer Spotlight */
+.dest-realistic-jet {
+  width: 74px !important;
+  height: 74px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
+
+.dest-realistic-jet svg {
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.45));
+}
+
+.sakina-beam {
+  opacity: 0;
+  transform: scaleY(0.2);
+  transform-origin: bottom center;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sakina-letter:hover .sakina-beam {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.sakina-letter:hover {
+  transform: translateY(-14px) scale(1.04);
+  filter: drop-shadow(0 0 18px rgba(246, 217, 142, 0.95));
+}
