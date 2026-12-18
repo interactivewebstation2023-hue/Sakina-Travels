@@ -36,34 +36,32 @@ import * as THREE from "three";
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-  camera.position.set(0, 0.2, 7.6);
+  camera.position.set(0, 0.15, 4.9);
 
-  // Soft daylight-balanced studio lighting for light luxury theme
-  scene.add(new THREE.AmbientLight(0xffffff, 1.15));
-  const keyLight = new THREE.DirectionalLight(0xf6d98e, 1.65);
+  // Studio lighting for crisp 3D globe inside dedicated light stage
+  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+  const keyLight = new THREE.DirectionalLight(0xf6d98e, 1.8);
   keyLight.position.set(5, 6, 5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(0xd14d9b, 5, 18);
+  const rimLight = new THREE.PointLight(0xd14d9b, 6, 18);
   rimLight.position.set(-4, -2, 3);
   scene.add(rimLight);
 
   const globeGroup = new THREE.Group();
-  globeGroup.position.set(2.3, 0.55, -0.5);
+  globeGroup.position.set(0, 0, 0);
   scene.add(globeGroup);
 
-  const GLOBE_R = 1.05;
+  const GLOBE_R = 1.28;
 
-  // 1. Soft Translucent Pearl-Lavender Globe (keeps all dark headings 100% readable)
+  // 1. Rich Royal Violet-Indigo Globe (clearly visible, zero text overlap)
   const sphereGeo = new THREE.SphereGeometry(GLOBE_R, 48, 36);
   const sphereMat = new THREE.MeshStandardMaterial({
-    color: 0xd9c7f2,
-    emissive: 0x5a2d9c,
-    emissiveIntensity: 0.18,
-    roughness: 0.35,
-    metalness: 0.2,
-    transparent: true,
-    opacity: 0.42
+    color: 0x3f1e78,
+    emissive: 0x220d45,
+    emissiveIntensity: 0.35,
+    roughness: 0.38,
+    metalness: 0.35
   });
   globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
@@ -72,14 +70,14 @@ import * as THREE from "three";
     color: 0xc59b5f,
     wireframe: true,
     transparent: true,
-    opacity: 0.52
+    opacity: 0.42
   });
   globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(GLOBE_R + 0.02, 22, 16), wireMat));
 
   // 3. Equatorial Gold Orbital Ring
   const orbitRing = new THREE.Mesh(
-    new THREE.TorusGeometry(GLOBE_R + 0.36, 0.012, 12, 96),
-    new THREE.MeshBasicMaterial({ color: 0xc59b5f, transparent: true, opacity: 0.65 })
+    new THREE.TorusGeometry(GLOBE_R + 0.36, 0.015, 12, 96),
+    new THREE.MeshBasicMaterial({ color: 0xc59b5f, transparent: true, opacity: 0.72 })
   );
   orbitRing.rotation.x = Math.PI * 0.42;
   orbitRing.rotation.y = -0.25;

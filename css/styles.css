@@ -4159,13 +4159,40 @@ img {
   overflow: hidden;
 }
 
+.contact-globe-stage {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 50%, rgba(90, 45, 156, 0.08) 0%, rgba(255, 255, 255, 0.55) 75%);
+  border: 1px solid rgba(90, 45, 156, 0.12);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
 .contact-3d-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
-  opacity: 0.78;
+  display: block;
+}
+
+.contact-globe-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(90, 45, 156, 0.14);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-deep);
   pointer-events: none;
 }
 
