@@ -4184,6 +4184,7 @@ img {
   line-height: 1.08;
   margin-bottom: 16px;
   color: var(--brand-deep);
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.92);
 }
 
 .contact-3d-intro h1 span {

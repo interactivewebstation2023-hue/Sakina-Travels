@@ -49,19 +49,21 @@ import * as THREE from "three";
   scene.add(rimLight);
 
   const globeGroup = new THREE.Group();
-  globeGroup.position.set(-0.55, 0.05, 0);
+  globeGroup.position.set(2.3, 0.55, -0.5);
   scene.add(globeGroup);
 
-  const GLOBE_R = 1.38;
+  const GLOBE_R = 1.05;
 
-  // 1. Core Royal Violet-Indigo Globe (compact & crisp)
+  // 1. Soft Translucent Pearl-Lavender Globe (keeps all dark headings 100% readable)
   const sphereGeo = new THREE.SphereGeometry(GLOBE_R, 48, 36);
   const sphereMat = new THREE.MeshStandardMaterial({
-    color: 0x452282,
-    emissive: 0x261147,
-    emissiveIntensity: 0.32,
-    roughness: 0.38,
-    metalness: 0.35
+    color: 0xd9c7f2,
+    emissive: 0x5a2d9c,
+    emissiveIntensity: 0.18,
+    roughness: 0.35,
+    metalness: 0.2,
+    transparent: true,
+    opacity: 0.42
   });
   globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
@@ -70,14 +72,14 @@ import * as THREE from "three";
     color: 0xc59b5f,
     wireframe: true,
     transparent: true,
-    opacity: 0.3
+    opacity: 0.52
   });
-  globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(GLOBE_R + 0.02, 24, 18), wireMat));
+  globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(GLOBE_R + 0.02, 22, 16), wireMat));
 
   // 3. Equatorial Gold Orbital Ring
   const orbitRing = new THREE.Mesh(
-    new THREE.TorusGeometry(GLOBE_R + 0.44, 0.013, 12, 96),
-    new THREE.MeshBasicMaterial({ color: 0xc59b5f, transparent: true, opacity: 0.6 })
+    new THREE.TorusGeometry(GLOBE_R + 0.36, 0.012, 12, 96),
+    new THREE.MeshBasicMaterial({ color: 0xc59b5f, transparent: true, opacity: 0.65 })
   );
   orbitRing.rotation.x = Math.PI * 0.42;
   orbitRing.rotation.y = -0.25;
@@ -123,9 +125,9 @@ import * as THREE from "three";
     node.position.copy(dest);
     globeGroup.add(node);
 
-    const mid = uaePos.clone().add(dest).multiplyScalar(0.5).normalize().multiplyScalar(GLOBE_R + 0.52);
+    const mid = uaePos.clone().add(dest).multiplyScalar(0.5).normalize().multiplyScalar(GLOBE_R + 0.42);
     const curve = new THREE.QuadraticBezierCurve3(uaePos, mid, dest);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.012, 6, false), arcMat);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.011, 6, false), arcMat);
     globeGroup.add(tube);
   });
 
