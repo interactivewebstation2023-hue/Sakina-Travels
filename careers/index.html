@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers at Sakina Travels — Abu Dhabi &amp; Dubai</title>
+  <meta name="description" content="Join Sakina Travel LLC in Abu Dhabi &amp; Dubai. Explore open roles in travel consulting, visa documentation, and luxury hospitality." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.sakinatravel.ae/careers/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Careers at Sakina Travels — Abu Dhabi &amp; Dubai" />
+  <meta property="og:description" content="Join Sakina Travel LLC in Abu Dhabi &amp; Dubai." />
+  <meta property="og:image" content="https://www.sakinatravel.ae/assets/logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="global-header"></div>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <span>Careers</span></div>
+      <h1>Careers at Sakina Travels</h1>
+      <p>Help travellers across the UAE turn stressful checklists into unforgettable memories.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="services-grid" style="margin-bottom:48px;">
+        <article class="service-card">
+          <span class="service-badge">Full-Time • Abu Dhabi / Dubai</span>
+          <h2>Senior Travel Consultant (UAE &amp; Outbound)</h2>
+          <p>Craft bespoke halal-friendly itineraries, manage GDS flight ticketing, and deliver 5-star concierge care.</p>
+          <a href="#apply-career" class="card-link" onclick="document.getElementById('careerRole').value='Senior Travel Consultant (UAE &amp; Outbound)'">Apply for Role →</a>
+        </article>
+        <article class="service-card">
+          <span class="service-badge">Full-Time • Abu Dhabi</span>
+          <h2>Visa &amp; Documentation Specialist</h2>
+          <p>Audit Schengen, UK, USA, and Japan tourist visa files for UAE residents with zero-error precision.</p>
+          <a href="#apply-career" class="card-link" onclick="document.getElementById('careerRole').value='Visa &amp; Documentation Specialist'">Apply for Role →</a>
+        </article>
+      </div>
+      <div class="legal-doc-card" id="apply-career" style="max-width:760px;margin:0 auto;">
+        <h2>Apply Now</h2>
+        <p style="margin-bottom:20px;">Submit your details below and our Abu Dhabi HR team will reach out.</p>
+        <form id="careerApplyForm" class="contact-form" style="padding:0;box-shadow:none;border:none;">
+          <div class="form-row">
+            <div class="form-field"><label>Full Name</label><input id="cName" type="text" required placeholder="Your full name" /></div>
+            <div class="form-field"><label>Email Address</label><input id="cEmail" type="email" required placeholder="you@example.com" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Phone / WhatsApp</label><input id="cPhone" type="tel" required placeholder="+971 5X XXX XXXX" /></div>
+            <div class="form-field"><label>Role Applying For</label><input id="careerRole" type="text" required placeholder="e.g. Travel Consultant" /></div>
+          </div>
+          <div class="form-field"><label>Experience / Portfolio Link</label><textarea id="cNotes" rows="3" placeholder="Tell us about your UAE travel/visa experience..."></textarea></div>
+          <button type="submit" class="btn-primary" style="margin-top:12px;">Submit Application →</button>
+          <p id="careerMsg" style="margin-top:12px;font-weight:600;color:var(--brand-deep);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <div id="global-footer"></div>
+  <script src="/js/subpage.js"></script>
+  <script src="/js/layout.js"></script>
+  <script>
+    document.getElementById("careerApplyForm")?.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById("careerMsg");
+      try {
+        const r = await fetch("/api/careers/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("cName").value,
+            email: document.getElementById("cEmail").value,
+            phone: document.getElementById("cPhone").value,
+            role: document.getElementById("careerRole").value,
+            message: document.getElementById("cNotes").value
+          })
+        });
+        if (r.ok) {
+          msg.textContent = "Application received! Our Abu Dhabi team will contact you shortly.";
+          e.target.reset();
+        } else {
+          msg.textContent = "Unable to submit right now. Please email info@sakinatravel.ae.";
+        }
+      } catch {
+        msg.textContent = "Server offline. Please email info@sakinatravel.ae.";
+      }
+    });
+  </script>
+</body>
+</html>

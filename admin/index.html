@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakina Travels — Secure Admin CMS</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <!-- PATTERN LOCK GATE (Verified Server-Side via HttpOnly Cookie) -->
+  <section id="lockGate" class="lock-gate">
+    <div class="lock-card">
+      <img src="/assets/logo-icon.png" alt="Sakina Travels" class="lock-logo" />
+      <span class="lock-pill">Protected Admin Portal • NoIndex</span>
+      <h1>Draw Security Pattern</h1>
+      <p>Connect at least 4 dots to unlock the Sakina Travels CMS.</p>
+
+      <div class="pattern-wrap" id="patternWrap">
+        <canvas id="patternCanvas" width="280" height="280"></canvas>
+      </div>
+
+      <div id="lockStatus" class="lock-status" role="alert"></div>
+      <div class="lock-footer-meta">
+        <span id="gateServerDot" class="status-dot"></span>
+        <span id="gateServerText">Checking server...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED ADMIN WORKSPACE (Hydrated ONLY after server verification) -->
+  <div id="adminApp" class="admin-app" hidden>
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <img src="/assets/logo-icon.png" alt="Sakina" class="topbar-logo" />
+        <div>
+          <strong>Sakina Travels CMS</strong>
+          <small>Abu Dhabi &amp; Dubai Control Center</small>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="server-badge" id="serverBadge">
+          <span class="status-dot online" id="serverDot"></span>
+          <span id="serverText">Server Online</span>
+        </span>
+        <button type="button" class="btn-outline" id="openPatternModalBtn">Change Pattern</button>
+        <a href="/" target="_blank" class="btn-outline">View Site ↗</a>
+        <button type="button" class="btn-danger" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs" id="adminTabs">
+      <button type="button" class="tab-btn is-active" data-tab="seo">SEO &amp; Content</button>
+      <button type="button" class="tab-btn" data-tab="catalog">Hotels / Activities / Packages</button>
+      <button type="button" class="tab-btn" data-tab="faqs">FAQs</button>
+      <button type="button" class="tab-btn" data-tab="blogs">Blogs</button>
+      <button type="button" class="tab-btn" data-tab="partials">Header / Footer</button>
+      <button type="button" class="tab-btn" data-tab="careers">Careers</button>
+      <button type="button" class="tab-btn" data-tab="submissions">Submissions</button>
+      <button type="button" class="tab-btn" data-tab="tracking">Tracking &amp; SEO Files</button>
+    </nav>
+
+    <main class="admin-main" id="adminMain">
+      <!-- TAB 1: SEO & CONTENT -->
+      <section class="tab-panel is-active" id="tab-seo">
+        <div class="panel-head">
+          <h2>Page SEO &amp; Section Content Editor</h2>
+          <div class="panel-actions">
+            <select id="seoPageSelect" class="input-select"></select>
+            <button type="button" class="btn-primary" id="savePageBtn">Save Page Changes</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>SEO Meta &amp; Open Graph</h3>
+            <label>Meta Title<input id="seoTitle" type="text" /></label>
+            <label>
+              Meta Description <span id="descCounter" class="char-counter">0 / 160</span>
+              <textarea id="seoDesc" rows="3"></textarea>
+            </label>
+            <label>Canonical URL<input id="seoCanonical" type="text" /></label>
+            <label>Robots<input id="seoRobots" type="text" placeholder="index, follow" /></label>
+            <label>OG Title<input id="seoOgTitle" type="text" /></label>
+            <label>OG Description<textarea id="seoOgDesc" rows="2"></textarea></label>
+            <label>OG Image URL<input id="seoOgImage" type="text" /></label>
+          </div>
+          <div class="card">
+            <div class="card-head-row">
+              <h3>JSON-LD Schema Editor</h3>
+              <button type="button" class="btn-outline btn-sm" id="formatSchemaBtn">Format JSON</button>
+            </div>
+            <textarea id="seoSchema" rows="16" class="code-area"></textarea>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <div class="card-head-row">
+            <h3>Section-wise Content &amp; Image Editor</h3>
+            <button type="button" class="btn-outline" id="addSectionBtn">+ Add New Section</button>
+          </div>
+          <div id="sectionsList" class="sections-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CATALOG (HOTELS / ACTIVITIES / PACKAGES) -->
+      <section class="tab-panel" id="tab-catalog">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Add / Update Activity, Package or Hotel</h3>
+            <label>Type
+              <select id="catType" class="input-select">
+                <option value="activity">Activity (/activities/...)</option>
+                <option value="package">Package (/packages/...)</option>
+                <option value="hotel">Hotel (/hotels/...)</option>
+              </select>
+            </label>
+            <label>Title<input id="catTitle" type="text" placeholder="e.g. Abu Dhabi Louvre Private Tour" /></label>
+            <label>URL Slug (auto-generated)<input id="catSlug" type="text" placeholder="louvre-private-tour" /></label>
+            <div class="grid-2-tight">
+              <label>Price (AED)<input id="catPrice" type="text" placeholder="195.00 AED" /></label>
+              <label>Duration / City<input id="catDuration" type="text" placeholder="4 hours • Abu Dhabi" /></label>
+            </div>
+            <label>Image URL or Upload
+              <div class="upload-row">
+                <input id="catImage" type="text" placeholder="/assets/dubai-sunset.png" />
+                <input id="catFile" type="file" accept="image/*" />
+              </div>
+            </label>
+            <label>Short Description<textarea id="catDesc" rows="2"></textarea></label>
+            <label>Highlights (one per line)<textarea id="catHighlights" rows="4" placeholder="Skip-the-line tickets&#10;Private hotel transfers&#10;24/7 UAE concierge"></textarea></label>
+            <button type="button" class="btn-primary" id="saveCatalogBtn">Publish to Website →</button>
+          </div>
+          <div class="card">
+            <h3>Live Catalog Pages (<span id="catalogCount">0</span>)</h3>
+            <div id="catalogList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FAQS -->
+      <section class="tab-panel" id="tab-faqs">
+        <div class="panel-head">
+          <h2>FAQs Manager</h2>
+          <div class="panel-actions">
+            <select id="faqPageSelect" class="input-select">
+              <option value="/">Home Page (/)</option>
+            </select>
+            <button type="button" class="btn-outline" id="addFaqBtn">+ Add FAQ</button>
+            <button type="button" class="btn-primary" id="saveFaqsBtn">Save FAQs</button>
+          </div>
+        </div>
+        <div id="faqsList" class="sections-list"></div>
+      </section>
+
+      <!-- TAB 4: BLOG PUBLISHER -->
+      <section class="tab-panel" id="tab-blogs">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Publish New Blog (Block Editor)</h3>
+            <label>Blog Title<input id="blogTitle" type="text" placeholder="e.g. Best Winter Desert Camps in UAE" /></label>
+            <label>Auto URL Slug<input id="blogSlug" type="text" placeholder="best-winter-desert-camps-uae" /></label>
+            <div class="grid-2-tight">
+              <label>Category<input id="blogCat" type="text" value="Dubai Guide" /></label>
+              <label>Read Time<input id="blogRead" type="text" value="4 min read" /></label>
+            </div>
+            <label>Featured Image
+              <div class="upload-row">
+                <input id="blogImage" type="text" value="/assets/dubai-sunset.png" />
+                <input id="blogFile" type="file" accept="image/*" />
+              </div>
+            </label>
+            <label>Meta Title<input id="blogMetaTitle" type="text" /></label>
+            <label>Meta Description<textarea id="blogMetaDesc" rows="2"></textarea></label>
+
+            <div class="block-toolbar">
+              <span>Add Block:</span>
+              <button type="button" class="btn-outline btn-sm" data-block="heading">+ Heading</button>
+              <button type="button" class="btn-outline btn-sm" data-block="paragraph">+ Paragraph</button>
+              <button type="button" class="btn-outline btn-sm" data-block="list">+ List</button>
+              <button type="button" class="btn-outline btn-sm" data-block="image">+ Image</button>
+              <button type="button" class="btn-outline btn-sm" data-block="html">+ HTML</button>
+              <button type="button" class="btn-outline btn-sm" data-block="css">+ CSS</button>
+              <button type="button" class="btn-outline btn-sm" data-block="script">+ JS</button>
+              <button type="button" class="btn-outline btn-sm" data-block="iframe">+ Iframe</button>
+            </div>
+            <div id="blogBlocks" class="sections-list"></div>
+            <button type="button" class="btn-primary" id="publishBlogBtn" style="margin-top:14px;">Publish Blog Post →</button>
+          </div>
+
+          <div class="card">
+            <h3>Published Blogs (<span id="blogCount">0</span>)</h3>
+            <div id="blogsList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GLOBAL HEADER / FOOTER -->
+      <section class="tab-panel" id="tab-partials">
+        <div class="panel-head">
+          <h2>Global Header &amp; Footer Editor</h2>
+          <button type="button" class="btn-primary" id="savePartialsBtn">Save Header &amp; Footer</button>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Global Header (<code>/partials/header.html</code>)</h3>
+            <textarea id="headerCode" rows="22" class="code-area"></textarea>
+          </div>
+          <div class="card">
+            <h3>Global Footer (<code>/partials/footer.html</code>)</h3>
+            <textarea id="footerCode" rows="22" class="code-area"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: CAREERS -->
+      <section class="tab-panel" id="tab-careers">
+        <div class="panel-head">
+          <h2>Careers Manager (<a href="/careers/" target="_blank">/careers/ ↗</a>)</h2>
+          <div class="panel-actions">
+            <button type="button" class="btn-outline" id="addJobBtn">+ Add Job Opening</button>
+            <button type="button" class="btn-primary" id="saveCareersBtn">Save &amp; Update Live Careers Page</button>
+          </div>
+        </div>
+        <div id="careersList" class="sections-list"></div>
+      </section>
+
+      <!-- TAB 7: SUBMISSIONS & EXCEL EXPORT -->
+      <section class="tab-panel" id="tab-submissions">
+        <div class="panel-head">
+          <h2>Leads &amp; Career Submissions</h2>
+          <div class="panel-actions">
+            <a href="/api/admin/submissions/export?type=lead" class="btn-outline">Export Contact Leads (.xls)</a>
+            <a href="/api/admin/submissions/export?type=career" class="btn-outline">Export Career Applications (.xls)</a>
+            <a href="/api/admin/submissions/export?type=all" class="btn-primary">Export All Excel (.xls)</a>
+          </div>
+        </div>
+        <div class="card">
+          <div id="submissionsTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: TRACKING TAGS, ROBOTS.TXT & SITEMAP.XML -->
+      <section class="tab-panel" id="tab-tracking">
+        <div class="panel-head">
+          <h2>Tracking Tags, robots.txt &amp; sitemap.xml</h2>
+          <div class="panel-actions">
+            <button type="button" class="btn-outline" id="autoSitemapBtn">Auto-Generate Sitemap</button>
+            <button type="button" class="btn-primary" id="saveSeoFilesBtn">Save Tracking &amp; SEO Files</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Global Tracking Scripts (GA4 / GTM / Meta Pixel)</h3>
+            <label>Head Scripts (injected in &lt;head&gt;)<textarea id="trackHead" rows="8" class="code-area" placeholder="<!-- Paste GA4 / GTM / Meta Pixel code -->"></textarea></label>
+            <label>Body Scripts (injected before &lt;/body&gt;)<textarea id="trackBody" rows="6" class="code-area"></textarea></label>
+          </div>
+          <div class="card">
+            <h3>robots.txt</h3>
+            <textarea id="robotsTxt" rows="6" class="code-area"></textarea>
+            <h3 style="margin-top:16px;">sitemap.xml</h3>
+            <textarea id="sitemapXml" rows="10" class="code-area"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CHANGE PATTERN MODAL -->
+  <div id="patternModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h3>Change Admin Pattern Lock</h3>
+      <p>Enter current pattern (e.g. <code>1-2-3-6-9</code>) and new pattern (min 4 dots, e.g. <code>1-4-7-8-9</code>).</p>
+      <label>Current Pattern<input id="curPatternInput" type="password" placeholder="1-2-3-6-9" /></label>
+      <label>New Pattern (1–9 separated by -)<input id="newPatternInput" type="password" placeholder="1-4-7-8-9" /></label>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="closePatternModalBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="savePatternBtn">Update Pattern</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

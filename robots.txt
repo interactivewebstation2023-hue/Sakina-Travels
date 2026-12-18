@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /data/
+Disallow: /partials/
+
+Sitemap: https://www.sakinatravel.ae/sitemap.xml

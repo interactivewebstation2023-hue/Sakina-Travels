@@ -65,18 +65,59 @@
 
   function wireFooterForm() {
     const form = document.getElementById("footerQuickForm");
-    if (!form) return;
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const first = document.getElementById("fqName")?.value.trim() || "";
-      const last = document.getElementById("fqLast")?.value.trim() || "";
-      const email = document.getElementById("fqEmail")?.value.trim() || "";
-      const phone = document.getElementById("fqPhone")?.value.trim() || "";
-      const msg = document.getElementById("fqMsg")?.value.trim() || "";
-      const text = `Hi Sakina Travels, I am ${first} ${last} (${phone}, ${email}). ${msg}`;
-      window.open("https://wa.me/971569243872?text=" + encodeURIComponent(text), "_blank");
-      form.reset();
-    });
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const first = document.getElementById("fqName")?.value.trim() || "";
+        const last = document.getElementById("fqLast")?.value.trim() || "";
+        const email = document.getElementById("fqEmail")?.value.trim() || "";
+        const phone = document.getElementById("fqPhone")?.value.trim() || "";
+        const msg = document.getElementById("fqMsg")?.value.trim() || "";
+        fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: `${first} ${last}`.trim(), email, phone, service: "Footer Quick Form", message: msg })
+        }).catch(() => {});
+        const text = `Hi Sakina Travels, I am ${first} ${last} (${phone}, ${email}). ${msg}`;
+        window.open("https://wa.me/971569243872?text=" + encodeURIComponent(text), "_blank");
+        form.reset();
+      });
+    }
+
+    const contactForm = document.getElementById("inquiryForm");
+    if (contactForm) {
+      contactForm.addEventListener("submit", () => {
+        fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("name")?.value.trim() || "",
+            phone: document.getElementById("phone")?.value.trim() || "",
+            email: document.getElementById("email")?.value.trim() || "",
+            service: document.getElementById("service")?.value || "Contact Form",
+            message: document.getElementById("message")?.value.trim() || ""
+          })
+        }).catch(() => {});
+      });
+    }
+  }
+
+  async function injectTrackingTags() {
+    try {
+      const res = await fetch("/api/tracking");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.headScripts) {
+        const range = document.createRange();
+        document.head.appendChild(range.createContextualFragment(data.headScripts));
+      }
+      if (data.bodyScripts) {
+        const range = document.createRange();
+        document.body.appendChild(range.createContextualFragment(data.bodyScripts));
+      }
+    } catch {
+      // Static mode fallback
+    }
   }
 
   function initTopToBottomAirplane() {
@@ -169,6 +210,7 @@
     ]);
     wireHeader();
     wireFooterForm();
+    injectTrackingTags();
     initTopToBottomAirplane();
     initGlobalGSAPScroll();
   });
