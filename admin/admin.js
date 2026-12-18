@@ -157,12 +157,16 @@
 
   function showLock() {
     lockGate.hidden = false;
+    lockGate.style.display = "grid";
     adminApp.hidden = true;
+    adminApp.style.display = "none";
   }
 
   async function showAdmin() {
     lockGate.hidden = true;
+    lockGate.style.display = "none";
     adminApp.hidden = false;
+    adminApp.style.display = "block";
     await initDashboard();
   }
 
@@ -234,7 +238,7 @@
   let currentJobs = [];
 
   async function initDashboard() {
-    await Promise.all([loadPages(), loadCatalog(), loadFaqs("/"), loadBlogs(), loadPartials(), loadCareers(), loadSubmissions(), loadSeoFiles()]);
+    await Promise.allSettled([loadPages(), loadCatalog(), loadFaqs("/"), loadBlogs(), loadPartials(), loadCareers(), loadSubmissions(), loadSeoFiles()]);
   }
 
   // 1. SEO & CONTENT
