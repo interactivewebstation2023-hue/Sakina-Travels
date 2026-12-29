@@ -5153,8 +5153,8 @@ img {
    ========================================================= */
 .hotels-3d-hero {
   position: relative;
-  padding: 156px 0 96px;
-  background: radial-gradient(circle at 50% 25%, #2b1352 0%, #140829 80%);
+  padding: 162px 0 104px;
+  background: radial-gradient(circle at 50% 20%, #2d1659 0%, #110726 82%);
   color: #ffffff;
   text-align: center;
   overflow: hidden;
@@ -5172,6 +5172,7 @@ img {
 .hotels-3d-hero .container {
   position: relative;
   z-index: 2;
+  text-shadow: 0 3px 22px rgba(8, 3, 20, 0.78);
 }
 
 .hotels-3d-hero h1 {
