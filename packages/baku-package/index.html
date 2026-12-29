@@ -93,18 +93,14 @@
     .chapter{min-height:74vh; min-height:74svh; padding:4.5vh 0}
     .glass{padding:1.25rem 1.15rem; border-radius:18px}
     .glass h2{font-size:clamp(1.7rem,7vw,2.2rem); margin-bottom:.55rem}
-    .kicker{margin-bottom:.55rem; font-size:.66rem}
     .lead{font-size:.94rem; line-height:1.62}
-    .day__place{margin-top:.8rem; font-size:.66rem}
   }
-  @media (max-width:400px){ .chapter .glass{padding:1.05rem 1rem} }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
     .logo-mark path{stroke-dashoffset:0; animation:none}
     .hero__wordmark{clip-path:none; opacity:1; animation:none}
     .hero__kicker,.hero__title,.hero__sub,.hero__cue{opacity:1; animation:none}
-    .hero__cue i{display:none}
     .reveal{opacity:1; transform:none}
   }
 
@@ -228,6 +224,7 @@
   <script type="module">
 
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
 const CONFIG = {
   colors: {
     midnight: '#0b0720', night: '#0e0824', gold: '#ffb05c', ember: '#ff8a3d', flame: '#e2452f', sand: '#f0e2cc',
@@ -235,7 +232,11 @@ const CONFIG = {
     waterDeep: '#062a3a', waterShallow: '#0e5a66', cypress: '#1f3a2c', cypressDark: '#173024', glass: '#3a5a78',
     rock: '#4a3a32', metal: '#2a2636', lamp: '#ffd08a', ground: '#6b5a4a', promenade: '#a8927a'
   },
-  counts: { stars: 650, starsMobile: 260, houses: 56, housesMobile: 38, cypress: 44, cypressMobile: 28, flames: 24, flamesMobile: 12, embers: 120, embersMobile: 50, waterSegments: 80, waterSegmentsMobile: 44, shadowMap: 1024 },
+  counts: {
+    stars: 650, starsMobile: 260, houses: 56, housesMobile: 38, cypress: 44, cypressMobile: 28,
+    flames: 24, flamesMobile: 12, embers: 120, embersMobile: 50,
+    waterSegments: 80, waterSegmentsMobile: 44, shadowMap: 1024
+  },
   camera: {
     smooth: 2.8, mobileFovBoost: 11,
     keys: [
@@ -277,69 +278,44 @@ const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const colA = new THREE.Color(), colB = new THREE.Color();
 function hashKeys(keys, p) { if (p <= keys[0].p) return 0; for (let i = 0; i < keys.length - 1; i++) if (p <= keys[i + 1].p) return i; return keys.length - 2; }
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function sampleCamera(p, outPos, outLook) {
-  const k = CONFIG.camera.keys, i = hashKeys(k, p), a = k[i], b = k[i + 1], t = smoother(clamp((p - a.p) / (b.p - a.p), 0, 1));
-  outPos.set(lerp(a.pos[0], b.pos[0], t), lerp(a.pos[1], b.pos[1], t), lerp(a.pos[2], b.pos[2], t));
-  outLook.set(lerp(a.look[0], b.look[0], t), lerp(a.look[1], b.look[1], t), lerp(a.look[2], b.look[2], t));
-  return lerp(a.fov, b.fov, t);
-}
+function sampleCamera(p, outPos, outLook) { const k = CONFIG.camera.keys, i = hashKeys(k, p), a = k[i], b = k[i + 1], t = smoother(clamp((p - a.p) / (b.p - a.p), 0, 1)); outPos.set(lerp(a.pos[0], b.pos[0], t), lerp(a.pos[1], b.pos[1], t), lerp(a.pos[2], b.pos[2], t)); outLook.set(lerp(a.look[0], b.look[0], t), lerp(a.look[1], b.look[1], t), lerp(a.look[2], b.look[2], t)); return lerp(a.fov, b.fov, t); }
 const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let reduceMotion = reduceQuery.matches;
 const isMobile = window.innerWidth < 820 || (navigator.maxTouchPoints > 1 && window.innerWidth < 1100);
 const heroInner = document.getElementById('hero-inner');
 const revealEls = Array.from(document.querySelectorAll('.reveal'));
-if ('IntersectionObserver' in window && !reduceMotion) {
-  const io = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } }); }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-  revealEls.forEach((el) => io.observe(el));
-} else { revealEls.forEach((el) => el.classList.add('is-visible')); }
+if ('IntersectionObserver' in window && !reduceMotion) { const io = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } }); }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }); revealEls.forEach((el) => io.observe(el)); } else { revealEls.forEach((el) => el.classList.add('is-visible')); }
 function showAllReveals() { revealEls.forEach((el) => el.classList.add('is-visible')); }
 function showFallback() { document.documentElement.classList.add('no-webgl'); showAllReveals(); }
 
 async function initScene() {
   const canvas = document.getElementById('scene');
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance' }); }
-  catch (err) { throw new Error('WebGL unavailable'); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance' }); } catch (err) { throw new Error('WebGL unavailable'); }
   const shadows = !isMobile && !reduceMotion;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   if (shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
-
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(colA.set(C.midnight).getHex(), 55, 430);
-  const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 1400);
-  camera.position.set(8, 5.2, 66); camera.lookAt(-2, 12, -35);
-
-  function makeGlowTexture() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32); grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.25, 'rgba(255,255,255,0.85)'); grad.addColorStop(0.6, 'rgba(255,255,255,0.22)'); grad.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = grad; g.fillRect(0, 0, 64, 64); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex; }
+  const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 1400); camera.position.set(8, 5.2, 66); camera.lookAt(-2, 12, -35);
+  function makeGlowTexture() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32); grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.25, 'rgba(255,255,255,0.85)'); grad.addColorStop(0.6, 'rgba(255,255,255,0.22)'); grad.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = grad; g.fillRect(0, 0, 64, 64); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex; }
   function makeFlameTexture() { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'); g.beginPath(); g.moveTo(32, 5); g.bezierCurveTo(52, 42, 59, 74, 52, 99); g.bezierCurveTo(46, 121, 18, 121, 12, 99); g.bezierCurveTo(5, 74, 12, 42, 32, 5); g.closePath(); g.clip(); const grad = g.createRadialGradient(32, 96, 2, 32, 86, 58); grad.addColorStop(0, 'rgba(255,255,235,1)'); grad.addColorStop(0.22, 'rgba(255,232,150,0.95)'); grad.addColorStop(0.5, 'rgba(255,150,50,0.8)'); grad.addColorStop(0.8, 'rgba(230,70,25,0.35)'); grad.addColorStop(1, 'rgba(180,30,10,0)'); g.fillStyle = grad; g.fillRect(0, 0, 64, 128); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex; }
   const glowTex = makeGlowTexture(), flameTex = makeFlameTexture();
-
   const skyU = { uTop: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() }, uBottom: { value: new THREE.Color() }, uSunColor: { value: new THREE.Color() }, uSunDir: { value: new THREE.Vector3(0, 0.2, -1) }, uSunGlow: { value: 1 }, uMoonColor: { value: new THREE.Color() }, uMoonDir: { value: new THREE.Vector3(0, 0.3, -1) }, uMoonStrength: { value: 0 } };
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(760, 32, 18), new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: skyU,
-    vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `uniform vec3 uTop, uHorizon, uBottom, uSunColor, uSunDir, uMoonColor, uMoonDir; uniform float uSunGlow, uMoonStrength; varying vec3 vDir; void main(){ vec3 d = normalize(vDir); float h = d.y; vec3 col = mix(uBottom, uHorizon, smoothstep(-0.12, 0.02, h)); col = mix(col, uTop, smoothstep(0.0, 0.55, h)); float s = max(dot(d, normalize(uSunDir)), 0.0); col += uSunColor * (pow(s, 900.0) * 2.6 + pow(s, 28.0) * 0.55 + pow(s, 5.0) * 0.14) * uSunGlow; float m = max(dot(d, normalize(uMoonDir)), 0.0); col += uMoonColor * (smoothstep(0.99955, 0.99975, m) * 1.9 + pow(m, 140.0) * 0.28 + pow(m, 18.0) * 0.06) * uMoonStrength; gl_FragColor = vec4(col, 1.0); #include <tonemapping_fragment> #include <colorspace_fragment> }`
-  }));
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(760, 32, 18), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: skyU, vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`, fragmentShader: `uniform vec3 uTop, uHorizon, uBottom, uSunColor, uSunDir, uMoonColor, uMoonDir; uniform float uSunGlow, uMoonStrength; varying vec3 vDir; void main(){ vec3 d = normalize(vDir); float h = d.y; vec3 col = mix(uBottom, uHorizon, smoothstep(-0.12, 0.02, h)); col = mix(col, uTop, smoothstep(0.0, 0.55, h)); float s = max(dot(d, normalize(uSunDir)), 0.0); col += uSunColor * (pow(s, 900.0) * 2.6 + pow(s, 28.0) * 0.55 + pow(s, 5.0) * 0.14) * uSunGlow; float m = max(dot(d, normalize(uMoonDir)), 0.0); col += uMoonColor * (smoothstep(0.99955, 0.99975, m) * 1.9 + pow(m, 140.0) * 0.28 + pow(m, 18.0) * 0.06) * uMoonStrength; gl_FragColor = vec4(col, 1.0); #include <tonemapping_fragment> #include <colorspace_fragment> }` }));
   sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky);
-
   const starCount = isMobile ? CONFIG.counts.starsMobile : CONFIG.counts.stars, starPos = new Float32Array(starCount * 3);
   { const r = mulberry32(51); for (let i = 0; i < starCount; i++) { const th = r() * Math.PI * 2, y = 0.05 + r() * 0.95, rad = Math.sqrt(1 - y * y); starPos[i * 3] = Math.cos(th) * rad * 700; starPos[i * 3 + 1] = y * 700; starPos[i * 3 + 2] = Math.sin(th) * rad * 700; } }
   const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
   const starMat = new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, map: glowTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, color: 0xffffff });
   const stars = new THREE.Points(starGeo, starMat); stars.frustumCulled = false; stars.renderOrder = -5; scene.add(stars);
-
   const lightTarget = new THREE.Object3D(); lightTarget.position.set(-4, 6, -10); scene.add(lightTarget);
   const hemi = new THREE.HemisphereLight(0xc7c3e6, 0x8a7068, 0.95); scene.add(hemi);
   const sunLight = new THREE.DirectionalLight(0xffc27a, 2.5); sunLight.target.position.copy(lightTarget.position); scene.add(sunLight); scene.add(sunLight.target);
   const moonLight = new THREE.DirectionalLight(0xcfd6ff, 0); moonLight.target.position.set(0, 10, -30); scene.add(moonLight); scene.add(moonLight.target);
   if (shadows) { sunLight.castShadow = true; sunLight.shadow.mapSize.set(CONFIG.counts.shadowMap, CONFIG.counts.shadowMap); const sc = sunLight.shadow.camera; sc.left = -62; sc.right = 62; sc.top = 62; sc.bottom = -62; sc.near = 20; sc.far = 340; sc.updateProjectionMatrix(); sunLight.shadow.bias = -0.0007; }
-
-  const L = CONFIG.land, groundMat = new THREE.MeshStandardMaterial({ color: C.ground, roughness: 0.95, metalness: 0.0 });
-  const ground = new THREE.Mesh(new THREE.BoxGeometry(L.x2 - L.x1, 1.2, L.z2 - L.z1), groundMat);
+  const L = CONFIG.land, ground = new THREE.Mesh(new THREE.BoxGeometry(L.x2 - L.x1, 1.2, L.z2 - L.z1), new THREE.MeshStandardMaterial({ color: C.ground, roughness: 0.95 }));
   ground.position.set((L.x1 + L.x2) / 2, L.top - 0.6, (L.z1 + L.z2) / 2); ground.receiveShadow = shadows; scene.add(ground);
-
   const waterU = { uTime: { value: 0 }, uTop: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() }, uBottom: { value: new THREE.Color() }, uFogColor: { value: new THREE.Color() }, uFogNear: { value: 55 }, uFogFar: { value: 430 }, uDeep: { value: new THREE.Color(C.waterDeep) }, uShallow: { value: new THREE.Color(C.waterShallow) }, uSunColor: { value: new THREE.Color() }, uSunDir: { value: new THREE.Vector3(0, 0.2, -1) }, uSunGlow: { value: 1 }, uMoonColor: { value: new THREE.Color() }, uMoonDir: { value: new THREE.Vector3(0, 0.3, -1) }, uMoonStrength: { value: 0 }, uIgnite: { value: 0 }, uFire: { value: 0.5 }, uLamp: { value: 0.2 }, uFirePos: { value: new THREE.Vector2(CONFIG.fire.x, CONFIG.fire.z) }, uShoreX: { value: CONFIG.shoreX } };
   const waterSeg = isMobile ? CONFIG.counts.waterSegmentsMobile : CONFIG.counts.waterSegments;
   const water = new THREE.Mesh(new THREE.PlaneGeometry(240, 300, waterSeg, waterSeg), new THREE.ShaderMaterial({
@@ -348,23 +324,10 @@ async function initScene() {
     fragmentShader: `uniform float uTime, uFogNear, uFogFar, uSunGlow, uMoonStrength, uIgnite, uFire, uLamp, uShoreX; uniform vec3 uTop, uHorizon, uBottom, uFogColor, uDeep, uShallow, uSunColor, uSunDir, uMoonColor, uMoonDir; uniform vec2 uFirePos; varying vec3 vWorld; float wave(vec2 q){ return sin(q.x * 0.09 + uTime * 0.7) * 0.18 + sin(q.y * 0.12 - uTime * 0.5) * 0.14 + sin((q.x + q.y) * 0.05 + uTime * 0.3) * 0.16; } void main(){ vec2 q = vWorld.xz; float e = 1.6; vec3 n = normalize(vec3((wave(q - vec2(e, 0.0)) - wave(q + vec2(e, 0.0))) * 2.2, 1.0, (wave(q - vec2(0.0, e)) - wave(q + vec2(0.0, e))) * 2.2)); vec3 V = normalize(cameraPosition - vWorld); vec3 R = reflect(-V, n); R.y = abs(R.y) + 0.003; R = normalize(R); float skyH = clamp(R.y, 0.0, 1.0); vec3 refl = mix(uHorizon, uTop, smoothstep(0.0, 0.5, skyH)); refl = mix(uBottom, refl, smoothstep(0.0, 0.06, skyH)); float fres = 0.04 + 0.62 * pow(1.0 - clamp(dot(V, n), 0.0, 1.0), 3.0); float ripple = sin(q.x * 0.5 + uTime * 1.2) * 0.5 + sin(q.y * 0.4 - uTime * 0.9) * 0.5; vec3 base = mix(uDeep, uShallow, clamp(0.32 + 0.18 * ripple + R.y * 0.22, 0.0, 1.0)); vec3 col = mix(base, refl, clamp(fres, 0.0, 1.0)); float sd = max(dot(R, normalize(uSunDir)), 0.0); col += uSunColor * pow(sd, 150.0) * uSunGlow * 1.3; float md = max(dot(R, normalize(uMoonDir)), 0.0); col += uMoonColor * pow(md, 130.0) * uMoonStrength * 0.9; float shoreFade = exp(-max(vWorld.x - uShoreX, 0.0) * 0.085); float lampRow = pow(0.5 + 0.5 * sin(vWorld.z * 0.628 + 0.8), 10.0); float lampShim = 0.55 + 0.45 * sin(vWorld.z * 1.4 + uTime * 1.7 + vWorld.x * 0.3); col += vec3(1.0, 0.72, 0.36) * lampRow * shoreFade * lampShim * uLamp; float towerZone = smoothstep(75.0, 26.0, vWorld.x) * smoothstep(20.0, -70.0, vWorld.z); float towerShim = 0.5 + 0.5 * sin(vWorld.z * 0.85 + uTime * 1.5 + vWorld.x * 0.45); col += vec3(1.0, 0.4, 0.12) * towerZone * towerShim * uIgnite * 0.45; float dF = length(vWorld.xz - uFirePos); float fireRefl = exp(-dF * 0.075) * (0.5 + 0.22 * sin(vWorld.z * 1.1 + uTime * 2.4 + vWorld.x * 0.9) + 0.14 * sin(vWorld.z * 2.3 - uTime * 1.7 + vWorld.x * 1.9)); col += vec3(1.0, 0.45, 0.12) * fireRefl * uFire * 0.55; float fd = length(cameraPosition - vWorld); col = mix(col, uFogColor, smoothstep(uFogNear, uFogFar, fd) * 0.9); gl_FragColor = vec4(col, 1.0); #include <tonemapping_fragment> #include <colorspace_fragment> }`
   }));
   water.rotation.x = -Math.PI / 2; water.position.set(CONFIG.shoreX + 120, 0, -20); scene.add(water);
-
-  const M = {
-    sandstone: new THREE.MeshStandardMaterial({ color: C.sandstone, roughness: 0.92, flatShading: true }),
-    sandstoneDark: new THREE.MeshStandardMaterial({ color: C.sandstoneDark, roughness: 0.93, flatShading: true }),
-    stone: new THREE.MeshStandardMaterial({ color: C.stone, roughness: 0.92, flatShading: true }),
-    stoneDark: new THREE.MeshStandardMaterial({ color: C.stoneDark, roughness: 0.93, flatShading: true }),
-    roof: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }),
-    dome: new THREE.MeshStandardMaterial({ color: '#d9c2a0', roughness: 0.86, flatShading: true }),
-    woodDark: new THREE.MeshStandardMaterial({ color: '#4a3528', roughness: 0.88 }),
-    metal: new THREE.MeshStandardMaterial({ color: C.metal, roughness: 0.55, metalness: 0.55 }),
-    rock: new THREE.MeshStandardMaterial({ color: C.rock, roughness: 0.95, flatShading: true }),
-    cypress: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.93, flatShading: true })
-  };
+  const M = { sandstone: new THREE.MeshStandardMaterial({ color: C.sandstone, roughness: 0.92, flatShading: true }), sandstoneDark: new THREE.MeshStandardMaterial({ color: C.sandstoneDark, roughness: 0.93, flatShading: true }), stone: new THREE.MeshStandardMaterial({ color: C.stone, roughness: 0.92, flatShading: true }), stoneDark: new THREE.MeshStandardMaterial({ color: C.stoneDark, roughness: 0.93, flatShading: true }), roof: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }), dome: new THREE.MeshStandardMaterial({ color: '#d9c2a0', roughness: 0.86, flatShading: true }), woodDark: new THREE.MeshStandardMaterial({ color: '#4a3528', roughness: 0.88 }), metal: new THREE.MeshStandardMaterial({ color: C.metal, roughness: 0.55, metalness: 0.55 }), rock: new THREE.MeshStandardMaterial({ color: C.rock, roughness: 0.95, flatShading: true }), cypress: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.93, flatShading: true }) };
   const winMat = new THREE.MeshStandardMaterial({ color: '#3a2a1e', emissive: new THREE.Color('#ffb65c'), emissiveIntensity: 0.1, roughness: 0.5 });
   function add(parent, geo, mat, x, y, z, cast) { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); if (shadows && cast !== false) { m.castShadow = true; m.receiveShadow = true; } parent.add(m); return m; }
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
-
   const TW = CONFIG.towers;
   add(scene, new THREE.CylinderGeometry(TW.plinthR, TW.plinthR + 4, TW.plinthH, 14), M.stoneDark, TW.plinthX, TW.plinthH / 2, TW.plinthZ, false).receiveShadow = shadows;
   const towerProfile = [[4.4, 0], [5.0, 3], [5.2, 8], [4.8, 16], [4.0, 26], [3.2, 36], [2.3, 45], [1.3, 52], [0.35, 56], [0, 58]].map((q) => new THREE.Vector2(q[0], q[1]));
@@ -376,12 +339,7 @@ async function initScene() {
       fragmentShader: `uniform float uTime, uIgnite, uSeed, uSunInt, uMoonInt, uHemiInt, uFogNear, uFogFar; uniform vec3 uSunDir, uSunCol, uMoonDir, uMoonCol, uHemiSky, uFogColor, uGlassCol; varying vec3 vWorld, vNormalW; varying float vY, vAngle; void main(){ vec3 N = normalize(vNormalW); float ndl = max(dot(N, normalize(uSunDir)), 0.0), ndm = max(dot(N, normalize(uMoonDir)), 0.0); vec3 glass = uGlassCol * (0.42 + 0.3 * N.y + 0.5 * ndl * uSunInt * 0.5 + 0.45 * ndm * uMoonInt * 0.4); glass += uHemiSky * 0.22 * (0.5 + 0.5 * N.y) * uHemiInt; float floors = smoothstep(0.82, 1.0, fract(vY * 18.0)); glass *= 1.0 - floors * 0.22; float t = uTime; float w1 = sin(vY * 24.0 - t * 3.4 + sin(vY * 8.0 + t * 1.6 + vAngle * 1.5 + uSeed) * 1.6); float w2 = sin(vY * 41.0 - t * 5.2 + vAngle * 2.0 + uSeed * 3.0); float w3 = sin(vY * 13.0 - t * 2.2 + uSeed * 5.0 + vAngle * 3.0); float flame = smoothstep(-0.35, 0.85, w1 * 0.55 + w2 * 0.25 + w3 * 0.3); float lick = smoothstep(0.15, 0.85, sin(vY * 17.0 - t * 2.8 + vAngle * 2.5 + uSeed * 2.0 + sin(t * 1.3 + uSeed) * 0.6)); vec3 fireCol = mix(vec3(0.9, 0.1, 0.02), vec3(1.0, 0.42, 0.06), flame); fireCol = mix(fireCol, vec3(1.0, 0.9, 0.62), smoothstep(0.55, 1.0, flame * lick)); float edge = smoothstep(0.0, 0.06, vY) * smoothstep(1.0, 0.9, vY); float led = clamp(uIgnite * edge * (0.3 + 0.7 * flame), 0.0, 1.0); vec3 col = mix(glass, fireCol * 1.95, led); col += fireCol * uIgnite * smoothstep(0.72, 1.0, vY) * 0.5; float d = distance(vWorld, cameraPosition); col = mix(col, uFogColor, smoothstep(uFogNear, uFogFar, d)); gl_FragColor = vec4(col, 1.0); #include <tonemapping_fragment> #include <colorspace_fragment> }`
     });
   }
-  TW.list.forEach(([x, z, sy], i) => {
-    const mat = makeTowerMat(1.3 + i * 2.1); towerMats.push(mat);
-    const mesh = new THREE.Mesh(towerGeo, mat); mesh.position.set(x, TW.plinthH, z); mesh.scale.set(sy === 1 ? 1.05 : 0.98, sy, sy === 1 ? 1.05 : 0.98); mesh.rotation.y = i * 1.1; scene.add(mesh);
-    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff8a3a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    gl.position.set(x, TW.plinthH + 58 * sy - 1.2, z); gl.scale.setScalar(8); gl.material.color.set(0xff9a4a); scene.add(gl); towerGlows.push(gl);
-  });
+  TW.list.forEach(([x, z, sy], i) => { const mat = makeTowerMat(1.3 + i * 2.1); towerMats.push(mat); const mesh = new THREE.Mesh(towerGeo, mat); mesh.position.set(x, TW.plinthH, z); mesh.scale.set(sy === 1 ? 1.05 : 0.98, sy, sy === 1 ? 1.05 : 0.98); mesh.rotation.y = i * 1.1; scene.add(mesh); const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff8a3a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); gl.position.set(x, TW.plinthH + 58 * sy - 1.2, z); gl.scale.setScalar(8); gl.material.color.set(0xff9a4a); scene.add(gl); towerGlows.push(gl); });
   const towerHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff6a2a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
   towerHalo.position.set(TW.plinthX, 34, TW.plinthZ + 4); towerHalo.scale.setScalar(62); scene.add(towerHalo);
   const towerLight = new THREE.PointLight(0xff7a3a, 0, 130, 2); towerLight.position.set(TW.plinthX, 28, TW.plinthZ + 12); scene.add(towerLight);
@@ -428,12 +386,10 @@ async function initScene() {
     }
   }
   const domeList = houseList.filter((hs) => hs.dome), bodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92 });
-  const houses = new THREE.InstancedMesh(boxGeo, bodyMat, houseList.length), roofSlabs = new THREE.InstancedMesh(boxGeo, M.roof, houseList.length);
-  const domes = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2), M.dome, Math.max(1, domeList.length));
-  const windows = new THREE.InstancedMesh(boxGeo, winMat, houseList.length * 2);
+  const houses = new THREE.InstancedMesh(boxGeo, bodyMat, houseList.length), roofSlabs = new THREE.InstancedMesh(boxGeo, M.roof, houseList.length), domes = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2), M.dome, Math.max(1, domeList.length)), windows = new THREE.InstancedMesh(boxGeo, winMat, houseList.length * 2);
   houseList.forEach((hs, i) => {
-    const base = 0.6, top = base + hs.h; dummy.rotation.set(0, 0, 0);
-    dummy.position.set(hs.x, base + hs.h / 2, hs.z); dummy.scale.set(hs.w, hs.h, hs.d); dummy.updateMatrix(); houses.setMatrixAt(i, dummy.matrix); houses.setColorAt(i, colA.set(hs.color));
+    const base = 0.6, top = base + hs.h;
+    dummy.rotation.set(0, 0, 0); dummy.position.set(hs.x, base + hs.h / 2, hs.z); dummy.scale.set(hs.w, hs.h, hs.d); dummy.updateMatrix(); houses.setMatrixAt(i, dummy.matrix); houses.setColorAt(i, colA.set(hs.color));
     dummy.position.set(hs.x, top + 0.12, hs.z); dummy.scale.set(hs.w * 1.05, 0.24, hs.d * 1.05); dummy.updateMatrix(); roofSlabs.setMatrixAt(i, dummy.matrix); roofSlabs.setColorAt(i, colA.set(hs.roofColor));
     [-1, 1].forEach((s, k) => { dummy.position.set(hs.x + s * hs.w * 0.24, base + hs.h * 0.55, hs.z + hs.d / 2 + 0.06); dummy.scale.set(0.62, 0.9, 0.12); dummy.updateMatrix(); windows.setMatrixAt(i * 2 + k, dummy.matrix); });
   });
@@ -446,7 +402,6 @@ async function initScene() {
   prom.receiveShadow = shadows;
   add(scene, new THREE.BoxGeometry(0.6, 0.55, PR.z2 - PR.z1), M.sandstoneDark, PR.x2 - 0.3, PR.top + 0.275, (PR.z1 + PR.z2) / 2, false);
   add(scene, new THREE.BoxGeometry(0.45, 0.22, PR.z2 - PR.z1), M.sandstone, PR.x1 + 0.3, PR.top + 0.11, (PR.z1 + PR.z2) / 2, false);
-
   const LP = CONFIG.lamps, poleGeo = new THREE.CylinderGeometry(0.07, 0.12, 4.8, 6), bulbGeo = new THREE.SphereGeometry(0.3, 8, 6), capGeo = new THREE.ConeGeometry(0.34, 0.34, 8);
   const lampMat = new THREE.MeshStandardMaterial({ color: '#3a3026', emissive: new THREE.Color(C.lamp), emissiveIntensity: 1.2, roughness: 0.4 });
   const lampGlowMat = new THREE.SpriteMaterial({ map: glowTex, color: C.lamp, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
@@ -455,17 +410,9 @@ async function initScene() {
   LP.lightZs.forEach((z) => { const l = new THREE.PointLight(0xffc078, 0, 36, 2); l.position.set(LP.x - 0.4, PR.top + 4.9, z); scene.add(l); lampLights.push(l); });
 
   const cyCount = isMobile ? CONFIG.counts.cypressMobile : CONFIG.counts.cypress, cr = mulberry32(909);
-  const cyProfile = [[0, 0], [0.5, 0.5], [0.82, 2.0], [0.78, 5.0], [0.5, 9.0], [0.2, 12.4], [0, 13.6]].map((q) => new THREE.Vector2(q[0], q[1]));
-  const cypresses = new THREE.InstancedMesh(new THREE.LatheGeometry(cyProfile, 7), M.cypress, cyCount);
-  const cyCols = ['#2a4a36', '#1f3a2c', '#2d5139', '#234230'];
-  for (let i = 0; i < cyCount; i++) {
-    const t = cr(), lane = cr(); let x, y, z;
-    if (i % 2 === 0) { x = 1.2 + cr() * 1.4; z = -26 + (i / cyCount) * 78 + (cr() - 0.5) * 3; y = 0.6; }
-    else { x = 17.2 + cr() * 0.8; z = -26 + t * 76; y = PR.top; }
-    const s = 0.66 + lane * 0.34;
-    dummy.position.set(x, y, z); dummy.rotation.set(0, cr() * 6.28, 0); dummy.scale.set(s, s * (0.92 + cr() * 0.3), s); dummy.updateMatrix();
-    cypresses.setMatrixAt(i, dummy.matrix); cypresses.setColorAt(i, colA.set(cyCols[Math.floor(cr() * cyCols.length)]));
-  }
+  const cyGeo = new THREE.LatheGeometry([[0, 0], [0.5, 0.5], [0.82, 2.0], [0.78, 5.0], [0.5, 9.0], [0.2, 12.4], [0, 13.6]].map((q) => new THREE.Vector2(q[0], q[1])), 7);
+  const cypresses = new THREE.InstancedMesh(cyGeo, M.cypress, cyCount), cyCols = ['#2a4a36', '#1f3a2c', '#2d5139', '#234230'];
+  for (let i = 0; i < cyCount; i++) { const t = cr(), lane = cr(); let x, y, z; if (i % 2 === 0) { x = 1.2 + cr() * 1.4; z = -26 + (i / cyCount) * 78 + (cr() - 0.5) * 3; y = 0.6; } else { x = 17.2 + cr() * 0.8; z = -26 + t * 76; y = PR.top; } const s = 0.66 + lane * 0.34; dummy.position.set(x, y, z); dummy.rotation.set(0, cr() * 6.28, 0); dummy.scale.set(s, s * (0.92 + cr() * 0.3), s); dummy.updateMatrix(); cypresses.setMatrixAt(i, dummy.matrix); cypresses.setColorAt(i, colA.set(cyCols[Math.floor(cr() * cyCols.length)])); }
   cypresses.instanceMatrix.needsUpdate = true; cypresses.instanceColor.needsUpdate = true; cypresses.frustumCulled = false; if (shadows) { cypresses.castShadow = true; cypresses.receiveShadow = true; } scene.add(cypresses);
 
   const FR = CONFIG.fire, hillBase = 0.6, hillY = (r) => hillBase + FR.height * (1 - clamp(r / FR.radius, 0, 1));
@@ -473,21 +420,12 @@ async function initScene() {
   add(scene, new THREE.ConeGeometry(FR.radius, FR.height, 9, 3), M.rock, FR.x, hillBase + FR.height / 2, FR.z, false).receiveShadow = shadows;
   add(scene, new THREE.ConeGeometry(7, 3.6, 8, 2), M.rock, FR.x + 4.5, hillBase + 1.8, FR.z - 3.5, false);
   add(scene, new THREE.ConeGeometry(6, 2.8, 8, 2), M.rock, FR.x - 5, hillBase + 1.4, FR.z + 2.5, false);
-
   const fireGroup = new THREE.Group(); scene.add(fireGroup);
   const frand = mulberry32(4242), flameCount = isMobile ? CONFIG.counts.flamesMobile : CONFIG.counts.flames, flameSprites = [];
-  for (let i = 0; i < flameCount; i++) {
-    const rr = Math.sqrt(frand()) * 3.4, aa = frand() * Math.PI * 2, x = FR.x + Math.cos(aa) * rr, z = FR.z + Math.sin(aa) * rr, y = hillY(rr) - 0.3;
-    const col = new THREE.Color().setHSL(0.03 + frand() * 0.07, 0.95, 0.52 + frand() * 0.1);
-    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    const w = (1.6 + frand() * 2.3) * (rr < 1.3 ? 1.3 : 0.85);
-    spr.position.set(x, y + w, z); spr.scale.set(w * 0.9, w * 1.75, 1); fireGroup.add(spr);
-    flameSprites.push({ spr, bx: x, by: y + w * 0.86, bz: z, w, sp: 2.2 + frand() * 2.6, ph: frand() * 6.28, a: 0.72 + frand() * 0.28 });
-  }
+  for (let i = 0; i < flameCount; i++) { const rr = Math.sqrt(frand()) * 3.4, aa = frand() * Math.PI * 2, x = FR.x + Math.cos(aa) * rr, z = FR.z + Math.sin(aa) * rr, y = hillY(rr) - 0.3, col = new THREE.Color().setHSL(0.03 + frand() * 0.07, 0.95, 0.52 + frand() * 0.1), spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })), w = (1.6 + frand() * 2.3) * (rr < 1.3 ? 1.3 : 0.85); spr.position.set(x, y + w, z); spr.scale.set(w * 0.9, w * 1.75, 1); fireGroup.add(spr); flameSprites.push({ spr, bx: x, by: y + w * 0.86, bz: z, w, sp: 2.2 + frand() * 2.6, ph: frand() * 6.28, a: 0.72 + frand() * 0.28 }); }
   const fireGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff8a3a, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
   fireGlow.position.set(FR.x, 8.4, FR.z); fireGlow.scale.set(34, 24, 1); scene.add(fireGlow);
   const fireLight = new THREE.PointLight(0xff7a30, 0, 110, 2); fireLight.position.set(FR.x, 9.6, FR.z + 1); scene.add(fireLight);
-
   const emberCount = isMobile ? CONFIG.counts.embersMobile : CONFIG.counts.embers, emberPos = new Float32Array(emberCount * 3), emberCol = new Float32Array(emberCount * 3), emberData = [];
   function writeEmber(i) { const e = emberData[i], l = e.life; emberPos[i * 3] = e.x + e.dx * l + Math.sin(l * 7 + e.ph) * e.sw * l; emberPos[i * 3 + 1] = e.y + l * e.rise; emberPos[i * 3 + 2] = e.z + Math.cos(l * 5 + e.ph) * e.sw * l - l * 1.5; }
   function resetEmber(i, fresh) { const e = emberData[i] || (emberData[i] = {}), rr = Math.sqrt(frand()) * 3.6, aa = frand() * Math.PI * 2; e.x = FR.x + Math.cos(aa) * rr; e.z = FR.z + Math.sin(aa) * rr; e.y = hillY(rr) + 0.7; e.life = fresh ? frand() : 0; e.sp = 0.14 + frand() * 0.22; e.rise = 5 + frand() * 8; e.dx = (frand() - 0.5) * 5; e.ph = frand() * 6.28; e.sw = 0.5 + frand() * 1.1; colA.setHSL(0.035 + frand() * 0.06, 1.0, 0.55 + frand() * 0.12); emberCol[i * 3] = colA.r; emberCol[i * 3 + 1] = colA.g; emberCol[i * 3 + 2] = colA.b; writeEmber(i); }
@@ -498,14 +436,7 @@ async function initScene() {
 
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), sunDir = new THREE.Vector3(), moonDir = new THREE.Vector3();
   const cur = { top: new THREE.Color(), horizon: new THREE.Color(), bottom: new THREE.Color(), fog: new THREE.Color(), hemiSky: new THREE.Color(), hemiGround: new THREE.Color(), sunColor: new THREE.Color(), moonColor: new THREE.Color(), fogNear: 55, fogFar: 430, hemiInt: 1, sunInt: 2.5, moonInt: 0, exposure: 1.05, stars: 0, ignite: 0, fire: 0.5, lamp: 0.2, skySun: 1 };
-  function samplePhase(p) {
-    const keys = CONFIG.phases, i = hashKeys(keys, p), a = keys[i], b = keys[i + 1], t = smoother(clamp((p - a.p) / (b.p - a.p), 0, 1));
-    ['top', 'horizon', 'bottom', 'fog', 'hemiSky', 'hemiGround', 'sunColor', 'moonColor'].forEach((k) => cur[k].copy(colA.set(a[k])).lerp(colB.set(b[k]), t));
-    ['fogNear', 'fogFar', 'hemiInt', 'sunInt', 'moonInt', 'exposure', 'stars', 'ignite', 'fire', 'lamp', 'skySun'].forEach((k) => { cur[k] = lerp(a[k], b[k], t); });
-    sunDir.set(lerp(a.sunDir[0], b.sunDir[0], t), lerp(a.sunDir[1], b.sunDir[1], t), lerp(a.sunDir[2], b.sunDir[2], t)).normalize();
-    moonDir.set(lerp(a.moonDir[0], b.moonDir[0], t), lerp(a.moonDir[1], b.moonDir[1], t), lerp(a.moonDir[2], b.moonDir[2], t)).normalize();
-    return cur;
-  }
+  function samplePhase(p) { const keys = CONFIG.phases, i = hashKeys(keys, p), a = keys[i], b = keys[i + 1], t = smoother(clamp((p - a.p) / (b.p - a.p), 0, 1)); ['top', 'horizon', 'bottom', 'fog', 'hemiSky', 'hemiGround', 'sunColor', 'moonColor'].forEach((k) => cur[k].copy(colA.set(a[k])).lerp(colB.set(b[k]), t)); ['fogNear', 'fogFar', 'hemiInt', 'sunInt', 'moonInt', 'exposure', 'stars', 'ignite', 'fire', 'lamp', 'skySun'].forEach((k) => { cur[k] = lerp(a[k], b[k], t); }); sunDir.set(lerp(a.sunDir[0], b.sunDir[0], t), lerp(a.sunDir[1], b.sunDir[1], t), lerp(a.sunDir[2], b.sunDir[2], t)).normalize(); moonDir.set(lerp(a.moonDir[0], b.moonDir[0], t), lerp(a.moonDir[1], b.moonDir[1], t), lerp(a.moonDir[2], b.moonDir[2], t)).normalize(); return cur; }
 
   let targetP = 0, p = 0, firstFrame = true, elapsed = 0, rafId = 0;
   const drift = CONFIG.idleDrift, clock = new THREE.Clock();
@@ -525,40 +456,26 @@ async function initScene() {
     if (Math.abs(targetP - p) < 0.00002) p = targetP;
     const tAnim = reduceMotion ? 0 : elapsed;
     updateHero();
-
     const baseFov = sampleCamera(p, camPos, camLook);
     if (!reduceMotion) { const da = 1 - smoothstep(0.88, 0.985, p); camPos.x += Math.sin(elapsed * drift.speed) * drift.ampX * da; camPos.y += Math.sin(elapsed * drift.speed * 1.43 + 1) * drift.ampY * da; camLook.x += Math.sin(elapsed * drift.speed * 0.76 + 2) * drift.lookX * da; }
     camera.position.copy(camPos); camera.lookAt(camLook);
     const boost = camera.aspect < 0.8 ? CONFIG.camera.mobileFovBoost * (1 - smoothstep(0.5, 0.8, camera.aspect)) : 0;
     camera.fov = baseFov + boost; camera.updateProjectionMatrix();
-
     samplePhase(p);
     sky.position.copy(camera.position); stars.position.copy(camera.position);
-    skyU.uTop.value.copy(cur.top); skyU.uHorizon.value.copy(cur.horizon); skyU.uBottom.value.copy(cur.bottom);
-    skyU.uSunColor.value.copy(cur.sunColor); skyU.uSunDir.value.copy(sunDir); skyU.uSunGlow.value = cur.skySun;
-    skyU.uMoonColor.value.copy(cur.moonColor); skyU.uMoonDir.value.copy(moonDir); skyU.uMoonStrength.value = cur.stars;
+    skyU.uTop.value.copy(cur.top); skyU.uHorizon.value.copy(cur.horizon); skyU.uBottom.value.copy(cur.bottom); skyU.uSunColor.value.copy(cur.sunColor); skyU.uSunDir.value.copy(sunDir); skyU.uSunGlow.value = cur.skySun; skyU.uMoonColor.value.copy(cur.moonColor); skyU.uMoonDir.value.copy(moonDir); skyU.uMoonStrength.value = cur.stars;
     starMat.opacity = cur.stars; stars.visible = cur.stars > 0.01;
     scene.fog.color.copy(cur.fog); scene.fog.near = cur.fogNear; scene.fog.far = cur.fogFar;
-    hemi.color.copy(cur.hemiSky); hemi.groundColor.copy(cur.hemiGround); hemi.intensity = cur.hemiInt;
-    renderer.toneMappingExposure = cur.exposure;
+    hemi.color.copy(cur.hemiSky); hemi.groundColor.copy(cur.hemiGround); hemi.intensity = cur.hemiInt; renderer.toneMappingExposure = cur.exposure;
     sunLight.position.copy(lightTarget.position).addScaledVector(sunDir, 180); sunLight.color.copy(cur.sunColor); sunLight.intensity = cur.sunInt; sunLight.visible = cur.sunInt > 0.002;
-    moonLight.position.copy(moonLight.target.position).addScaledVector(moonDir, 180); moonLight.color.copy(cur.moonColor); moonLight.intensity = cur.moonInt * 1.25; moonLight.visible = cur.moonInt > 0.002;
-
-    waterU.uTime.value = tAnim; waterU.uTop.value.copy(cur.top); waterU.uHorizon.value.copy(cur.horizon); waterU.uBottom.value.copy(cur.bottom);
-    waterU.uFogColor.value.copy(cur.fog); waterU.uFogNear.value = cur.fogNear; waterU.uFogFar.value = cur.fogFar;
-    waterU.uSunColor.value.copy(cur.sunColor); waterU.uSunDir.value.copy(sunDir); waterU.uSunGlow.value = cur.skySun;
-    waterU.uMoonColor.value.copy(cur.moonColor); waterU.uMoonDir.value.copy(moonDir); waterU.uMoonStrength.value = cur.moonInt * cur.stars;
-    waterU.uIgnite.value = cur.ignite; waterU.uFire.value = cur.fire; waterU.uLamp.value = cur.lamp;
-    waterU.uDeep.value.copy(colA.set(C.waterDeep)).lerp(cur.bottom, 0.25); waterU.uShallow.value.copy(colA.set(C.waterShallow)).lerp(cur.bottom, 0.15 + cur.stars * 0.3);
-
+    moonLight.position.copy(moonLight.target.position).addScaledVector(moonDir, 180); moonLight.color.copy(cur.moonColor); moonLight.intensity = cur.moonInt * 1.25; moonLight.visible = moonLight.intensity > 0.002;
+    waterU.uTime.value = tAnim; waterU.uTop.value.copy(cur.top); waterU.uHorizon.value.copy(cur.horizon); waterU.uBottom.value.copy(cur.bottom); waterU.uFogColor.value.copy(cur.fog); waterU.uFogNear.value = cur.fogNear; waterU.uFogFar.value = cur.fogFar; waterU.uSunColor.value.copy(cur.sunColor); waterU.uSunDir.value.copy(sunDir); waterU.uSunGlow.value = cur.skySun; waterU.uMoonColor.value.copy(cur.moonColor); waterU.uMoonDir.value.copy(moonDir); waterU.uMoonStrength.value = cur.moonInt * cur.stars; waterU.uIgnite.value = cur.ignite; waterU.uFire.value = cur.fire; waterU.uLamp.value = cur.lamp; waterU.uDeep.value.copy(colA.set(C.waterDeep)).lerp(cur.bottom, 0.25); waterU.uShallow.value.copy(colA.set(C.waterShallow)).lerp(cur.bottom, 0.15 + cur.stars * 0.3);
     const tflick = 0.9 + 0.1 * Math.sin(tAnim * 7.3) * Math.sin(tAnim * 3.1 + 1.0);
     towerMats.forEach((m) => { const u = m.uniforms; u.uTime.value = tAnim; u.uIgnite.value = clamp(cur.ignite * tflick, 0, 1.2); u.uSunDir.value.copy(sunDir); u.uSunCol.value.copy(cur.sunColor); u.uSunInt.value = cur.sunInt; u.uMoonDir.value.copy(moonDir); u.uMoonCol.value.copy(cur.moonColor); u.uMoonInt.value = cur.moonInt; u.uHemiSky.value.copy(cur.hemiSky); u.uHemiInt.value = cur.hemiInt; u.uFogColor.value.copy(cur.fog); u.uFogNear.value = cur.fogNear; u.uFogFar.value = cur.fogFar; });
     towerGlows.forEach((g, i) => { g.material.opacity = clamp(cur.ignite * (0.34 + 0.14 * Math.sin(tAnim * 5.0 + i * 2.0)), 0, 1); });
     towerHalo.material.opacity = cur.ignite * 0.2 * tflick; towerLight.intensity = cur.ignite * 900 * tflick;
-
     const flick = 0.8 + 0.2 * Math.sin(tAnim * 9.1) * Math.sin(tAnim * 4.3 + 0.7) + 0.08 * Math.sin(tAnim * 23.0 + 1.3);
-    fireLight.intensity = cur.fire * FR.lightIntensity * 10 * flick; fireLight.position.x = FR.x + (reduceMotion ? 0 : Math.sin(tAnim * 6.3) * 0.7);
-    fireGlow.material.opacity = cur.fire * 0.26 * flick;
+    fireLight.intensity = cur.fire * FR.lightIntensity * 10 * flick; fireLight.position.x = FR.x + (reduceMotion ? 0 : Math.sin(tAnim * 6.3) * 0.7); fireGlow.material.opacity = cur.fire * 0.26 * flick;
     fireGroup.visible = !reduceMotion; embers.visible = !reduceMotion;
     if (!reduceMotion) {
       flameSprites.forEach((f) => { const w1 = Math.sin(tAnim * f.sp + f.ph), w2 = Math.sin(tAnim * f.sp * 1.9 + f.ph * 2.0); f.spr.position.set(f.bx + w1 * 0.3, f.by + w2 * 0.28, f.bz + Math.cos(tAnim * f.sp * 0.7 + f.ph) * 0.22); const sc = f.w * (0.7 + 0.3 * cur.fire) * (0.84 + 0.26 * w2); f.spr.scale.set(sc * 0.9, sc * 1.75, 1); f.spr.material.opacity = clamp(cur.fire * f.a * (0.68 + 0.28 * w1), 0, 1); f.spr.material.rotation = w1 * 0.14; });
@@ -573,7 +490,7 @@ async function initScene() {
   }
   frame();
 }
-initScene().catch((error) => { showFallback(); });
+initScene().catch(() => showFallback());
 
   </script>
 </body>

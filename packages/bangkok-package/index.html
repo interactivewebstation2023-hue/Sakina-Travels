@@ -62,7 +62,7 @@
     .brand__icon .draw:nth-child(3) { animation-delay: .6s; }
     .brand__word { font-family: var(--display); font-size: clamp(1.15rem, 2.1vw, 1.62rem); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; clip-path: inset(0 100% 0 0); animation: wipeIn .95s cubic-bezier(.65,0,.35,1) .95s forwards; }
     .hero__eyebrow { margin-bottom: 1.05rem; font-size: clamp(.7rem, 1.2vw, .82rem); font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-light); text-shadow: 0 2px 14px rgba(4,12,22,.7); }
-    .hero h1 { margin: 0; max-width: 12ch; font-family: var(--font-display, var(--display)); font-weight: 400; font-size: clamp(3.1rem, 11.4vw, 8.9rem); line-height: .95; letter-spacing: -.012em; color: var(--ivory); text-shadow: 0 4px 34px rgba(4,12,22,.55), 0 1px 2px rgba(4,12,22,.3); text-wrap: balance; }
+    .hero h1 { margin: 0; max-width: 12ch; font-family: var(--display); font-weight: 400; font-size: clamp(3.1rem, 11.4vw, 8.9rem); line-height: .95; letter-spacing: -.012em; color: var(--ivory); text-shadow: 0 4px 34px rgba(4,12,22,.55), 0 1px 2px rgba(4,12,22,.3); text-wrap: balance; }
     .hero h1 em { font-style: normal; color: var(--gold-light); }
     .hero__sub { margin: 1.35rem auto 0; max-width: 32rem; font-size: clamp(1rem, 1.7vw, 1.24rem); font-weight: 300; letter-spacing: .035em; color: rgba(255,247,234,.9); text-shadow: 0 2px 14px rgba(4,12,22,.75); }
     [data-hero] { animation: riseIn .9s cubic-bezier(.22,.7,.25,1) both; }
@@ -333,9 +333,8 @@
       canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); showFallback(); });
       const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xf2bd9f, 24, 235);
       const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, CONFIG.camera.near, CONFIG.camera.far); scene.add(camera);
-      const V3 = (x, y, z) => new THREE.Vector3(x, y, z), C = CONFIG.colors, dummy = new THREE.Object3D();
-      const colA = new THREE.Color(), colB = new THREE.Color(), tmpColor = new THREE.Color();
-      function makeGlowTexture() { const c = document.createElement('canvas'); c.width = c.height = 128; const ctx = c.getContext('2d'); const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.22, 'rgba(255,255,255,.72)'); g.addColorStop(.52, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex; }
+      const V3 = (x, y, z) => new THREE.Vector3(x, y, z), C = CONFIG.colors, dummy = new THREE.Object3D(), colA = new THREE.Color(), colB = new THREE.Color(), tmpColor = new THREE.Color();
+      function makeGlowTexture() { const c = document.createElement('canvas'); c.width = c.height = 128; const ctx = c.getContext('2d'), g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.22, 'rgba(255,255,255,.72)'); g.addColorStop(.52, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex; }
       const glowTex = makeGlowTexture();
       const skyU = { uTop: { value: new THREE.Color(CONFIG.phases[0].top) }, uHorizon: { value: new THREE.Color(CONFIG.phases[0].horizon) }, uBottom: { value: new THREE.Color(CONFIG.phases[0].bottom) }, uGlowColor: { value: new THREE.Color(CONFIG.phases[0].glowColor) }, uMoonColor: { value: new THREE.Color(CONFIG.phases[0].moonColor) }, uGlowStrength: { value: 1 }, uMoonStrength: { value: 0 }, uGlowDir: { value: V3(...CONFIG.skyGlowDir).normalize() }, uMoonDir: { value: V3(-.4, .33, -.85).normalize() } };
       const sky = new THREE.Mesh(new THREE.SphereGeometry(520, 32, 20), new THREE.ShaderMaterial({
@@ -405,14 +404,10 @@
         const group = new THREE.Group(); group.position.set(...CONFIG.watArun.position); scene.add(group);
         [[11.2, 1.0, 0.5], [9.8, 1.0, 1.5], [8.6, 1.0, 2.5], [8.0, 1.0, 3.5]].forEach(([w, h, y], i) => { addBox(group, i % 2 ? matCream : matCreamDark, w, h, w, 0, y, 0); addBox(group, matCream, w + 0.36, 0.16, w + 0.36, 0, y + h / 2 - 0.08, 0, false); });
         for (let i = 0; i < 7; i++) { const top = 0.7 + i * 0.62, z = 8.5 - i * 0.55, h = Math.max(0.2, top - 0.02); addBox(group, i % 2 ? matCreamDark : matCream, 3.4, h, 0.68, 0, h / 2, z); }
-        const glints = [], colors = [C.templeRed, '#2f8f6a', '#2f6f9c', C.goldLight, '#8a3a8f'];
-        const faces = [{ nx: 0, nz: 1, tx: 1, tz: 0, rot: 0 }, { nx: 1, nz: 0, tx: 0, tz: 1, rot: Math.PI / 2 }, { nx: 0, nz: -1, tx: -1, tz: 0, rot: Math.PI }, { nx: -1, nz: 0, tx: 0, tz: -1, rot: -Math.PI / 2 }];
-        const widths = [5.4, 4.8, 4.2, 3.5, 2.8], heights = [2.2, 2.0, 1.9, 1.8, 1.7]; let y = 4.0;
-        widths.forEach((w, i) => {
-          const h = heights[i]; addBox(group, i % 2 ? matCream : matCreamDark, w, h, w, 0, y + h / 2, 0); addBox(group, matCream, w + 0.44, 0.27, w + 0.44, 0, y + h - 0.08, 0, false);
-          faces.forEach((f, fi) => { const n = isMobile ? 2 : 3; for (let k = 0; k < n; k++) { const d = (k - (n - 1) / 2) * w * 0.29; glints.push({ x: f.nx * (w / 2 + 0.06) + f.tx * d, y: y + h * 0.48 + (k % 2 ? 0.22 : -0.2), z: f.nz * (w / 2 + 0.06) + f.tz * d, rot: f.rot, color: colors[(i + fi + k) % colors.length] }); } });
-          y += h;
-        });
+        const glints = [], colors = [C.templeRed, '#2f8f6a', '#2f6f9c', C.goldLight, '#8a3a8f'], faces = [{ nx: 0, nz: 1, tx: 1, tz: 0, rot: 0 }, { nx: 1, nz: 0, tx: 0, tz: 1, rot: Math.PI / 2 }, { nx: 0, nz: -1, tx: -1, tz: 0, rot: Math.PI }, { nx: -1, nz: 0, tx: 0, tz: -1, rot: -Math.PI / 2 }];
+        const widths = [5.4, 4.8, 4.2, 3.5, 2.8], heights = [2.2, 2.0, 1.9, 1.8, 1.7];
+        let y = 4.0;
+        widths.forEach((w, i) => { const h = heights[i]; addBox(group, i % 2 ? matCream : matCreamDark, w, h, w, 0, y + h / 2, 0); addBox(group, matCream, w + 0.44, 0.27, w + 0.44, 0, y + h - 0.08, 0, false); faces.forEach((f, fi) => { const n = isMobile ? 2 : 3; for (let k = 0; k < n; k++) { const d = (k - (n - 1) / 2) * w * 0.29; glints.push({ x: f.nx * (w / 2 + 0.06) + f.tx * d, y: y + h * 0.48 + (k % 2 ? 0.22 : -0.2), z: f.nz * (w / 2 + 0.06) + f.tz * d, rot: f.rot, color: colors[(i + fi + k) % colors.length] }); } }); y += h; });
         const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 1.5, 5.2, 8, 3), matCream); spire.position.y = y + 2.6; spire.castShadow = !isMobile; group.add(spire);
         const tip = new THREE.Mesh(new THREE.ConeGeometry(0.26, 1.2, 6), matGold); tip.position.y = y + 5.55; group.add(tip);
         function smallPrang() { const g = new THREE.Group(); addBox(g, matCreamDark, 2.0, 0.7, 2.0, 0, 0.35, 0); addBox(g, matCream, 1.72, 0.92, 1.72, 0, 1.16, 0); addBox(g, matCreamDark, 1.5, 0.15, 1.5, 0, 1.68, 0); addBox(g, matCream, 1.26, 0.9, 1.26, 0, 2.2, 0); addBox(g, matCreamDark, 1.02, 0.14, 1.02, 0, 2.7, 0); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.7, 2.9, 6, 2), matCream); c.position.y = 4.2; c.castShadow = !isMobile; g.add(c); const t = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.6, 6), matGold); t.position.y = 5.88; g.add(t); return g; }
@@ -424,8 +419,7 @@
         return group;
       }
       function makeChedi(h, r) {
-        const g = new THREE.Group();
-        addBox(g, matCream, r * 3.0, 1.1, r * 3.0, 0, 0.55, 0); addBox(g, matCreamDark, r * 2.62, 0.22, r * 2.62, 0, 1.16, 0, false);
+        const g = new THREE.Group(); addBox(g, matCream, r * 3.0, 1.1, r * 3.0, 0, 0.55, 0); addBox(g, matCreamDark, r * 2.62, 0.22, r * 2.62, 0, 1.16, 0, false);
         const band1 = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.95, r * 1.8, 0.55, 8), matRedRoof); band1.position.y = 1.55; band1.castShadow = !isMobile; g.add(band1);
         const band2 = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.5, r * 1.38, 0.48, 8), matRedRoof); band2.position.y = 2.08; band2.castShadow = !isMobile; g.add(band2);
         const pts = [[r * 0.86, 0], [r * 1.06, h * 0.12], [r * 1.0, h * 0.32], [r * 0.72, h * 0.52], [r * 0.42, h * 0.68], [r * 0.26, h * 0.8], [r * 0.16, h * 0.91], [r * 0.07, h]].map(([px, py]) => new THREE.Vector2(px, py));
@@ -501,11 +495,7 @@
       const fronds = buildPalms(), lanterns = buildLanterns(), boat = buildBoat(), lampLights = buildLampLights();
       const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), sunDir = new THREE.Vector3(), moonL = new THREE.Vector3(), moonS = new THREE.Vector3();
       const cur = { top: new THREE.Color(), horizon: new THREE.Color(), bottom: new THREE.Color(), fog: new THREE.Color(), hemiSky: new THREE.Color(), hemiGround: new THREE.Color(), glowColor: new THREE.Color(), moonColor: new THREE.Color(), fogNear: 0, fogFar: 0, hemiInt: 0, glowStrength: 0, moonStrength: 0, stars: 0, exposure: 1 };
-      function samplePhase(p) {
-        const keys = CONFIG.phases, i = hashKeys(keys, p, keys[0].p, keys[keys.length - 1].p), a = keys[i], b = keys[i + 1], t = smootherstep(clamp((p - a.p) / (b.p - a.p), 0, 1));
-        ['top', 'horizon', 'bottom', 'fog', 'hemiSky', 'hemiGround', 'glowColor', 'moonColor'].forEach((k) => cur[k].copy(colA.set(a[k])).lerp(colB.set(b[k]), t));
-        ['fogNear', 'fogFar', 'hemiInt', 'glowStrength', 'moonStrength', 'stars', 'exposure'].forEach((k) => { cur[k] = lerp(a[k], b[k], t); }); return cur;
-      }
+      function samplePhase(p) { const keys = CONFIG.phases, i = hashKeys(keys, p, keys[0].p, keys[keys.length - 1].p), a = keys[i], b = keys[i + 1], t = smootherstep(clamp((p - a.p) / (b.p - a.p), 0, 1)); ['top', 'horizon', 'bottom', 'fog', 'hemiSky', 'hemiGround', 'glowColor', 'moonColor'].forEach((k) => cur[k].copy(colA.set(a[k])).lerp(colB.set(b[k]), t)); ['fogNear', 'fogFar', 'hemiInt', 'glowStrength', 'moonStrength', 'stars', 'exposure'].forEach((k) => { cur[k] = lerp(a[k], b[k], t); }); return cur; }
       matCream.emissive.set(C.gold); matCreamDark.emissive.set(C.gold); matGlint.emissive.set(C.goldLight);
       let targetP = 0, p = 0, firstFrame = true;
       function updateScrollTarget() { targetP = clamp(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight), 0, 1); }
@@ -563,7 +553,7 @@
       }
       frame();
     }
-    initScene().catch((error) => { showFallback(); });
+    initScene().catch(() => showFallback());
 
   </script>
 </body>
