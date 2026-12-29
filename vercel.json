@@ -1,5 +1,17 @@
 {
   "version": 2,
+  "redirects": [
+    { "source": "/abu-dhabi-hotel-guide", "destination": "/guides/abu-dhabi-hotels/", "permanent": true },
+    { "source": "/abu-dhabi-hotel-guide/", "destination": "/guides/abu-dhabi-hotels/", "permanent": true },
+    { "source": "/dubai-luxury-hotels-guide", "destination": "/guides/dubai-luxury-hotels/", "permanent": true },
+    { "source": "/dubai-luxury-hotels-guide/", "destination": "/guides/dubai-luxury-hotels/", "permanent": true },
+    { "source": "/london-luxury-hotels-guide", "destination": "/guides/london-luxury-hotels/", "permanent": true },
+    { "source": "/london-luxury-hotels-guide/", "destination": "/guides/london-luxury-hotels/", "permanent": true },
+    { "source": "/abu-dhabi-attraction", "destination": "/guides/abu-dhabi-attractions/", "permanent": true },
+    { "source": "/abu-dhabi-attraction/", "destination": "/guides/abu-dhabi-attractions/", "permanent": true },
+    { "source": "/dubai-attraction", "destination": "/guides/dubai-attractions/", "permanent": true },
+    { "source": "/dubai-attraction/", "destination": "/guides/dubai-attractions/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" }
   ],
