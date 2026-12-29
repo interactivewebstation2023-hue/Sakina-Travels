@@ -12,7 +12,19 @@
     { "source": "/dubai-attraction", "destination": "/guides/dubai-attractions/", "permanent": true },
     { "source": "/dubai-attraction/", "destination": "/guides/dubai-attractions/", "permanent": true },
     { "source": "/top-10-places-to-visit-in-abu-dhabi", "destination": "/blog/top-10-places-to-visit-in-abu-dhabi/", "permanent": true },
-    { "source": "/top-10-places-to-visit-in-abu-dhabi/", "destination": "/blog/top-10-places-to-visit-in-abu-dhabi/", "permanent": true }
+    { "source": "/top-10-places-to-visit-in-abu-dhabi/", "destination": "/blog/top-10-places-to-visit-in-abu-dhabi/", "permanent": true },
+    { "source": "/abu-dhabi-attraction-tickets", "destination": "/guides/abu-dhabi-attractions/", "permanent": true },
+    { "source": "/abu-dhabi-attraction-tickets/", "destination": "/guides/abu-dhabi-attractions/", "permanent": true },
+    { "source": "/dubai-attraction-tickets", "destination": "/guides/dubai-attractions/", "permanent": true },
+    { "source": "/dubai-attraction-tickets/", "destination": "/guides/dubai-attractions/", "permanent": true },
+    { "source": "/abu-dhabi-hotel-deals", "destination": "/guides/abu-dhabi-hotels/", "permanent": true },
+    { "source": "/abu-dhabi-hotel-deals/", "destination": "/guides/abu-dhabi-hotels/", "permanent": true },
+    { "source": "/abu-dhabi-family-hotels", "destination": "/guides/abu-dhabi-hotels/", "permanent": true },
+    { "source": "/abu-dhabi-family-hotels/", "destination": "/guides/abu-dhabi-hotels/", "permanent": true },
+    { "source": "/london-hotel-deals", "destination": "/guides/london-luxury-hotels/", "permanent": true },
+    { "source": "/london-hotel-deals/", "destination": "/guides/london-luxury-hotels/", "permanent": true },
+    { "source": "/family-holiday-packages", "destination": "/packages/", "permanent": true },
+    { "source": "/family-holiday-packages/", "destination": "/packages/", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" }
