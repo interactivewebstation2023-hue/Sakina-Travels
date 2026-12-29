@@ -93,6 +93,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sakinatravel.ae/activities/jubail-mangrove-park/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sakinatravel.ae/activities/louvre-abu-dhabi/</loc>
     <priority>0.7</priority>
   </url>
@@ -122,6 +126,10 @@
   </url>
   <url>
     <loc>https://www.sakinatravel.ae/activities/sky-view-observatory-deck/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sakinatravel.ae/activities/the-dubai-fountain/</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -161,6 +169,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sakinatravel.ae/blog/top-10-places-to-visit-in-abu-dhabi/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.sakinatravel.ae/blog/top-luxury-hotels-dubai-abu-dhabi/</loc>
     <priority>0.7</priority>
   </url>
@@ -171,6 +183,10 @@
   <url>
     <loc>https://www.sakinatravel.ae/blog/yas-island-vs-dubai-theme-parks/</loc>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sakinatravel.ae/careers/</loc>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.sakinatravel.ae/contact/</loc>
@@ -190,6 +206,10 @@
   </url>
   <url>
     <loc>https://www.sakinatravel.ae/guides/abu-dhabi-hotels/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sakinatravel.ae/guides/dubai-attractions/</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -390,6 +410,10 @@
   </url>
   <url>
     <loc>https://www.sakinatravel.ae/travel-care/</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sakinatravel.ae/yas-island-hotel-deals/</loc>
     <priority>0.85</priority>
   </url>
 </urlset>
