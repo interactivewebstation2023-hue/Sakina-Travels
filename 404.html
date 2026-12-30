@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Off Course in Dubai | Sakina Travels</title>
+  <meta name="description" content="Page not found — steer a Dubai Marina speedboat through dynamic waves, ships, leaping fish, day-night cycles, and rainstorms inside the 404!" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0"}}</script>
+  <style>
+    .p404-stage {
+      position: relative;
+      padding: 132px 0 64px;
+      background: radial-gradient(circle at 50% 18%, #f8f3ff 0%, #ffffff 68%);
+      overflow: hidden;
+      text-align: center;
+    }
+    .p404-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(90, 45, 156, 0.08);
+      border: 1px solid rgba(90, 45, 156, 0.16);
+      color: var(--brand-violet);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .p404-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2.4vw, 32px);
+      margin: 6px auto 24px;
+      max-width: 1220px;
+    }
+    .p404-digit {
+      font-family: var(--font-display);
+      font-size: clamp(5.2rem, 15vw, 13.5rem);
+      font-weight: 800;
+      line-height: 0.9;
+      background: linear-gradient(160deg, #261147 10%, #5a2d9c 55%, #c59b5f 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+      filter: drop-shadow(0 14px 28px rgba(38, 17, 71, 0.14));
+      flex: 0 0 auto;
+    }
+    .p404-zero-portal {
+      position: relative;
+      width: clamp(290px, 52vw, 640px);
+      height: clamp(280px, 38vw, 430px);
+      border-radius: 999px;
+      padding: 9px;
+      background: linear-gradient(135deg, #261147 0%, #5a2d9c 45%, #c59b5f 100%);
+      box-shadow:
+        0 28px 64px rgba(38, 17, 71, 0.28),
+        0 0 0 6px rgba(197, 155, 95, 0.16);
+      flex: 0 1 auto;
+      transition: transform 0.35s ease, width 0.35s ease, height 0.35s ease;
+    }
+    .p404-zero-portal.is-expanded {
+      width: min(94vw, 960px);
+      height: min(72vh, 560px);
+      border-radius: 36px;
+    }
+    .p404-zero-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      background: #0a1730;
+      isolation: isolate;
+    }
+    #boat404Canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    .game-hud {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      right: 18px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(11, 18, 36, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      pointer-events: auto;
+    }
+    .hud-pill b {
+      color: #f6d98e;
+    }
+    .hud-expand-btn {
+      cursor: pointer;
+      border: 1px solid rgba(246, 217, 142, 0.45);
+      background: rgba(11, 18, 36, 0.76);
+      color: #f6d98e;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      pointer-events: auto;
+    }
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, rgba(16, 10, 38, 0.66) 0%, rgba(7, 12, 26, 0.86) 100%);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+    .game-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .game-overlay h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+    .game-overlay p {
+      font-size: 0.86rem;
+      color: #dfd6f2;
+      max-width: 36ch;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    .game-controls-hint {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.72rem;
+      color: #f6d98e;
+    }
+    .game-controls-hint span {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .game-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-race-gold {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: linear-gradient(135deg, #f6d98e, #c59b5f);
+      color: #1f0e3d;
+      box-shadow: 0 10px 24px rgba(197, 155, 95, 0.35);
+      transition: transform 0.2s;
+    }
+    .btn-race-gold:hover { transform: translateY(-2px); }
+    .btn-race-ghost {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .btn-race-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .scorecard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: min(340px, 100%);
+      margin: 8px 0 14px;
+    }
+    .scorecard-stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+    .scorecard-stat span {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #cbbbe8;
+    }
+    .scorecard-stat strong {
+      font-size: 1rem;
+      color: #f6d98e;
+    }
+    .touch-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    .touch-pad {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .touch-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(11, 18, 36, 0.56);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .touch-btn.jump-btn {
+      width: auto;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(197, 155, 95, 0.88);
+      color: #1f0e3d;
+      border-color: #f6d98e;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+    }
+    .p404-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      color: var(--brand-deep);
+      margin: 0 0 8px;
+    }
+    .p404-copy p {
+      color: var(--ink-soft);
+      max-width: 56ch;
+      margin: 0 auto 22px;
+    }
+    .p404-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .p404-stage { padding: 108px 0 48px; }
+      .p404-row { gap: 6px; }
+      .p404-digit { font-size: clamp(3.6rem, 16vw, 5.2rem); }
+      .p404-zero-portal {
+        width: min(74vw, 340px);
+        height: 280px;
+      }
+      .game-hud { top: 10px; left: 10px; right: 10px; }
+      .hud-pill { font-size: 0.65rem; padding: 4px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="global-header"></div>
+
+  <main class="p404-stage">
+    <div class="container">
+      <div class="p404-kicker">404 • Route Off The Map — Dubai Marina Speedboat Run</div>
+
+      <div class="p404-row">
+        <span class="p404-digit" aria-hidden="true">4</span>
+
+        <div class="p404-zero-portal" id="zeroPortal" role="region" aria-label="Dubai Speedboat 404 Mini-Game">
+          <div class="p404-zero-inner">
+            <canvas id="boat404Canvas"></canvas>
+
+            <div class="game-hud">
+              <div class="hud-pill">Score: <b id="hudScore">0 m</b> • <span id="hudSpeed">42 KTS</span></div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <div class="hud-pill" id="hudWeather">☀ Golden Day</div>
+                <button type="button" class="hud-expand-btn" id="expandGameBtn" title="Toggle wider view">⤢</button>
+              </div>
+            </div>
+
+            <!-- Start Screen -->
+            <div class="game-overlay" id="startOverlay">
+              <h2>Dubai Marina Speedboat</h2>
+              <p>Dodge cargo ships, buoys &amp; leaping Arabian Gulf fish through sunset, night &amp; rainstorms.</p>
+              <div class="game-controls-hint">
+                <span>↑ ↓ Accelerate / Brake</span>
+                <span>← → Steer</span>
+                <span>SPACE Jump</span>
+              </div>
+              <button type="button" class="btn-race-gold" id="startRaceBtn">Launch Speedboat →</button>
+            </div>
+
+            <!-- Game Over / Scorecard -->
+            <div class="game-overlay is-hidden" id="gameOverOverlay">
+              <h2>Run Complete!</h2>
+              <div class="scorecard-grid">
+                <div class="scorecard-stat"><span>Distance</span><strong id="finalScore">0 m</strong></div>
+                <div class="scorecard-stat"><span>Best Run</span><strong id="finalBest">0 m</strong></div>
+                <div class="scorecard-stat"><span>Jumps</span><strong id="finalJumps">0</strong></div>
+              </div>
+              <p id="finalSummary" style="margin-bottom:12px;font-size:0.78rem;">Captain Rank: Marina Navigator</p>
+              <div class="game-btn-row">
+                <button type="button" class="btn-race-gold" id="retryRaceBtn">Race Again</button>
+                <button type="button" class="btn-race-ghost" id="downloadCardBtn">⬇ Download Card</button>
+                <button type="button" class="btn-race-ghost" id="shareScoreBtn">↗ Share Score</button>
+              </div>
+            </div>
+
+            <!-- Touch / Quick Controls -->
+            <div class="touch-controls">
+              <div class="touch-pad">
+                <button type="button" class="touch-btn" id="btnLeft" aria-label="Steer Left">◀</button>
+                <button type="button" class="touch-btn" id="btnUp" aria-label="Accelerate">▲</button>
+                <button type="button" class="touch-btn" id="btnDown" aria-label="Brake">▼</button>
+                <button type="button" class="touch-btn" id="btnRight" aria-label="Steer Right">▶</button>
+              </div>
+              <div class="touch-pad">
+                <button type="button" class="touch-btn jump-btn" id="btnJump" aria-label="Jump">JUMP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="p404-digit" aria-hidden="true">4</span>
+      </div>
+
+      <div class="p404-copy">
+        <h1>Looks Like Your Boat Drifted Off Course</h1>
+        <p>The page you’re looking for isn’t docked here — race our Dubai Marina speedboat inside the <strong>0</strong> above, or chart a course back to our curated UAE packages and attractions.</p>
+        <div class="p404-links">
+          <a href="/" class="btn-primary">Back to Home →</a>
+          <a href="/activities/" class="btn-secondary">Explore Dubai Activities</a>
+          <a href="/packages/" class="btn-secondary">View Holiday Packages</a>
+          <a href="/contact/" class="btn-secondary">Contact Concierge</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="global-footer"></div>
+  <script src="/js/layout.js"></script>
+  <script type="module" src="/js/dubai-boat-404.js"></script>
+</body>
+</html>
