@@ -615,6 +615,7 @@
             <p class="ov__big" id="over-score">0</p>
             <p class="ov__small">Score · <span id="over-dist">0</span> m</p>
             <p class="ov__small">Best <span id="over-best">0</span></p>
+            <p class="ov__small" id="over-redirect" style="color:var(--gold-bright,#f6d98e);margin-top:.2rem;">Redirecting to Home in 3s…</p>
             <button class="btn-start" id="btn-again" type="button">Race again</button>
           </div>
 
@@ -1484,7 +1485,14 @@
     for (const p of G.spray.pool){ p.life = 0; p.y = -999; }
     dom.ovOver.hidden = true; dom.toast.classList.remove('show');
   }
+  let redirectTimer = null;
+  function cancelAutoRedirect(){
+    if (redirectTimer){ clearInterval(redirectTimer); redirectTimer = null; }
+    const el = $('#over-redirect');
+    if (el) el.textContent = '';
+  }
   function startRun(){
+    cancelAutoRedirect();
     SFX.init();
     resetRun();
     S.mode = 'run'; boat.speed = CONFIG.game.baseSpeed * 0.55;
@@ -1524,6 +1532,22 @@
     dom.overBest.textContent = S.best.toLocaleString('en-US');
     dom.ovOver.hidden = false;
     unlockShare();
+
+    cancelAutoRedirect();
+    let secs = 3;
+    const redEl = $('#over-redirect');
+    if (redEl) redEl.textContent = `Redirecting to Home in ${secs}s…`;
+    dom.status.textContent = `Wipeout! Returning to Home in ${secs}s (click Download/Share or Race Again to stay).`;
+    redirectTimer = setInterval(() => {
+      secs--;
+      if (secs <= 0){
+        cancelAutoRedirect();
+        window.location.href = '/';
+      } else {
+        if (redEl) redEl.textContent = `Redirecting to Home in ${secs}s…`;
+        dom.status.textContent = `Wipeout! Returning to Home in ${secs}s (click Download/Share or Race Again to stay).`;
+      }
+    }, 1000);
   }
   function updateHud(){
     S.score = Math.floor(S.dist * CONFIG.game.scorePerMetre) + S.bonus;
@@ -1799,6 +1823,7 @@
   }
   async function downloadCard(){
     if (dom.btnSave.disabled) return;
+    cancelAutoRedirect();
     try { await document.fonts.ready; } catch (e) {}
     const c = renderCard();
     const name = 'sakina-404-speedboat-score-' + S.score + '.png';
@@ -1812,6 +1837,7 @@
   }
   async function shareScore(){
     if (dom.btnShare.disabled) return;
+    cancelAutoRedirect();
     const kn = Math.round(S.topSpeed * 1.94384);
     const text = 'I scored ' + S.score + ' on the Sakina Travels 404 speedboat run: ' + Math.floor(S.dist) + ' m through Dubai\'s bay at ' + kn + ' kn. Think you can beat it?';
     const url = location.href.split('#')[0];
