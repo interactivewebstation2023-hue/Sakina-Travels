@@ -1,393 +1,1920 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Off Course in Dubai | Sakina Travels</title>
-  <meta name="description" content="Page not found — steer a Dubai Marina speedboat through dynamic waves, ships, leaping fish, day-night cycles, and rainstorms inside the 404!" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>404 · Lost at Sea? · Sakina Travels</title>
+  <meta name="description" content="Page not found. Play the Dubai speedboat run inside the zero: dodge ships, jump fish, race from day into night and rain, then share or download your score card." />
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
-  <script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0"}}</script>
   <style>
-    .p404-stage {
+    :root {
+      --pad-404: clamp(1rem, 3.6vw, 2.4rem);
+      --ring: clamp(10px, 2.2vh, 18px);
+    }
+    body.p404-body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--brand-deep, #261147);
+      font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+      overflow-x: hidden;
+    }
+    #global-header,
+    #global-footer {
       position: relative;
-      padding: 132px 0 64px;
-      background: radial-gradient(circle at 50% 18%, #f8f3ff 0%, #ffffff 68%);
-      overflow: hidden;
-      text-align: center;
+      z-index: 4;
+      background: #ffffff;
     }
-    .p404-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(90, 45, 156, 0.08);
-      border: 1px solid rgba(90, 45, 156, 0.16);
-      color: var(--brand-violet);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .p404-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(10px, 2.4vw, 32px);
-      margin: 6px auto 24px;
-      max-width: 1220px;
-    }
-    .p404-digit {
-      font-family: var(--font-display);
-      font-size: clamp(5.2rem, 15vw, 13.5rem);
-      font-weight: 800;
-      line-height: 0.9;
-      background: linear-gradient(160deg, #261147 10%, #5a2d9c 55%, #c59b5f 98%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      user-select: none;
-      filter: drop-shadow(0 14px 28px rgba(38, 17, 71, 0.14));
-      flex: 0 0 auto;
-    }
-    .p404-zero-portal {
-      position: relative;
-      width: clamp(290px, 52vw, 640px);
-      height: clamp(280px, 38vw, 430px);
-      border-radius: 999px;
-      padding: 9px;
-      background: linear-gradient(135deg, #261147 0%, #5a2d9c 45%, #c59b5f 100%);
-      box-shadow:
-        0 28px 64px rgba(38, 17, 71, 0.28),
-        0 0 0 6px rgba(197, 155, 95, 0.16);
-      flex: 0 1 auto;
-      transition: transform 0.35s ease, width 0.35s ease, height 0.35s ease;
-    }
-    .p404-zero-portal.is-expanded {
-      width: min(94vw, 960px);
-      height: min(72vh, 560px);
-      border-radius: 36px;
-    }
-    .p404-zero-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: inherit;
-      overflow: hidden;
-      background: #0a1730;
-      isolation: isolate;
-    }
-    #boat404Canvas {
-      position: absolute;
+    /* The 3D sea. Fixed behind the page; only visible through the hole of the zero. */
+    #sea {
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-      z-index: 1;
+      z-index: 0;
+      background: #0a1b38;
     }
-    .game-hud {
+    .shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      padding-top: 96px;
+    }
+    .p404-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px var(--pad-404) 6px;
+      background: #ffffff;
+    }
+    .err {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(90, 45, 156, 0.18);
+      background: #f8f4ff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand-violet, #5a2d9c);
+      white-space: nowrap;
+    }
+    .err i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-magenta, #d14d9b);
+      box-shadow: 0 0 10px rgba(209, 77, 155, 0.6);
+      font-style: normal;
+    }
+    .sound-toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(90, 45, 156, 0.18);
+      background: #ffffff;
+      color: var(--brand-deep, #261147);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .sound-toggle:hover {
+      background: #f8f4ff;
+      border-color: var(--gold, #c59b5f);
+    }
+
+    /* Giant 404: 4s match the height of the larger zero; zero is a transparent window onto #sea */
+    .stage {
+      --h: clamp(22rem, 66vh, 41rem);
+      flex: none;
+      height: var(--h);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden;
+      contain: paint;
+    }
+    .side {
+      flex: 1 1 0;
+      min-width: 0;
+      background: #ffffff;
+    }
+    .four {
+      position: relative;
+      z-index: 2;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-family: var(--font-display, "Playfair Display", Georgia, serif);
+      font-weight: 700;
+      font-size: calc(var(--h) * 0.94);
+      line-height: 0.78;
+      padding: 0 0.03em;
+      user-select: none;
+    }
+    .four span {
+      display: block;
+      background: linear-gradient(175deg, #261147 8%, #5a2d9c 55%, #c59b5f 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 26px rgba(38, 17, 71, 0.14));
+    }
+    .zero {
+      position: relative;
+      flex: none;
+      height: 100%;
+      aspect-ratio: 0.72;
+      background: transparent;
+    }
+    /* Gold/Violet ring = the zero. Its huge spread shadow paints the corners of the zero cell white. */
+    .zero__ring {
       position: absolute;
-      top: 14px;
-      left: 18px;
-      right: 18px;
-      z-index: 5;
+      inset: 0;
+      z-index: 1;
+      border-radius: 50%;
+      border: var(--ring) solid var(--gold, #c59b5f);
+      box-shadow:
+        0 0 0 100vmax #ffffff,
+        0 0 38px 2px rgba(197, 155, 95, 0.35),
+        inset 0 0 28px rgba(38, 17, 71, 0.45);
+      pointer-events: none;
+    }
+
+    /* HUD inside the zero */
+    .hud {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 0.35rem;
+      padding: 0 16%;
       pointer-events: none;
+      text-shadow: 0 1px 10px rgba(0, 6, 22, 0.92), 0 0 2px rgba(0, 6, 22, 0.85);
     }
-    .hud-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(11, 18, 36, 0.68);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    .hud--top {
+      top: 8.5%;
+      flex-direction: column;
+      gap: 0.08rem;
+      justify-content: center;
+    }
+    .hud__cond {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright, #f6d98e);
+      text-align: center;
+    }
+    .hud__score {
+      display: flex;
+      align-items: baseline;
+      gap: 0.32rem;
+    }
+    .hud__score b {
+      font-family: var(--font-display, "Playfair Display", Georgia, serif);
+      font-size: clamp(1.15rem, 2.9vh, 1.65rem);
       color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .hud__score i {
+      font-style: normal;
+      font-size: 0.52rem;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.86);
+      text-transform: uppercase;
+    }
+    .hud--bot {
+      bottom: 8.5%;
+    }
+    .hud__speed {
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 600;
+      color: #ffffff;
       letter-spacing: 0.04em;
-      pointer-events: auto;
+      white-space: nowrap;
     }
-    .hud-pill b {
-      color: #f6d98e;
+    .hud__speed b {
+      font-family: var(--font-display, "Playfair Display", Georgia, serif);
+      font-size: 1.05rem;
+      color: #ffffff;
     }
-    .hud-expand-btn {
-      cursor: pointer;
-      border: 1px solid rgba(246, 217, 142, 0.45);
-      background: rgba(11, 18, 36, 0.76);
-      color: #f6d98e;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.72rem;
+    .hud__hull {
+      display: inline-flex;
+      gap: 0.18rem;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .hud__hull svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--brand-magenta, #d14d9b);
+      filter: drop-shadow(0 0 6px rgba(209, 77, 155, 0.7));
+      transition: opacity 0.25s, fill 0.25s;
+    }
+    .hud__hull svg.off {
+      fill: rgba(255, 255, 255, 0.28);
+      filter: none;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      top: 37%;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+      font-size: 0.65rem;
       font-weight: 700;
-      pointer-events: auto;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff3d6;
+      text-shadow: 0 2px 12px rgba(0, 4, 18, 0.95);
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      white-space: nowrap;
     }
-    .game-overlay {
+    .toast.show { opacity: 1; }
+
+    /* Start and game-over overlays inside the zero */
+    .ov {
       position: absolute;
       inset: 0;
-      z-index: 8;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at center, rgba(16, 10, 38, 0.66) 0%, rgba(7, 12, 26, 0.86) 100%);
-      backdrop-filter: blur(4px);
-      color: #ffffff;
+      gap: 0.44rem;
+      padding: 14% 14%;
       text-align: center;
-      transition: opacity 0.25s ease;
-    }
-    .game-overlay.is-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .game-overlay h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2.4vw, 1.85rem);
-      margin: 0 0 6px;
       color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 4, 18, 0.9);
     }
-    .game-overlay p {
-      font-size: 0.86rem;
-      color: #dfd6f2;
-      max-width: 36ch;
-      margin: 0 0 14px;
-      line-height: 1.45;
-    }
-    .game-controls-hint {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 14px;
-      font-size: 0.72rem;
-      color: #f6d98e;
-    }
-    .game-controls-hint span {
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .game-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-race-gold {
-      cursor: pointer;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 22px;
+    .ov[hidden] { display: none; }
+    .ov__kick {
+      font-size: 0.56rem;
       font-weight: 700;
-      font-size: 0.86rem;
-      background: linear-gradient(135deg, #f6d98e, #c59b5f);
-      color: #1f0e3d;
-      box-shadow: 0 10px 24px rgba(197, 155, 95, 0.35);
-      transition: transform 0.2s;
-    }
-    .btn-race-gold:hover { transform: translateY(-2px); }
-    .btn-race-ghost {
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-    }
-    .btn-race-ghost:hover { background: rgba(255, 255, 255, 0.2); }
-    .scorecard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      width: min(340px, 100%);
-      margin: 8px 0 14px;
-    }
-    .scorecard-stat {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 8px 6px;
-    }
-    .scorecard-stat span {
-      display: block;
-      font-size: 0.65rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #cbbbe8;
+      color: var(--gold-bright, #f6d98e);
+      margin: 0;
     }
-    .scorecard-stat strong {
-      font-size: 1rem;
-      color: #f6d98e;
-    }
-    .touch-controls {
-      position: absolute;
-      bottom: 12px;
-      left: 16px;
-      right: 16px;
-      z-index: 6;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      pointer-events: none;
-    }
-    .touch-pad {
-      display: flex;
-      gap: 6px;
-      pointer-events: auto;
-    }
-    .touch-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(11, 18, 36, 0.56);
+    .ov__title {
+      font-family: var(--font-display, "Playfair Display", Georgia, serif);
+      font-size: clamp(1.2rem, 3.2vh, 1.85rem);
       color: #ffffff;
-      font-weight: 800;
-      font-size: 0.85rem;
+      margin: 0;
+    }
+    .ov__keys {
+      margin: 0.1rem 0 0;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 2;
+    }
+    .ov__keys kbd {
+      font: inherit;
+      font-weight: 600;
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(18, 12, 42, 0.65);
+      color: #ffffff;
+    }
+    .ov__big {
+      font-family: var(--font-display, "Playfair Display", Georgia, serif);
+      font-size: clamp(2.1rem, 6.4vh, 3.2rem);
+      color: var(--gold-bright, #f6d98e);
+      margin: 0;
+      text-shadow: 0 4px 24px rgba(242, 170, 70, 0.45);
+    }
+    .ov__small {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.84);
+      margin: 0;
+    }
+    .ov--ready {
+      background: radial-gradient(75% 65% at 50% 50%, rgba(20, 10, 44, 0.48), rgba(10, 10, 36, 0) 100%);
+    }
+    .ov--over {
+      inset: 7% 9%;
+      border-radius: 50%;
+      background: radial-gradient(70% 60% at 50% 50%, rgba(20, 10, 44, 0.32), rgba(12, 8, 30, 0.86) 100%);
+    }
+    .btn-start {
+      margin-top: 0.35rem;
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.35rem;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c59b5f, #f6d98e);
+      color: #261147;
       cursor: pointer;
+      box-shadow: 0 10px 24px rgba(197, 155, 95, 0.35);
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .btn-start:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .zero__note {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16%;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #ffffff;
+    }
+
+    /* Copy under the 404 (Light Theme) */
+    .under {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(1.2rem, 3vh, 2.2rem) var(--pad-404) 2.6rem;
+      background: #ffffff;
+    }
+    .under__in {
+      width: min(48rem, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold, #c59b5f);
+    }
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--gold, #c59b5f);
+      opacity: 0.75;
+    }
+    .under h1 {
+      font-family: var(--font-display, "Playfair Display", Georgia, serif);
+      font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+      color: var(--brand-deep, #261147);
+      margin: 0 0 0.55rem;
+      line-height: 1.12;
+    }
+    .under h1 em {
+      font-style: italic;
+      color: var(--brand-violet, #5a2d9c);
+    }
+    .lead {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--ink-soft, #4a3c63);
+      font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+      line-height: 1.65;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1.25rem;
+    }
+    .btn-404 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(90, 45, 156, 0.22);
+      background: #ffffff;
+      color: var(--brand-deep, #261147);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .btn-404 svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+    .btn-404:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-violet, #5a2d9c);
+      background: #faf7ff;
+    }
+    .btn-404--primary {
+      border: 0;
+      background: linear-gradient(135deg, #261147, #5a2d9c);
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(90, 45, 156, 0.24);
+    }
+    .btn-404--primary:hover {
+      background: linear-gradient(135deg, #351863, #6d38b8);
+      color: #ffffff;
+    }
+    .btn-404:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .status {
+      margin: 0.65rem 0 0;
+      min-height: 1.1em;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-violet, #5a2d9c);
+    }
+    .dest {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem 0.95rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-soft, #4a3c63);
+    }
+    .dest a {
+      color: var(--brand-deep, #261147);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(197, 155, 95, 0.55);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .dest a:hover {
+      color: var(--brand-violet, #5a2d9c);
+      border-color: var(--brand-violet, #5a2d9c);
+    }
+
+    /* Touch controls (shown on phones and touch screens) */
+    .touch {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.85rem var(--pad-404) 0.2rem;
+      background: #ffffff;
+    }
+    .touch button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(90, 45, 156, 0.25);
+      background: #f8f4ff;
+      color: var(--brand-deep, #261147);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: manipulation;
+      cursor: pointer;
+      padding: 0;
     }
-    .touch-btn.jump-btn {
+    .touch button.is-down {
+      background: linear-gradient(135deg, #c59b5f, #f6d98e);
+      color: #261147;
+      border-color: transparent;
+    }
+    .touch .touch__jump {
       width: auto;
-      padding: 0 14px;
+      padding: 0 1.1rem;
       border-radius: 999px;
-      background: rgba(197, 155, 95, 0.88);
-      color: #1f0e3d;
-      border-color: #f6d98e;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .p404-copy h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
-      color: var(--brand-deep);
-      margin: 0 0 8px;
+    @media (pointer: coarse), (max-width: 820px) {
+      .touch { display: flex; }
     }
-    .p404-copy p {
-      color: var(--ink-soft);
-      max-width: 56ch;
-      margin: 0 auto 22px;
+
+    @media (max-width: 820px) {
+      .shell { padding-top: 78px; }
+      .stage { --h: clamp(14.5rem, min(52vh, 88vw), 28rem); }
+      .four { font-size: calc(var(--h) * 0.84); }
+      .zero { aspect-ratio: 0.68; }
+      .hud { padding: 0 17%; }
+      .under { padding-top: 1rem; }
+      .actions { gap: 0.5rem; margin-top: 0.95rem; }
+      .btn-404 { padding: 0.68rem 1.05rem; font-size: 0.72rem; }
     }
-    .p404-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+    @media (max-width: 420px) {
+      .four { font-size: calc(var(--h) * 0.72); }
+      .zero { aspect-ratio: 0.66; }
+      .btn-404 { padding: 0.62rem 0.9rem; }
+      .hud { padding: 0 19%; }
     }
-    @media (max-width: 680px) {
-      .p404-stage { padding: 108px 0 48px; }
-      .p404-row { gap: 6px; }
-      .p404-digit { font-size: clamp(3.6rem, 16vw, 5.2rem); }
-      .p404-zero-portal {
-        width: min(74vw, 340px);
-        height: 280px;
-      }
-      .game-hud { top: 10px; left: 10px; right: 10px; }
-      .hud-pill { font-size: 0.65rem; padding: 4px 8px; }
+    @media (max-height: 780px) and (min-width: 821px) {
+      .stage { --h: clamp(17rem, 54vh, 32rem); }
+      .under { padding-top: 0.95rem; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast, .btn-404, .btn-start { transition: none; }
+    }
+    html.no-webgl #sea { display: none; }
+    html.no-webgl .zero {
+      background: radial-gradient(120% 90% at 50% 30%, #1d4f8a 0%, #0d1a44 55%, #060618 100%);
+      border-radius: 50%;
+    }
+    html.no-webgl .zero__note { display: flex; }
+    html.no-webgl .ov,
+    html.no-webgl .hud { display: none; }
   </style>
 </head>
-<body>
+<body class="p404-body">
+  <canvas id="sea" aria-hidden="true"></canvas>
+
   <div id="global-header"></div>
 
-  <main class="p404-stage">
-    <div class="container">
-      <div class="p404-kicker">404 • Route Off The Map — Dubai Marina Speedboat Run</div>
-
-      <div class="p404-row">
-        <span class="p404-digit" aria-hidden="true">4</span>
-
-        <div class="p404-zero-portal" id="zeroPortal" role="region" aria-label="Dubai Speedboat 404 Mini-Game">
-          <div class="p404-zero-inner">
-            <canvas id="boat404Canvas"></canvas>
-
-            <div class="game-hud">
-              <div class="hud-pill">Score: <b id="hudScore">0 m</b> • <span id="hudSpeed">42 KTS</span></div>
-              <div style="display:flex;gap:6px;align-items:center;">
-                <div class="hud-pill" id="hudWeather">☀ Golden Day</div>
-                <button type="button" class="hud-expand-btn" id="expandGameBtn" title="Toggle wider view">⤢</button>
-              </div>
-            </div>
-
-            <!-- Start Screen -->
-            <div class="game-overlay" id="startOverlay">
-              <h2>Dubai Marina Speedboat</h2>
-              <p>Dodge cargo ships, buoys &amp; leaping Arabian Gulf fish through sunset, night &amp; rainstorms.</p>
-              <div class="game-controls-hint">
-                <span>↑ ↓ Accelerate / Brake</span>
-                <span>← → Steer</span>
-                <span>SPACE Jump</span>
-              </div>
-              <button type="button" class="btn-race-gold" id="startRaceBtn">Launch Speedboat →</button>
-            </div>
-
-            <!-- Game Over / Scorecard -->
-            <div class="game-overlay is-hidden" id="gameOverOverlay">
-              <h2>Run Complete!</h2>
-              <div class="scorecard-grid">
-                <div class="scorecard-stat"><span>Distance</span><strong id="finalScore">0 m</strong></div>
-                <div class="scorecard-stat"><span>Best Run</span><strong id="finalBest">0 m</strong></div>
-                <div class="scorecard-stat"><span>Jumps</span><strong id="finalJumps">0</strong></div>
-              </div>
-              <p id="finalSummary" style="margin-bottom:12px;font-size:0.78rem;">Captain Rank: Marina Navigator</p>
-              <div class="game-btn-row">
-                <button type="button" class="btn-race-gold" id="retryRaceBtn">Race Again</button>
-                <button type="button" class="btn-race-ghost" id="downloadCardBtn">⬇ Download Card</button>
-                <button type="button" class="btn-race-ghost" id="shareScoreBtn">↗ Share Score</button>
-              </div>
-            </div>
-
-            <!-- Touch / Quick Controls -->
-            <div class="touch-controls">
-              <div class="touch-pad">
-                <button type="button" class="touch-btn" id="btnLeft" aria-label="Steer Left">◀</button>
-                <button type="button" class="touch-btn" id="btnUp" aria-label="Accelerate">▲</button>
-                <button type="button" class="touch-btn" id="btnDown" aria-label="Brake">▼</button>
-                <button type="button" class="touch-btn" id="btnRight" aria-label="Steer Right">▶</button>
-              </div>
-              <div class="touch-pad">
-                <button type="button" class="touch-btn jump-btn" id="btnJump" aria-label="Jump">JUMP</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <span class="p404-digit" aria-hidden="true">4</span>
-      </div>
-
-      <div class="p404-copy">
-        <h1>Looks Like Your Boat Drifted Off Course</h1>
-        <p>The page you’re looking for isn’t docked here — race our Dubai Marina speedboat inside the <strong>0</strong> above, or chart a course back to our curated UAE packages and attractions.</p>
-        <div class="p404-links">
-          <a href="/" class="btn-primary">Back to Home →</a>
-          <a href="/activities/" class="btn-secondary">Explore Dubai Activities</a>
-          <a href="/packages/" class="btn-secondary">View Holiday Packages</a>
-          <a href="/contact/" class="btn-secondary">Contact Concierge</a>
-        </div>
-      </div>
+  <div class="shell">
+    <div class="p404-topbar">
+      <span class="err"><i aria-hidden="true"></i>Error 404 • Off Course</span>
+      <button type="button" class="sound-toggle" id="btn-sound" aria-pressed="true">🔊 Sound On</button>
     </div>
-  </main>
+
+    <main>
+      <!-- Giant 404. The zero cell is see-through: the game canvas shows through its gold ring. -->
+      <div class="stage" aria-hidden="false">
+        <div class="side" aria-hidden="true"></div>
+        <div class="four" aria-hidden="true"><span>4</span></div>
+        <div class="zero" id="zero" role="application" aria-label="Speedboat game. Arrow keys steer, boost and brake, space jumps.">
+          <div class="hud hud--top">
+            <span class="hud__cond" id="hud-cond">DAY · CLEAR</span>
+            <span class="hud__score"><b id="hud-score">0</b><i>score</i></span>
+          </div>
+          <div class="hud hud--bot">
+            <span class="hud__speed"><b id="hud-speed">0</b> kn</span>
+            <span class="hud__hull" id="hud-hull" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.4C1.3 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.7 1.4-1.6 3-2.7 5-2.7 3.6 0 5.7 3.5 4.3 7.1C19.5 16.4 12 21 12 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.4C1.3 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.7 1.4-1.6 3-2.7 5-2.7 3.6 0 5.7 3.5 4.3 7.1C19.5 16.4 12 21 12 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.4C1.3 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.7 1.4-1.6 3-2.7 5-2.7 3.6 0 5.7 3.5 4.3 7.1C19.5 16.4 12 21 12 21z"/></svg>
+            </span>
+          </div>
+          <div class="toast" id="toast" aria-hidden="true"></div>
+
+          <div class="ov ov--ready" id="ov-ready">
+            <p class="ov__kick">Sakina · 404</p>
+            <p class="ov__title">Dubai Speed Run</p>
+            <p class="ov__keys"><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> move<br><kbd>SPACE</kbd> jump</p>
+            <button class="btn-start" id="btn-start" type="button">Start race</button>
+          </div>
+
+          <div class="ov ov--over" id="ov-over" hidden>
+            <p class="ov__kick">Wipeout</p>
+            <p class="ov__big" id="over-score">0</p>
+            <p class="ov__small">Score · <span id="over-dist">0</span> m</p>
+            <p class="ov__small">Best <span id="over-best">0</span></p>
+            <button class="btn-start" id="btn-again" type="button">Race again</button>
+          </div>
+
+          <div class="zero__note" role="status">The 3D sea could not start on this device. The page is still missing, though.</div>
+          <div class="zero__ring" aria-hidden="true"></div>
+        </div>
+        <div class="four" aria-hidden="true"><span>4</span></div>
+        <div class="side" aria-hidden="true"></div>
+      </div>
+
+      <!-- Touch controls: only shown on phones and touch screens -->
+      <div class="touch" id="touch" aria-label="Touch controls">
+        <button type="button" data-k="left" aria-label="Steer left">◀</button>
+        <button type="button" data-k="down" aria-label="Brake">▼</button>
+        <button type="button" data-k="up" aria-label="Boost">▲</button>
+        <button type="button" data-k="right" aria-label="Steer right">▶</button>
+        <button type="button" class="touch__jump" data-k="jump" aria-label="Jump">Jump</button>
+      </div>
+
+      <section class="under" aria-labelledby="lost-title">
+        <div class="under__in">
+          <p class="eyebrow">Lost at sea</p>
+          <h1 id="lost-title">This page drifted <em>off course</em>.</h1>
+          <p class="lead">The link is broken or the page has moved. Meanwhile, take a speedboat through Dubai: dodge ships, jump leaping fish and race from day into night and rain — right inside the zero.</p>
+          <div class="actions">
+            <a class="btn-404 btn-404--primary" href="/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+              Back to home
+            </a>
+            <button class="btn-404" id="btn-share" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.3M8.3 13.2l7.4 4.5"/></svg>
+              Share score
+            </button>
+            <button class="btn-404" id="btn-save" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M4.5 19.5h15"/></svg>
+              Download card
+            </button>
+          </div>
+          <p class="status" id="share-status" role="status" aria-live="polite">Finish a run to unlock your score card.</p>
+          <nav class="dest" aria-label="Destinations">
+            <span>Explore:</span>
+            <a href="/packages/japan-package/">Japan</a>
+            <a href="/packages/singapore-package/">Singapore &amp; Brunei</a>
+            <a href="/packages/bangkok-package/">Bangkok</a>
+            <a href="/packages/thailand-package/">Thailand</a>
+            <a href="/packages/usa-package/">USA</a>
+            <a href="/packages/georgia-package/">Georgia</a>
+            <a href="/packages/baku-package/">Baku</a>
+            <a href="/packages/armenia-package/">Armenia</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <div id="global-footer"></div>
   <script src="/js/layout.js"></script>
-  <script type="module" src="/js/dubai-boat-404.js"></script>
+  <script type="module">
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+  /* =====================================================================
+     CONFIG — Sakina Travels 404 Dubai Speedboat Run
+     ===================================================================== */
+  const CONFIG = {
+    whatsapp: 'https://wa.me/971569243872',
+    colors: { gold: '#c59b5f', gold2: '#f6d98e', violet: '#5a2d9c', deep: '#261147', magenta: '#d14d9b' },
+    game: {
+      baseSpeed: 17, maxSpeed: 31, minSpeed: 8,
+      accel: 15, brake: 24,
+      steer: 12.5, steerLag: 7, laneHalf: 7.4,
+      jumpV: 9.4, gravity: 22,
+      hull: 3, invuln: 1.5, jumpClear: 0.55,
+      spawnStart: 34, spawnEnd: 20, rampMeters: 2400,
+      dayLength: 96, dayStart: 0.035,
+      weatherLength: 62, weatherStart: 0.02,
+      scorePerMetre: 1, jumpBonus: 40, nearMissBonus: 15,
+    },
+    camera: { fov: 62, back: 9.4, backFast: 11.6, height: 4.7, lookAhead: 16, lookHeight: 1.55, lag: 4.6, speedFov: 7 },
+    water: { size: 560, segs: 140, segsMobile: 84, amp: 0.3, ampStorm: 0.78, fogCalm: 5.6e-6, fogRain: 2.1e-5 },
+    counts: { rain: 2600, rainMobile: 900, spray: 180, sprayMobile: 70, wakePts: 46 },
+    skyline: { distance: 520, x: 0 },
+    mobileBreakpoint: 820,
+  };
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const rand = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
+  const $ = s => document.querySelector(s);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = innerWidth <= CONFIG.mobileBreakpoint || matchMedia('(pointer: coarse)').matches;
+
+  const dom = {
+    canvas: $('#sea'), zero: $('#zero'), toast: $('#toast'),
+    score: $('#hud-score'), speed: $('#hud-speed'), cond: $('#hud-cond'), hull: [...document.querySelectorAll('#hud-hull svg')],
+    ovReady: $('#ov-ready'), ovOver: $('#ov-over'), btnStart: $('#btn-start'), btnAgain: $('#btn-again'),
+    overScore: $('#over-score'), overDist: $('#over-dist'), overBest: $('#over-best'),
+    btnShare: $('#btn-share'), btnSave: $('#btn-save'), status: $('#share-status'),
+    touch: $('#touch'), btnSound: $('#btn-sound'),
+  };
+
+  // Preload Sakina logo for the downloadable PNG scorecard
+  const logoImg = new Image();
+  logoImg.crossOrigin = 'anonymous';
+  logoImg.src = '/assets/logo-icon.webp';
+
+  /* =====================================================================
+     WEB AUDIO API — Synthesized Speedboat Engine, Splash, Hit & Bonus
+     ===================================================================== */
+  const SFX = {
+    ctx: null,
+    muted: false,
+    engOsc: null,
+    engGain: null,
+    engFilter: null,
+    noiseBuf: null,
+    init() {
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      // Noise buffer for splashes & hits
+      const len = this.ctx.sampleRate * 1.0;
+      this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const data = this.noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+      // Continuous boat outboard engine synth
+      this.engOsc = this.ctx.createOscillator();
+      this.engOsc.type = 'sawtooth';
+      this.engOsc.frequency.value = 52;
+      this.engFilter = this.ctx.createBiquadFilter();
+      this.engFilter.type = 'lowpass';
+      this.engFilter.frequency.value = 180;
+      this.engGain = this.ctx.createGain();
+      this.engGain.gain.value = 0;
+      this.engOsc.connect(this.engFilter);
+      this.engFilter.connect(this.engGain);
+      this.engGain.connect(this.ctx.destination);
+      this.engOsc.start();
+    },
+    setEngine(speed, running, airborne) {
+      if (!this.ctx || !this.engGain) return;
+      const now = this.ctx.currentTime;
+      if (this.muted || !running) {
+        this.engGain.gain.setTargetAtTime(0, now, 0.08);
+        return;
+      }
+      const ratio = clamp((speed - 6) / 26, 0, 1);
+      const freq = 46 + ratio * 74 + (airborne ? 24 : 0);
+      const cut = 150 + ratio * 380;
+      const vol = 0.045 + ratio * 0.045;
+      this.engOsc.frequency.setTargetAtTime(freq, now, 0.06);
+      this.engFilter.frequency.setTargetAtTime(cut, now, 0.06);
+      this.engGain.gain.setTargetAtTime(vol, now, 0.06);
+    },
+    splash(dur = 0.28, vol = 0.14, freq = 900) {
+      if (this.muted || !this.ctx || !this.noiseBuf) return;
+      const now = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.frequency.setValueAtTime(freq, now);
+      filt.frequency.exponentialRampToValueAtTime(320, now + dur);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(filt); filt.connect(g); g.connect(this.ctx.destination);
+      src.start(now); src.stop(now + dur);
+    },
+    hit() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(36, now + 0.3);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.28, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      osc.connect(g); g.connect(this.ctx.destination);
+      osc.start(now); osc.stop(now + 0.32);
+      this.splash(0.32, 0.2, 520);
+    },
+    chime() {
+      if (this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      [587.33, 880].forEach((f, idx) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.06);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.09, now + idx * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.22);
+        osc.connect(g); g.connect(this.ctx.destination);
+        osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.24);
+      });
+    },
+  };
+
+  dom.btnSound.addEventListener('click', () => {
+    SFX.muted = !SFX.muted;
+    dom.btnSound.textContent = SFX.muted ? '🔇 Muted' : '🔊 Sound On';
+    dom.btnSound.setAttribute('aria-pressed', String(!SFX.muted));
+    if (!SFX.muted) SFX.init();
+  });
+
+  /* ======================= Game state ======================= */
+  const S = {
+    mode: 'ready', envT: 0, runT: 0,
+    dist: 0, bonus: 0, score: 0, best: Number(localStorage.getItem('sakina_404_best') || 0),
+    hull: CONFIG.game.hull, topSpeed: 0, jumps: 0, misses: 0,
+    overT: 0, nextSpawn: 26, flash: 0, nextBolt: 3 + Math.random() * 4,
+    shake: 0, camX: 0, fov: CONFIG.camera.fov, toastT: 0,
+  };
+  const boat = { x: 0, z: 0, y: 0, vy: 0, vx: 0, speed: 0, roll: 0, yaw: 0, invuln: 0, air: false };
+  const keys = { up: false, down: false, left: false, right: false };
+  const G = {};
+
+  const WAVES = [
+    { x: 0.8647, z: 0.5022, k: 0.1848, w: 1.0 },
+    { x: -0.4227, z: 0.9062, k: 0.2992, w: 0.62 },
+    { x: 0.6, z: -0.8, k: 0.5027, w: 0.36 },
+    { x: -0.9317, z: -0.3623, k: 0.8491, w: 0.2 },
+  ];
+  function waveH(x, z, t, amp) {
+    let h = 0;
+    for (const w of WAVES) h += w.w * Math.sin(w.k * (w.x * x + w.z * z) + Math.sqrt(9.81 * w.k) * t);
+    return h * amp;
+  }
+
+  const GLSL_WAVES = /* glsl */`
+    const vec4 WV[5] = vec4[5](
+      vec4( 0.8647,  0.5022, 0.1848, 1.00), vec4(-0.4227,  0.9062, 0.2992, 0.62),
+      vec4( 0.6000, -0.8000, 0.5027, 0.36), vec4(-0.9317, -0.3623, 0.8491, 0.20),
+      vec4( 0.2003,  0.9819, 1.4280, 0.10));
+    float waveSum(vec2 p, float t, int n){
+      float h = 0.0;
+      for (int i = 0; i < 5; i++){ if (i >= n) break; float k = WV[i].z; h += WV[i].w * sin(k * dot(WV[i].xy, p) + sqrt(9.81 * k) * t); }
+      return h;
+    }
+    vec2 waveGrad(vec2 p, float t, int n){
+      vec2 g = vec2(0.0);
+      for (int i = 0; i < 5; i++){ if (i >= n) break; float k = WV[i].z; g += WV[i].xy * (WV[i].w * k * cos(k * dot(WV[i].xy, p) + sqrt(9.81 * k) * t)); }
+      return g;
+    }
+  `;
+  const GLSL_NOISE = /* glsl */`
+    float hash21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y); }
+    float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++){ s += a * vnoise(p); p = p * 2.03 + 11.7; a *= 0.5; } return s; }
+  `;
+
+  function makeGlowTex(){
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.62)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  function makeFoamTex(){
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 190; i++){
+      const x = Math.random() * 128, y = Math.random() * 128, r = 3 + Math.random() * 11, a = (0.22 + Math.random() * 0.5).toFixed(2);
+      for (let ox = -128; ox <= 128; ox += 128) for (let oy = -128; oy <= 128; oy += 128){
+        const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
+        gr.addColorStop(0, 'rgba(255,255,255,' + a + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x + ox, y + oy, r, 0, 6.2832); g.fill();
+      }
+    }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  }
+
+  function buildSky(){
+    const mat = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
+      uniforms: {
+        uSunDir: { value: new THREE.Vector3(0, 1, -0.5) }, uMoonDir: { value: new THREE.Vector3(0, 1, -0.5) },
+        uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uFog: { value: new THREE.Color() },
+        uSunCol: { value: new THREE.Color() }, uMoonCol: { value: new THREE.Color('#b8c8ff') }, uCloudCol: { value: new THREE.Color() },
+        uNight: { value: 0 }, uRain: { value: 0 }, uCloud: { value: 0.4 }, uTime: { value: 0 }, uFlash: { value: 0 }, uStarVis: { value: 0 },
+      },
+      vertexShader: /* glsl */`varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: /* glsl */`
+        uniform vec3 uSunDir, uMoonDir, uZen, uHor, uFog, uSunCol, uMoonCol, uCloudCol;
+        uniform float uNight, uRain, uCloud, uTime, uFlash, uStarVis;
+        varying vec3 vDir;
+        ${GLSL_NOISE}
+        void main(){
+          vec3 d = normalize(vDir);
+          float h = max(d.y, 0.0);
+          vec3 col = mix(uHor, uZen, pow(h, 0.55));
+          col = mix(col, uFog, smoothstep(0.0, -0.05, d.y));
+          float sd = max(dot(d, uSunDir), 0.0);
+          float up = smoothstep(-0.08, 0.02, uSunDir.y);
+          col += uSunCol * (pow(sd, 1400.0) * 9.0 + pow(sd, 40.0) * 0.45 + pow(sd, 5.0) * 0.16) * up * (1.0 - 0.9 * uRain);
+          float md = max(dot(d, uMoonDir), 0.0);
+          col += uMoonCol * (smoothstep(0.9988, 0.9996, md) * 2.0 + pow(md, 160.0) * 0.5 + pow(md, 14.0) * 0.1) * uNight * (1.0 - 0.85 * uRain);
+          vec2 sp = vec2(atan(d.x, -d.z), asin(clamp(d.y, -1.0, 1.0))) * vec2(52.0, 64.0);
+          vec2 sid = floor(sp); vec2 sf = fract(sp);
+          float sr = hash21(sid);
+          vec2 sc = vec2(hash21(sid + 3.1), hash21(sid + 7.7)) * 0.7 + 0.15;
+          float star = smoothstep(0.085, 0.0, length(sf - sc)) * step(0.88, sr);
+          float tw = 0.6 + 0.4 * sin(uTime * (1.2 + sr * 4.0) + sr * 30.0);
+          col += vec3(0.85, 0.92, 1.0) * star * tw * uStarVis * smoothstep(0.02, 0.22, d.y) * 1.5;
+          vec2 cp = d.xz / (d.y + 0.22);
+          float c = fbm(cp * 0.85 + vec2(uTime * 0.012, uTime * 0.005));
+          float cl = smoothstep(0.46, 0.8, c) * uCloud * smoothstep(0.0, 0.12, d.y);
+          vec3 cc = uCloudCol + uSunCol * pow(sd, 3.0) * 0.35 * (1.0 - uRain);
+          col = mix(col, cc, cl * (0.55 + 0.45 * uRain));
+          col += vec3(0.7, 0.76, 0.95) * uFlash * (0.25 + 0.6 * smoothstep(0.35, 0.85, fbm(d.xz * 2.2 + 3.0)));
+          gl_FragColor = vec4(col, 1.0);
+          #include <colorspace_fragment>
+        }`,
+    });
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(700, 40, 20), mat);
+    mesh.renderOrder = -10; mesh.frustumCulled = false;
+    return mesh;
+  }
+
+  function buildWater(){
+    const segs = isMobile ? CONFIG.water.segsMobile : CONFIG.water.segs;
+    const geo = new THREE.PlaneGeometry(CONFIG.water.size, CONFIG.water.size, segs, segs);
+    geo.rotateX(-Math.PI / 2);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 }, uAmp: { value: CONFIG.water.amp }, uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() },
+        uFog: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() }, uLightDir: { value: new THREE.Vector3(0, 1, -0.5) },
+        uLightCol: { value: new THREE.Color() }, uSpec: { value: 2.4 }, uFogK: { value: CONFIG.water.fogCalm }, uRain: { value: 0 },
+        uStorm: { value: 0 }, uFlash: { value: 0 }, uFoamCol: { value: new THREE.Color('#eaf6ff') },
+        uBoat: { value: new THREE.Vector3() }, uBoatGlow: { value: 0 },
+      },
+      vertexShader: /* glsl */`
+        uniform float uTime, uAmp; varying vec3 vWorld; varying float vSwell;
+        ${GLSL_WAVES}
+        void main(){
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          float s = waveSum(wp.xz, uTime, 4);
+          wp.y += uAmp * s; vWorld = wp.xyz; vSwell = s / 2.18;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }`,
+      fragmentShader: /* glsl */`
+        uniform float uTime, uAmp, uSpec, uFogK, uRain, uStorm, uFlash, uBoatGlow;
+        uniform vec3 uZen, uHor, uFog, uDeep, uLightDir, uLightCol, uFoamCol, uBoat;
+        varying vec3 vWorld; varying float vSwell;
+        ${GLSL_NOISE}
+        ${GLSL_WAVES}
+        void main(){
+          vec2 p = vWorld.xz; float t = uTime;
+          vec2 g = waveGrad(p, t, 5);
+          vec2 rp = p * 2.3 + vec2(t * 1.3, -t * 1.1);
+          float n0 = vnoise(rp);
+          g += vec2(vnoise(rp + vec2(0.35, 0.0)) - n0, vnoise(rp + vec2(0.0, 0.35)) - n0) * uRain * 2.4;
+          vec2 cp = p * vec2(0.9, 0.55) + vec2(t * 0.35, -t * 0.8);
+          float c0 = vnoise(cp);
+          g += vec2(vnoise(cp + vec2(0.4, 0.0)) - c0, vnoise(cp + vec2(0.0, 0.4)) - c0) * (0.5 + uStorm * 1.5);
+          vec3 N = normalize(vec3(-g.x * uAmp, 1.0, -g.y * uAmp));
+          vec3 V = normalize(cameraPosition - vWorld);
+          float ndv = max(dot(N, V), 0.0);
+          float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
+          vec3 R = reflect(-V, N); R.y = abs(R.y); R = normalize(R);
+          vec3 sky = mix(uHor, uZen, pow(clamp(R.y, 0.0, 1.0), 0.5));
+          vec3 col = mix(uDeep, sky, clamp(fres, 0.0, 1.0));
+          col += uLightCol * pow(max(dot(R, uLightDir), 0.0), 180.0) * uSpec;
+          col += uLightCol * 0.055 * max(dot(N, uLightDir), 0.0);
+          float fn = vnoise(p * 0.55 + vec2(t * 0.4, t * 0.25));
+          float crest = smoothstep(0.52, 0.95, vSwell + 0.3 * (fn - 0.5)) * (0.3 + 0.7 * uStorm + 0.3 * uRain);
+          float streak = smoothstep(0.54, 0.88, vnoise(vec2(p.x * 0.7 + p.z * 0.4, p.z * 0.22 - t * 0.5))) * 0.3 * smoothstep(0.1, 0.8, vSwell + 0.5);
+          float pop = smoothstep(0.74, 0.95, vnoise(p * 2.6 + vec2(t * 2.1, -t * 1.7))) * uRain;
+          float foam = clamp(crest + streak + pop * 0.85, 0.0, 1.0);
+          col = mix(col, uFoamCol, foam * 0.8);
+          float bd = distance(p, uBoat.xz);
+          col += uLightCol * 0.5 * exp(-bd * bd / 70.0) * uBoatGlow;
+          float dist = distance(cameraPosition, vWorld);
+          col = mix(col, uFog, 1.0 - exp(-dist * dist * uFogK));
+          col += vec3(0.55, 0.6, 0.8) * uFlash * 0.3;
+          gl_FragColor = vec4(col, 1.0);
+          #include <colorspace_fragment>
+        }`,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(0, 0, -70); mesh.frustumCulled = false;
+    return mesh;
+  }
+
+  function mergeParts(parts){
+    let n = 0;
+    for (const g of parts) n += g.attributes.position.count;
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), id = new Float32Array(n);
+    let o = 0;
+    for (const g of parts){
+      pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3);
+      id.set(g.attributes.aId.array, o); o += g.attributes.position.count;
+      g.dispose();
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    out.setAttribute('aId', new THREE.BufferAttribute(id, 1));
+    return out;
+  }
+  function buildCity(glowTex){
+    const parts = []; let nextId = 1;
+    const stamp = (geo, id) => {
+      const g = geo.index ? geo.toNonIndexed() : geo;
+      g.setAttribute('aId', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(id), 1));
+      if (g !== geo) geo.dispose();
+      parts.push(g);
+    };
+    const box = (w, h, d, x, z, baseY = 0, rot = 0) => {
+      const g = new THREE.BoxGeometry(w, h, d); if (rot) g.rotateY(rot); g.translate(x, baseY + h / 2, z); stamp(g, nextId++);
+    };
+    const towers = [
+      [-152, 26, 15, 78, 15], [-132, 6, 13, 104, 13], [-114, 30, 17, 62, 16], [-99, 8, 12, 91, 12], [-86, 38, 14, 54, 14],
+      [-58, 46, 16, 48, 15], [-44, 22, 13, 72, 13], [-30, 50, 18, 40, 16], [-14, 30, 12, 66, 12], [0, 56, 15, 52, 15],
+      [14, 34, 13, 88, 13], [28, 58, 16, 44, 16], [42, 40, 12, 70, 12], [98, 30, 15, 84, 15], [114, 6, 13, 112, 13],
+      [130, 34, 17, 66, 16], [148, 10, 14, 96, 14], [166, 40, 16, 58, 16], [184, 18, 12, 76, 12],
+      [-122, 74, 22, 44, 20], [-72, 80, 20, 54, 20], [-22, 70, 24, 40, 22], [34, 84, 20, 52, 20], [82, 74, 22, 46, 20], [134, 82, 20, 50, 20], [178, 70, 22, 42, 20],
+    ];
+    for (const [x, z, w, h, d] of towers) box(w, h, d, x, z);
+    let y = 0; for (const [w, h] of [[32, 46], [26, 36], [20, 30], [15, 25], [10, 20], [5, 18]]) { box(w, h, w, 62, 44, y); y += h; }
+    box(1.4, 26, 1.4, 62, 44, y);
+    const sail = new THREE.Shape();
+    sail.moveTo(0, 0); sail.lineTo(0, 122); sail.quadraticCurveTo(-30, 98, -36, 58); sail.quadraticCurveTo(-38, 24, -12, 0); sail.closePath();
+    const sgeo = new THREE.ExtrudeGeometry(sail, { depth: 9, bevelEnabled: false, curveSegments: 10 });
+    sgeo.translate(-74, 0, 30); stamp(sgeo, nextId++);
+    box(1.2, 14, 1.2, -74, 34, 122);
+    const geo = mergeParts(parts);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uSunDir: { value: new THREE.Vector3(0, 1, -0.5) }, uSunCol: { value: new THREE.Color() }, uFog: { value: new THREE.Color() }, uHor: { value: new THREE.Color() },
+        uWinA: { value: new THREE.Color('#ffd08a') }, uWinB: { value: new THREE.Color('#7fe4ff') }, uNight: { value: 0 }, uLights: { value: 0 },
+        uFogK: { value: CONFIG.water.fogCalm }, uTime: { value: 0 }, uFlash: { value: 0 },
+      },
+      vertexShader: /* glsl */`attribute float aId; varying float vId; varying vec3 vPos; varying vec3 vN; varying float vDist;
+        void main(){ vId = aId; vPos = position; vN = normal; vec4 mv = modelViewMatrix * vec4(position, 1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: /* glsl */`
+        uniform vec3 uSunDir, uSunCol, uFog, uHor, uWinA, uWinB; uniform float uNight, uLights, uFogK, uTime, uFlash;
+        varying float vId; varying vec3 vPos; varying vec3 vN; varying float vDist;
+        ${GLSL_NOISE}
+        void main(){
+          vec3 n = normalize(vN);
+          float day = 1.0 - uNight;
+          vec3 L = normalize(vec3(uSunDir.x, max(uSunDir.y, 0.12), uSunDir.z));
+          float lit = 0.42 + 0.58 * max(dot(n, L), 0.0);
+          vec3 base = vec3(0.46, 0.52, 0.66) * lit * mix(0.2, 1.0, day) + uSunCol * 0.2 * day;
+          base = mix(base, uHor * 0.8, 0.3);
+          float wall = step(abs(n.y), 0.5);
+          vec2 w = vec2((vPos.x + vPos.z) * 0.34 + vId * 3.7, vPos.y / 3.3);
+          vec2 cell = floor(w); vec2 f = fract(w);
+          float r = hash21(cell + vId * 17.3);
+          float win = step(0.16, f.x) * step(f.x, 0.84) * step(0.24, f.y) * step(f.y, 0.76);
+          float on = step(0.52, r);
+          float tw = 0.72 + 0.28 * sin(uTime * 0.6 + r * 50.0);
+          vec3 em = mix(uWinA, uWinB, step(0.84, hash21(cell * 1.31 + vId))) * win * on * tw;
+          float fog = 1.0 - exp(-vDist * vDist * uFogK);
+          vec3 col = mix(base, uFog, fog * 0.9);
+          col += em * uLights * 1.35 * wall * (1.0 - fog * 0.55);
+          col += vec3(0.6, 0.66, 0.85) * uFlash * 0.22;
+          gl_FragColor = vec4(col, 1.0);
+          #include <colorspace_fragment>
+        }`,
+    });
+    const group = new THREE.Group();
+    group.add(new THREE.Mesh(geo, mat));
+    const bp = new Float32Array([62, 203, 44, -132, 105.5, 6, 114, 113.5, 6, 148, 97.5, 10, -99, 92.5, 8, 14, 89.5, 34]);
+    const bgeo = new THREE.BufferGeometry(); bgeo.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+    const bmat = new THREE.PointsMaterial({ map: glowTex, color: new THREE.Color('#ff5a4a').multiplyScalar(1.6), size: 6, sizeAttenuation: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    group.add(new THREE.Points(bgeo, bmat));
+    return { group, mat, bmat };
+  }
+
+  const MAT = {};
+  function buildMats(){
+    const std = (o) => new THREE.MeshStandardMaterial(o);
+    MAT.hull = std({ color: '#f4f1ea', roughness: 0.3, metalness: 0.12 });
+    MAT.deck = std({ color: '#b98a5a', roughness: 0.8, metalness: 0.05 });
+    MAT.gold = std({ color: '#c59b5f', roughness: 0.3, metalness: 0.75, emissive: '#ffae2a', emissiveIntensity: 0.15 });
+    MAT.flag = std({ color: '#c59b5f', roughness: 0.6, side: THREE.DoubleSide });
+    MAT.glass = std({ color: '#0c1a2e', roughness: 0.08, metalness: 0.9, emissive: '#0a2a4a', emissiveIntensity: 0.15 });
+    MAT.dark = std({ color: '#0e1626', roughness: 0.5, metalness: 0.35 });
+    MAT.seat = std({ color: '#1d2b40', roughness: 0.8 });
+    MAT.navRed = std({ color: '#ff3b3b', emissive: '#ff2020', emissiveIntensity: 1.8, roughness: 0.4 });
+    MAT.navGreen = std({ color: '#3bff7a', emissive: '#20ff60', emissiveIntensity: 1.8, roughness: 0.4 });
+    MAT.lamp = std({ color: '#fff2d6', emissive: '#ffd9a0', emissiveIntensity: 2.2, roughness: 0.3 });
+    MAT.shipHull = std({ color: '#8a3a2e', roughness: 0.6, metalness: 0.2 });
+    MAT.shipDeck = std({ color: '#6b7280', roughness: 0.8 });
+    MAT.shipWhite = std({ color: '#e8e6e0', roughness: 0.5 });
+    MAT.shipFunnel = std({ color: '#16324f', roughness: 0.5 });
+    MAT.shipWin = std({ color: '#18222f', roughness: 0.3, metalness: 0.4, emissive: '#ffcf8a', emissiveIntensity: 0.1 });
+    MAT.container = std({ color: '#ffffff', roughness: 0.7, metalness: 0.05 });
+    MAT.wood = std({ color: '#7a5230', roughness: 0.85 });
+    MAT.cream = std({ color: '#f1e4c8', roughness: 0.75, side: THREE.DoubleSide, emissive: '#4a4030', emissiveIntensity: 0.4 });
+    MAT.fish = std({ color: '#8fb4c9', roughness: 0.25, metalness: 0.65, emissive: '#16324a', emissiveIntensity: 0.25 });
+    MAT.fishFin = std({ color: '#3f7d99', roughness: 0.4, metalness: 0.4, side: THREE.DoubleSide });
+    MAT.crate = std({ color: '#a06a3a', roughness: 0.85 });
+    MAT.crateEdge = std({ color: '#c8925a', roughness: 0.8 });
+  }
+
+  function buildBoat(){
+    const g = new THREE.Group();
+    const s = new THREE.Shape();
+    s.moveTo(-1.15, -2.4); s.lineTo(1.15, -2.4); s.quadraticCurveTo(1.34, 0.2, 0.98, 1.6); s.quadraticCurveTo(0.52, 2.95, 0, 3.65); s.quadraticCurveTo(-0.52, 2.95, -0.98, 1.6); s.quadraticCurveTo(-1.34, 0.2, -1.15, -2.4);
+    const hullGeo = new THREE.ExtrudeGeometry(s, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.26, bevelSize: 0.2, bevelSegments: 2, curveSegments: 8 });
+    hullGeo.rotateX(-Math.PI / 2);
+    const hull = new THREE.Mesh(hullGeo, MAT.hull); hull.position.y = -0.32; g.add(hull);
+    const deckGeo = new THREE.ShapeGeometry(s, 10); deckGeo.rotateX(-Math.PI / 2); deckGeo.scale(0.84, 1, 0.86);
+    const deck = new THREE.Mesh(deckGeo, MAT.deck); deck.position.set(0, 0.9, 0.18); g.add(deck);
+    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, 3.6), MAT.gold); m.position.set(sx * 1.14, 0.6, -0.15); m.rotation.y = sx * 0.05; g.add(m); }
+    const ws = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.52, 0.06), MAT.glass); ws.position.set(0, 1.22, -0.5); ws.rotation.x = -0.52; g.add(ws);
+    const con = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.5, 0.78), MAT.hull); con.position.set(0, 1.16, -0.18); g.add(con);
+    for (const sx of [-0.44, 0.44]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.32, 0.62), MAT.seat); m.position.set(sx, 1.08, 0.72); g.add(m);
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.14), MAT.seat); b.position.set(sx, 1.3, 1.02); g.add(b);
+    }
+    const eng = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.9, 0.52), MAT.dark); eng.position.set(0, 1.06, 2.55); g.add(eng);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.8, 0.3), MAT.dark); leg.position.set(0, 0.42, 2.62); g.add(leg);
+    const nr = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), MAT.navRed); nr.position.set(-1.06, 1.02, -1.45); g.add(nr);
+    const ng = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), MAT.navGreen); ng.position.set(1.06, 1.02, -1.45); g.add(ng);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), MAT.lamp); lamp.position.set(0, 0.98, -3.1); g.add(lamp);
+    const light = new THREE.PointLight('#ffd9a0', 0, 24, 2); light.position.set(0, 1.7, -2.6); g.add(light);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.5, 6), MAT.dark); pole.position.set(0.86, 2.2, 2.0); g.add(pole);
+    const pen = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.42), MAT.flag); pen.position.set(0.44, 3.15, 2.0); g.add(pen);
+    return { group: g, light };
+  }
+
+  function buildWake(foamTex){
+    const N = CONFIG.counts.wakePts;
+    const pos = new Float32Array((N + 1) * 2 * 3), age = new Float32Array((N + 1) * 2), side = new Float32Array((N + 1) * 2);
+    const idx = [];
+    for (let i = 0; i < N; i++){ const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    for (let i = 0; i <= N; i++){ side[i * 2] = 0; side[i * 2 + 1] = 1; }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aAge', new THREE.BufferAttribute(age, 1).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aSide', new THREE.BufferAttribute(side, 1));
+    geo.setIndex(idx);
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
+      uniforms: { uMap: { value: foamTex }, uStrength: { value: 0 }, uCol: { value: new THREE.Color('#f2fbff') } },
+      vertexShader: /* glsl */`attribute float aAge; attribute float aSide; varying float vAge; varying float vSide;
+        void main(){ vAge = aAge; vSide = aSide; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: /* glsl */`uniform sampler2D uMap; uniform float uStrength; uniform vec3 uCol; varying float vAge; varying float vSide;
+        void main(){
+          float edge = smoothstep(0.0, 0.3, vSide) * (1.0 - smoothstep(0.7, 1.0, vSide));
+          float n = texture2D(uMap, vec2(vSide * 0.8 + 0.1, vAge * 1.4)).r;
+          float a = pow(1.0 - vAge, 1.6) * edge * (0.3 + 0.9 * n) * 0.85 * uStrength;
+          if (a < 0.008) discard;
+          gl_FragColor = vec4(uCol * (0.75 + 0.45 * n), a);
+        }`,
+    });
+    const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false;
+    return { mesh, mat, pos, age, N, history: [] };
+  }
+
+  function buildSpray(glowTex){
+    const N = isMobile ? CONFIG.counts.sprayMobile : CONFIG.counts.spray;
+    const pos = new Float32Array(N * 3), size = new Float32Array(N), alpha = new Float32Array(N);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uMap: { value: glowTex }, uScale: { value: 600 }, uCol: { value: new THREE.Color('#eef7ff') } },
+      vertexShader: /* glsl */`attribute float aSize; attribute float aAlpha; varying float vA; uniform float uScale;
+        void main(){ vA = aAlpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aSize * (uScale / max(1.0, -mv.z)); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: /* glsl */`uniform sampler2D uMap; uniform vec3 uCol; varying float vA;
+        void main(){ float t = texture2D(uMap, gl_PointCoord).a; gl_FragColor = vec4(uCol, t * vA); }`,
+    });
+    const points = new THREE.Points(geo, mat); points.frustumCulled = false;
+    const pool = []; for (let i = 0; i < N; i++) pool.push({ life: 0, max: 1, x: 0, y: -999, z: 0, vx: 0, vy: 0, vz: 0, sz: 0.5, a: 1 });
+    return { points, mat, pos, size, alpha, pool, cursor: 0, N };
+  }
+
+  function buildRain(){
+    const N = isMobile ? CONFIG.counts.rainMobile : CONFIG.counts.rain;
+    const pos = new Float32Array(N * 2 * 3), end = new Float32Array(N * 2), rnd = new Float32Array(N * 2);
+    for (let i = 0; i < N; i++){
+      const x = rand(-24, 24), y = rand(0, 24), z = rand(-42, 40), r = Math.random();
+      for (let k = 0; k < 2; k++){ const j = i * 2 + k; pos[j * 3] = x; pos[j * 3 + 1] = y; pos[j * 3 + 2] = z; end[j] = k; rnd[j] = r; }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aEnd', new THREE.BufferAttribute(end, 1));
+    geo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uRain: { value: 0 }, uFall: { value: 26 }, uCentre: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector2(0.1, 0.16) } },
+      vertexShader: /* glsl */`uniform float uTime, uRain, uFall; uniform vec3 uCentre; uniform vec2 uWind;
+        attribute float aEnd; attribute float aRand; varying float vA;
+        void main(){
+          const float H = 24.0;
+          float y = mod(position.y - uTime * uFall * (0.75 + 0.5 * aRand), H);
+          vec3 w = vec3(position.x, y, position.z) + uCentre;
+          w.x += y * uWind.x; w.z += y * uWind.y;
+          float len = 0.9 + aRand * 1.3;
+          w += aEnd * vec3(uWind.x * len, len, uWind.y * len);
+          vA = uRain * (0.3 + 0.7 * aRand) * smoothstep(0.0, 1.5, y);
+          gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
+        }`,
+      fragmentShader: /* glsl */`varying float vA; void main(){ if (vA < 0.01) discard; gl_FragColor = vec4(0.72, 0.8, 0.96, vA * 0.5); }`,
+    });
+    const mesh = new THREE.LineSegments(geo, mat); mesh.frustumCulled = false; mesh.visible = false;
+    return { mesh, mat };
+  }
+
+  function makeShip(){
+    const g = new THREE.Group();
+    const s = new THREE.Shape();
+    s.moveTo(-4.6, -16); s.lineTo(4.6, -16); s.lineTo(4.6, 8); s.quadraticCurveTo(4.3, 14.5, 0, 18.5); s.quadraticCurveTo(-4.3, 14.5, -4.6, 8); s.closePath();
+    const hullGeo = new THREE.ExtrudeGeometry(s, { depth: 4.2, bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.4, bevelSegments: 2, curveSegments: 8 });
+    hullGeo.rotateX(-Math.PI / 2); hullGeo.rotateY(Math.PI);
+    const hull = new THREE.Mesh(hullGeo, MAT.shipHull); hull.position.y = -1.5; g.add(hull);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.3, 30), MAT.shipDeck); deck.position.set(0, 3.1, -1); g.add(deck);
+    const cont = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 2.55, 5.6), MAT.container, 18);
+    const pal = ['#b0412f', '#2f5fa0', '#d9a03c', '#2f8a6a', '#d9dde2', '#d9772f', '#7a3f92'];
+    const m4 = new THREE.Matrix4(), col = new THREE.Color(); let k = 0;
+    for (let layer = 0; layer < 2; layer++) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++){
+      m4.makeTranslation((c - 1) * 2.55, 4.5 + layer * 2.6, -9 + r * 6.4);
+      if (layer === 1 && (r + c) % 3 === 0) m4.scale(new THREE.Vector3(0.0001, 0.0001, 0.0001));
+      cont.setMatrixAt(k, m4); cont.setColorAt(k, col.set(pal[(r * 3 + c + layer * 2) % pal.length])); k++;
+    }
+    cont.instanceMatrix.needsUpdate = true; cont.instanceColor.needsUpdate = true; cont.frustumCulled = false; g.add(cont);
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(7.6, 5.8, 4.4), MAT.shipWhite); bridge.position.set(0, 6.2, -12.6); g.add(bridge);
+    for (const z of [-10.35, -14.85]) { const w = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.85, 0.12), MAT.shipWin); w.position.set(0, 7.5, z); g.add(w); }
+    const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.05, 3.4, 10), MAT.shipFunnel); funnel.position.set(0, 10.6, -13.4); g.add(funnel);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.95, 0.5, 10), MAT.gold); band.position.set(0, 11.6, -13.4); g.add(band);
+    const mast = new THREE.Mesh(new THREE.BoxGeometry(0.25, 4.5, 0.25), MAT.shipWhite); mast.position.set(0, 10.8, -15.2); g.add(mast);
+    const navR = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), MAT.navRed); navR.position.set(-3.9, 7.4, -12.6); g.add(navR);
+    const navG = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), MAT.navGreen); navG.position.set(3.9, 7.4, -12.6); g.add(navG);
+    return g;
+  }
+  function makeDhow(){
+    const g = new THREE.Group();
+    const s = new THREE.Shape();
+    s.moveTo(-1.25, -4.4); s.lineTo(1.25, -4.4); s.quadraticCurveTo(1.55, 1.0, 0, 4.9); s.quadraticCurveTo(-1.55, 1.0, -1.25, -4.4);
+    const hullGeo = new THREE.ExtrudeGeometry(s, { depth: 1.5, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.18, bevelSegments: 2, curveSegments: 8 });
+    hullGeo.rotateX(-Math.PI / 2); hullGeo.rotateY(Math.PI);
+    const hull = new THREE.Mesh(hullGeo, MAT.wood); hull.position.y = -0.45; g.add(hull);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.3, 1.9), MAT.cream); cabin.position.set(0, 1.65, -2.5); g.add(cabin);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 2.2), MAT.wood); roof.position.set(0, 2.36, -2.5); g.add(roof);
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 5.6, 6), MAT.wood); mast.position.set(0, 4.0, 0.6); g.add(mast);
+    const sail = new THREE.Shape(); sail.moveTo(0, 0); sail.lineTo(0, 3.9); sail.lineTo(2.9, 0.2); sail.closePath();
+    const sailMesh = new THREE.Mesh(new THREE.ShapeGeometry(sail), MAT.cream); sailMesh.position.set(0.05, 2.6, 0.75); g.add(sailMesh);
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.36), MAT.flag); flag.position.set(0.38, 7.05, 0.6); g.add(flag);
+    const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), MAT.lamp); lantern.position.set(0, 2.9, -1.35); g.add(lantern);
+    return g;
+  }
+  function makeFish(){
+    const g = new THREE.Group(); g.scale.setScalar(1.4);
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), MAT.fish); body.scale.set(0.42, 0.56, 1.3); g.add(body);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.6, 4), MAT.fishFin); tail.rotation.x = -Math.PI / 2; tail.scale.x = 0.22; tail.position.set(0, 0, -0.86); g.add(tail);
+    const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.5, 3), MAT.fishFin); dorsal.scale.z = 0.22; dorsal.rotation.x = 0.35; dorsal.position.set(0, 0.36, -0.05); g.add(dorsal);
+    const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), MAT.dark); eyeL.position.set(-0.17, 0.1, 0.5); g.add(eyeL);
+    const eyeR = eyeL.clone(); eyeR.position.x = 0.17; g.add(eyeR);
+    return g;
+  }
+  function makeCrate(){
+    const g = new THREE.Group();
+    for (let i = 0; i < 3; i++){
+      const grp = new THREE.Group();
+      grp.add(new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.35, 1.9), MAT.crate));
+      const top = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.16, 2.0), MAT.crateEdge); top.position.y = 0.62; grp.add(top);
+      g.add(grp);
+    }
+    return g;
+  }
+
+  const PAL = [
+    { e: -1.00, zen: '#05051c', hor: '#111a3e', sun: '#8fa8ff', deep: '#03101f', cloud: '#121a36', amb: 0.44, night: 1.00 },
+    { e: -0.22, zen: '#080b2c', hor: '#1c224e', sun: '#9aa8ff', deep: '#041425', cloud: '#1a2145', amb: 0.46, night: 0.96 },
+    { e: -0.09, zen: '#1b1d58', hor: '#c25a6e', sun: '#ff9a6a', deep: '#081a33', cloud: '#3a2a5a', amb: 0.46, night: 0.62 },
+    { e: 0.03, zen: '#2c3c88', hor: '#ff9e5e', sun: '#ffb066', deep: '#0a2440', cloud: '#c06a5a', amb: 0.60, night: 0.30 },
+    { e: 0.26, zen: '#2b63c2', hor: '#ffd3a6', sun: '#ffe2b8', deep: '#0b3350', cloud: '#f0c8b0', amb: 0.78, night: 0.06 },
+    { e: 0.60, zen: '#1458cc', hor: '#8fd2ff', sun: '#fff4e2', deep: '#0a4a84', cloud: '#ffffff', amb: 0.92, night: 0.00 },
+    { e: 1.00, zen: '#0f52c8', hor: '#7cc8f8', sun: '#fffaf0', deep: '#0a4c88', cloud: '#ffffff', amb: 1.00, night: 0.00 },
+  ];
+  for (const k of PAL) for (const f of ['zen', 'hor', 'sun', 'deep', 'cloud']) k[f] = new THREE.Color(k[f]);
+  const RAIN_DAY = { zen: new THREE.Color('#4d5769'), hor: new THREE.Color('#8e98a6'), sun: new THREE.Color('#cfd6e0'), deep: new THREE.Color('#0c1a26'), cloud: new THREE.Color('#6f7a8a') };
+  const RAIN_NIGHT = { zen: new THREE.Color('#060a16'), hor: new THREE.Color('#141c2e'), sun: new THREE.Color('#7f93c4'), deep: new THREE.Color('#04090f'), cloud: new THREE.Color('#121a2a') };
+  const SCR = { zen: new THREE.Color(), hor: new THREE.Color(), sun: new THREE.Color(), deep: new THREE.Color(), cloud: new THREE.Color() };
+  const ENV = {
+    sunDir: new THREE.Vector3(), moonDir: new THREE.Vector3(), zen: new THREE.Color(), hor: new THREE.Color(), sun: new THREE.Color(), deep: new THREE.Color(), cloud: new THREE.Color(), fog: new THREE.Color(),
+    moonCol: new THREE.Color('#9fb6ff'), e: 0, night: 0, lights: 0, rain: 0, storm: 0, amp: CONFIG.water.amp, fogK: CONFIG.water.fogCalm, amb: 0.8, label: 'DAY · CLEAR',
+  };
+
+  function computeEnv(){
+    const g = CONFIG.game;
+    const tod = ((S.runT / g.dayLength) + g.dayStart) % 1;
+    const ang = tod * Math.PI * 2;
+    const se = Math.sin(ang);
+    ENV.sunDir.set(Math.cos(ang) * 0.78, se * 0.92, -0.62).normalize();
+    ENV.moonDir.set(-Math.cos(ang) * 0.62, clamp(-se, 0.1, 1) * 0.2, -0.55).normalize();
+    const wp = ((S.runT / g.weatherLength) + g.weatherStart) % 1;
+    const rain = smooth(0.26, 0.40, wp) * (1 - smooth(0.70, 0.86, wp));
+    const storm = smooth(0.46, 0.62, wp) * (1 - smooth(0.72, 0.88, wp));
+    ENV.rain = rain; ENV.storm = storm; ENV.e = se;
+    let a = PAL[0], b = PAL[PAL.length - 1];
+    if (se <= PAL[0].e) a = b = PAL[0];
+    else if (se >= PAL[PAL.length - 1].e) a = b = PAL[PAL.length - 1];
+    else for (let i = 0; i < PAL.length - 1; i++) if (se >= PAL[i].e && se <= PAL[i + 1].e) { a = PAL[i]; b = PAL[i + 1]; break; }
+    const t = a === b ? 0 : (se - a.e) / (b.e - a.e);
+    ENV.zen.copy(a.zen).lerp(b.zen, t); ENV.hor.copy(a.hor).lerp(b.hor, t); ENV.sun.copy(a.sun).lerp(b.sun, t);
+    ENV.deep.copy(a.deep).lerp(b.deep, t); ENV.cloud.copy(a.cloud).lerp(b.cloud, t);
+    let night = lerp(a.night, b.night, t); let amb = lerp(a.amb, b.amb, t);
+    const nb = smooth(0.12, -0.18, se);
+    const mixRain = (dst, key, k) => dst.lerp(SCR[key].copy(RAIN_DAY[key]).lerp(RAIN_NIGHT[key], nb), k);
+    mixRain(ENV.zen, 'zen', rain * 0.85); mixRain(ENV.hor, 'hor', rain * 0.85); mixRain(ENV.sun, 'sun', rain * 0.8);
+    mixRain(ENV.deep, 'deep', rain * 0.85); mixRain(ENV.cloud, 'cloud', rain * 0.9);
+    amb *= (1 - 0.3 * rain);
+    ENV.fog.copy(ENV.hor);
+    ENV.night = night; ENV.amb = amb; ENV.lights = clamp(Math.max(night, rain * 0.4), 0, 1);
+    ENV.amp = CONFIG.water.amp + (CONFIG.water.ampStorm - CONFIG.water.amp) * storm + 0.08 * rain;
+    ENV.fogK = lerp(CONFIG.water.fogCalm, CONFIG.water.fogRain, rain);
+    const dayLbl = se > 0.38 ? 'DAY' : se > 0.02 ? (Math.cos(ang) > 0 ? 'SUNRISE' : 'GOLDEN HOUR') : se > -0.16 ? (Math.cos(ang) > 0 ? 'DAWN' : 'DUSK') : 'NIGHT';
+    const wxLbl = storm > 0.45 ? 'STORM' : rain > 0.15 ? 'RAIN' : 'CLEAR';
+    ENV.label = dayLbl + ' · ' + wxLbl;
+  }
+
+  function applyEnv(){
+    const night = ENV.night, rain = ENV.rain, storm = ENV.storm, lights = ENV.lights;
+    const sunUp = smooth(0.0, 0.22, ENV.e), moonUp = smooth(0.0, -0.2, ENV.e);
+    const useMoon = ENV.e < 0.02;
+    const L = useMoon ? ENV.moonDir : ENV.sunDir;
+    G.sun.position.set(L.x * 90 + boat.x, L.y * 90 + 10, boat.z + L.z * 90);
+    G.sun.target.position.set(boat.x, 0, boat.z - 10);
+    G.sun.color.copy(useMoon ? ENV.moonCol : ENV.sun);
+    G.sun.intensity = (sunUp * 2.5 + moonUp * 1.15) * (1 - 0.72 * rain) + S.flash * 2.6;
+    G.hemi.color.copy(ENV.zen).lerp(ENV.hor, 0.5);
+    G.hemi.groundColor.copy(ENV.deep);
+    G.hemi.intensity = ENV.amb * (0.95 + 0.25 * (1 - night));
+    G.boat.light.intensity = lights * 36;
+    MAT.lamp.emissiveIntensity = 0.6 + lights * 2.6;
+    MAT.gold.emissiveIntensity = 0.08 + lights * 0.5;
+    MAT.shipWin.emissiveIntensity = 0.08 + lights * 2.6;
+    MAT.navRed.emissiveIntensity = 0.7 + lights * 2.0;
+    MAT.navGreen.emissiveIntensity = 0.7 + lights * 2.0;
+    const s = G.skyMat.uniforms;
+    s.uSunDir.value.copy(ENV.sunDir); s.uMoonDir.value.copy(ENV.moonDir);
+    s.uZen.value.copy(ENV.zen); s.uHor.value.copy(ENV.hor); s.uFog.value.copy(ENV.fog);
+    s.uSunCol.value.copy(ENV.sun).multiplyScalar(1 - 0.3 * rain); s.uCloudCol.value.copy(ENV.cloud);
+    s.uNight.value = night; s.uRain.value = rain; s.uCloud.value = 0.26 + 0.34 * rain + 0.14 * storm;
+    s.uFlash.value = S.flash; s.uStarVis.value = night * (1 - 0.9 * rain); s.uTime.value = S.envT;
+    const w = G.waterMat.uniforms;
+    w.uTime.value = S.envT; w.uAmp.value = ENV.amp; w.uZen.value.copy(ENV.zen); w.uHor.value.copy(ENV.hor); w.uFog.value.copy(ENV.fog); w.uDeep.value.copy(ENV.deep);
+    w.uLightDir.value.copy(useMoon ? ENV.moonDir : ENV.sunDir); w.uLightCol.value.copy(useMoon ? ENV.moonCol : ENV.sun);
+    w.uSpec.value = (2.6 - 1.9 * rain) * (1 - night * 0.35); w.uFogK.value = ENV.fogK; w.uRain.value = rain; w.uStorm.value = storm; w.uFlash.value = S.flash;
+    w.uFoamCol.value.setRGB(0.86, 0.93, 1.0).multiplyScalar(lerp(0.22, 1.0, 1 - night));
+    w.uBoat.value.set(boat.x, boat.y, boat.z); w.uBoatGlow.value = lights;
+    const c = G.cityMats;
+    c.uniforms.uSunDir.value.copy(ENV.sunDir); c.uniforms.uSunCol.value.copy(ENV.sun); c.uniforms.uFog.value.copy(ENV.fog); c.uniforms.uHor.value.copy(ENV.hor);
+    c.uniforms.uNight.value = night; c.uniforms.uLights.value = lights; c.uniforms.uFogK.value = ENV.fogK; c.uniforms.uTime.value = S.envT; c.uniforms.uFlash.value = S.flash;
+    G.city.beaconMat.opacity = lights * (0.3 + 0.7 * (Math.sin(S.envT * 2.4) > 0.1 ? 1 : 0.12));
+    const r = G.rain.mat.uniforms;
+    r.uTime.value = S.envT; r.uRain.value = rain; r.uCentre.value.set(boat.x, 0, boat.z - 4);
+    G.rain.mesh.visible = rain > 0.01;
+    G.wake.mat.uniforms.uCol.value.setRGB(0.86, 0.93, 1.0).multiplyScalar(lerp(0.25, 1.0, 1 - night));
+    G.spray.mat.uniforms.uCol.value.setRGB(0.86, 0.93, 1.0).multiplyScalar(lerp(0.3, 1.0, 1 - night));
+  }
+
+  const POOLS = { ship: [], dhow: [], fish: [], crate: [] };
+  const ACTIVE = [];
+  const SHIP = { halfW: 4.7, halfL: 16.6, jumpable: false };
+  const DHOW = { halfW: 1.55, halfL: 4.9, jumpable: false };
+  const FISH = { halfW: 0.95, halfL: 1.2, jumpable: true };
+  const CRATE = { halfL: 1.15, jumpable: true };
+
+  function initPools(){
+    const mk = (type, n, builder) => { for (let i = 0; i < n; i++){ const group = builder(); group.visible = false; G.scene.add(group); POOLS[type].push({ type, group, active: false }); } };
+    mk('ship', 3, makeShip); mk('dhow', 3, makeDhow); mk('fish', 6, makeFish); mk('crate', 5, makeCrate);
+  }
+  function take(type){ const o = POOLS[type].find(p => !p.active); if (o) o.active = true; return o; }
+  function recycle(i){ const o = ACTIVE[i]; o.active = false; o.group.visible = false; ACTIVE.splice(i, 1); }
+  function recycleAll(){ while (ACTIVE.length) recycle(ACTIVE.length - 1); }
+
+  function spawnCrateRow(z, cx){
+    const o = take('crate'); if (!o) return;
+    const n = 2 + (Math.random() < 0.4 ? 1 : 0);
+    o.n = n; o.halfW = n * 1.05; o.x = cx; o.z = z; o.vz = 0; o.done = false; Object.assign(o, CRATE);
+    o.group.children.forEach((c, i) => { c.visible = i < n; c.position.x = (i - (n - 1) / 2) * 2.1; });
+    o.group.position.set(cx, 0.3, z); o.group.visible = true; ACTIVE.push(o);
+  }
+  function spawnWave(){
+    const level = clamp(S.dist / CONFIG.game.rampMeters, 0, 1);
+    const r = Math.random();
+    if (r < 0.30 + 0.08 * level){
+      const o = take('ship'); if (!o) return;
+      Object.assign(o, SHIP);
+      o.x = o.baseX = rand(-4.2, 4.2); o.z = boat.z - rand(168, 190); o.vz = 5.5 + rand(0, 3) + 3 * level; o.done = false; o.sway = 0;
+      o.group.position.set(o.x, 0.25, o.z); o.group.visible = true; ACTIVE.push(o);
+      if (level > 0.2 && Math.random() < 0.5) spawnCrateRow(boat.z - rand(112, 132), (o.x > 0 ? -1 : 1) * rand(2.4, 5.2));
+    } else if (r < 0.56){
+      const n = 1 + (Math.random() < 0.35 + 0.35 * level ? 1 : 0);
+      for (let i = 0; i < n; i++){
+        const o = take('fish'); if (!o) break;
+        Object.assign(o, FISH);
+        o.x0 = rand(-5.5, 5.5); o.x1 = clamp(o.x0 + rand(-4.5, 4.5), -6.6, 6.6); o.x = o.x0;
+        o.z = boat.z - 86 - i * 8; o.vz = 6.2 + rand(0, 2) + 2.2 * level; o.h = 1.3 + rand(0, 0.35); o.done = false;
+        o.group.visible = true; ACTIVE.push(o);
+      }
+    } else if (r < 0.78){
+      spawnCrateRow(boat.z - rand(104, 124), rand(-4.6, 4.6));
+    } else {
+      const o = take('dhow'); if (!o) return;
+      Object.assign(o, DHOW);
+      o.x = o.baseX = rand(-5.2, 5.2); o.z = boat.z - rand(118, 138); o.vz = 3.2 + rand(0, 1.5) + 2 * level; o.done = false; o.sway = Math.random() * 6;
+      o.group.position.set(o.x, 0.4, o.z); o.group.visible = true; ACTIVE.push(o);
+    }
+  }
+
+  function updateObstacles(dt){
+    const bz = boat.z, amp = ENV.amp, t = S.envT;
+    for (let i = ACTIVE.length - 1; i >= 0; i--){
+      const o = ACTIVE[i], g = o.group;
+      if (o.type === 'fish'){
+        o.z += o.vz * dt;
+        const u = clamp((bz + 13 - o.z) / 21, 0, 1);
+        o.x = lerp(o.x0, o.x1, u);
+        g.position.set(o.x, 4 * o.h * u * (1 - u) - 0.3, o.z);
+        g.rotation.x = (0.5 - u) * 2.2;
+        g.rotation.y = Math.atan2(o.x1 - o.x0, 21);
+        g.visible = u > 0.02 && u < 0.98;
+        if (o.z < bz - 16) { recycle(i); continue; }
+      } else if (o.type === 'crate'){
+        g.position.set(o.x, 0.32 + waveH(o.x, o.z, t, amp), o.z);
+        g.rotation.z = Math.sin(t * 1.3 + o.x) * 0.05; g.rotation.x = Math.cos(t * 1.1 + o.z) * 0.04;
+        if (o.z > bz + 16) { recycle(i); continue; }
+      } else {
+        o.z += o.vz * dt;
+        const sway = o.type === 'ship' ? 0 : Math.sin(t * 0.8 + o.sway) * 0.3;
+        o.x = o.baseX + sway;
+        const lift = o.type === 'dhow' ? 0.4 + waveH(o.x, o.z, t, amp) * 0.7 : 0.25 + waveH(o.x, o.z, t, amp) * 0.25;
+        g.position.set(o.x, lift, o.z);
+        g.rotation.z = Math.sin(t * 0.7 + o.z * 0.05) * 0.014;
+        if (o.z > bz + 34) { recycle(i); continue; }
+      }
+      if (o.done) continue;
+      const zWin = o.jumpable ? o.halfL + 1.2 : o.halfL + 2.0;
+      if (Math.abs(o.z - bz) < zWin && Math.abs(o.x - boat.x) < o.halfW + 1.0){
+        if (o.jumpable && boat.y > CONFIG.game.jumpClear){ o.done = true; S.jumps++; addBonus(CONFIG.game.jumpBonus, 'CLEAN JUMP'); SFX.chime(); }
+        else { o.done = true; hitObstacle(o); }
+        continue;
+      }
+      if ((o.type === 'ship' || o.type === 'dhow') && o.z >= bz){
+        o.done = true;
+        if (Math.abs(o.x - boat.x) < o.halfW + 1.0 + 2.3 && S.mode === 'run'){ S.misses++; addBonus(CONFIG.game.nearMissBonus, 'NEAR MISS'); SFX.chime(); }
+      }
+    }
+  }
+
+  function toast(msg){ dom.toast.textContent = msg; dom.toast.classList.add('show'); S.toastT = 1.1; }
+  function addBonus(n, label){ S.bonus += n; toast(label + ' +' + n); }
+
+  function resetRun(){
+    recycleAll();
+    boat.x = 0; boat.z = 0; boat.y = 0; boat.vy = 0; boat.vx = 0; boat.speed = 0; boat.roll = 0; boat.yaw = 0; boat.invuln = 0; boat.air = false;
+    S.runT = 0; S.dist = 0; S.bonus = 0; S.score = 0; S.hull = CONFIG.game.hull; S.topSpeed = 0; S.jumps = 0; S.misses = 0; S.overT = 0;
+    S.nextSpawn = 30; S.flash = 0; S.shake = 0; S.camX = 0; S.fov = CONFIG.camera.fov; S.sprayAcc = 0; S.toastT = 0;
+    G.wake.history.length = 0; G.wake.mat.uniforms.uStrength.value = 0;
+    for (const p of G.spray.pool){ p.life = 0; p.y = -999; }
+    dom.ovOver.hidden = true; dom.toast.classList.remove('show');
+  }
+  function startRun(){
+    SFX.init();
+    resetRun();
+    S.mode = 'run'; boat.speed = CONFIG.game.baseSpeed * 0.55;
+    dom.ovReady.hidden = true; dom.ovOver.hidden = true;
+    dom.btnShare.disabled = true; dom.btnSave.disabled = true;
+    dom.status.textContent = 'Race on. Your score card unlocks when the run ends.';
+    S.lastT = 0;
+  }
+  function doJump(){
+    if (S.mode === 'ready'){ startRun(); return; }
+    if (S.mode === 'over'){ if (S.overT > 0.6) startRun(); return; }
+    if (boat.air || boat.y > 0.05) return;
+    boat.vy = CONFIG.game.jumpV; boat.air = true; S.shake = Math.max(S.shake, 0.14);
+    SFX.splash(0.24, 0.14, 1100);
+    spawnSpray(10, boat.x, 0.4, boat.z + 1.8, 0.7, 0.9);
+  }
+  function hitObstacle(o){
+    if (boat.invuln > 0 || S.mode !== 'run') return;
+    S.hull = Math.max(0, S.hull - 1);
+    boat.invuln = CONFIG.game.invuln;
+    boat.speed = Math.min(boat.speed, CONFIG.game.minSpeed);
+    S.shake = reducedMotion ? 0 : 0.95;
+    SFX.hit();
+    spawnSpray(30, boat.x, 0.8, boat.z - 1.4, 1.4, 1.7);
+    toast(S.hull > 0 ? 'HIT! HULL ' + S.hull + ' LEFT' : 'WIPEOUT');
+    updateHud();
+    if (S.hull <= 0) gameOver();
+  }
+  function gameOver(){
+    S.mode = 'over'; S.overT = 0;
+    SFX.setEngine(0, false, false);
+    S.score = Math.floor(S.dist * CONFIG.game.scorePerMetre) + S.bonus;
+    S.best = Math.max(S.best, S.score);
+    localStorage.setItem('sakina_404_best', String(S.best));
+    dom.overScore.textContent = S.score.toLocaleString('en-US');
+    dom.overDist.textContent = Math.floor(S.dist).toLocaleString('en-US');
+    dom.overBest.textContent = S.best.toLocaleString('en-US');
+    dom.ovOver.hidden = false;
+    unlockShare();
+  }
+  function updateHud(){
+    S.score = Math.floor(S.dist * CONFIG.game.scorePerMetre) + S.bonus;
+    dom.score.textContent = S.score.toLocaleString('en-US');
+    dom.speed.textContent = Math.round(boat.speed * 1.94384);
+    dom.cond.textContent = ENV.label;
+    dom.hull.forEach((el, i) => el.classList.toggle('off', i >= S.hull));
+  }
+
+  function updateWake(dt){
+    const W = G.wake, hist = W.history, life = 1.5;
+    W.acc = (W.acc || 0) + dt;
+    if (W.acc >= 0.035){
+      W.acc = 0;
+      hist.unshift({ x: boat.x, z: boat.z + 2.3, t: S.envT });
+      if (hist.length > W.N + 1) hist.pop();
+    }
+    const strength = clamp((boat.speed - 3) / 12, 0, 1) * (boat.air ? 0.2 : 1);
+    W.mat.uniforms.uStrength.value = strength;
+    W.mesh.visible = strength > 0.02 && hist.length > 1;
+    if (!W.mesh.visible) return;
+    const amp = ENV.amp;
+    for (let i = 0; i <= W.N; i++){
+      const pt = hist[Math.min(i, hist.length - 1)];
+      const age = clamp((S.envT - pt.t) / life, 0, 1);
+      const w = lerp(0.55, 3.1, age) * (0.65 + 0.35 * strength);
+      const y = waveH(pt.x, pt.z, S.envT, amp) + 0.62;
+      const a = i * 2, b = a + 1;
+      W.pos[a * 3] = pt.x - w; W.pos[a * 3 + 1] = y; W.pos[a * 3 + 2] = pt.z;
+      W.pos[b * 3] = pt.x + w; W.pos[b * 3 + 1] = y; W.pos[b * 3 + 2] = pt.z;
+      W.age[a] = W.age[b] = age;
+    }
+    W.mesh.geometry.attributes.position.needsUpdate = true;
+    W.mesh.geometry.attributes.aAge.needsUpdate = true;
+  }
+
+  function spawnSpray(n, x, y, z, up, spread, side){
+    const P = G.spray;
+    for (let k = 0; k < n; k++){
+      const p = P.pool[P.cursor]; P.cursor = (P.cursor + 1) % P.N;
+      p.x = x + rand(-0.35, 0.35); p.y = y + rand(0, 0.2); p.z = z + rand(-0.3, 0.3);
+      const sd = side === undefined ? rand(-1, 1) : side * rand(0.3, 1);
+      p.vx = sd * spread * rand(0.6, 2.2);
+      p.vy = up * rand(1.6, 4.4);
+      p.vz = rand(0.2, 1.5) * spread + 0.4;
+      p.max = p.life = rand(0.45, 1.0);
+      p.sz = rand(0.5, 1.25) * (0.7 + 0.5 * up); p.a = rand(0.5, 0.9);
+    }
+  }
+  function updateSpray(dt){
+    const P = G.spray, pool = P.pool;
+    for (let i = 0; i < P.N; i++){
+      const p = pool[i];
+      if (p.life <= 0) continue;
+      p.life -= dt;
+      if (p.life <= 0){ p.y = -999; P.pos[i * 3 + 1] = -999; P.alpha[i] = 0; continue; }
+      p.vy -= 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+      if (p.y < 0 && p.vy < 0) p.life = Math.min(p.life, 0.06);
+      const k = p.life / p.max;
+      P.pos[i * 3] = p.x; P.pos[i * 3 + 1] = p.y; P.pos[i * 3 + 2] = p.z;
+      P.size[i] = p.sz * (0.6 + 0.8 * k); P.alpha[i] = p.a * k;
+    }
+    P.points.geometry.attributes.position.needsUpdate = true;
+    P.points.geometry.attributes.aSize.needsUpdate = true;
+    P.points.geometry.attributes.aAlpha.needsUpdate = true;
+  }
+
+  function updateBoat(dt){
+    const g = CONFIG.game, c = CONFIG.camera;
+    const running = S.mode === 'run';
+    let target = 0;
+    if (running) target = keys.up ? g.maxSpeed : keys.down ? g.minSpeed : g.baseSpeed;
+    if (target > boat.speed) boat.speed = Math.min(target, boat.speed + g.accel * dt * (keys.up ? 1 : 0.6));
+    else boat.speed = Math.max(target, boat.speed - (S.mode === 'over' ? 13 : g.brake) * dt);
+    if (running) S.topSpeed = Math.max(S.topSpeed, boat.speed);
+    SFX.setEngine(boat.speed, running, boat.air);
+
+    const steer = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    const vxT = running ? steer * g.steer * (0.62 + 0.38 * boat.speed / g.maxSpeed) : 0;
+    boat.vx = lerp(boat.vx, vxT, 1 - Math.exp(-g.steerLag * dt));
+    boat.x = clamp(boat.x + boat.vx * dt, -g.laneHalf, g.laneHalf);
+    boat.roll = lerp(boat.roll, -boat.vx * 0.032, 1 - Math.exp(-7 * dt));
+    boat.yaw = lerp(boat.yaw, -boat.vx * 0.026, 1 - Math.exp(-7 * dt));
+
+    if (boat.air){
+      boat.vy -= g.gravity * dt; boat.y += boat.vy * dt;
+      if (boat.y <= 0){
+        boat.y = 0; boat.air = false; boat.vy = 0;
+        SFX.splash(0.32, 0.22, 680);
+        spawnSpray(22, boat.x, 0.5, boat.z - 0.4, 1.25, 1.4);
+        if (running) S.shake = Math.max(S.shake, reducedMotion ? 0 : 0.35);
+      }
+    }
+    if (boat.speed > 0.05){ const dz = boat.speed * dt; boat.z -= dz; if (running) S.dist += dz; }
+    if (boat.invuln > 0) boat.invuln = Math.max(0, boat.invuln - dt);
+
+    if (running){
+      let guard = 0;
+      while (S.dist >= S.nextSpawn && guard++ < 3){
+        spawnWave();
+        const level = clamp(S.dist / g.rampMeters, 0, 1);
+        S.nextSpawn += lerp(g.spawnStart, g.spawnEnd, level) + rand(0, 9);
+      }
+    }
+    updateObstacles(dt);
+
+    const base = waveH(boat.x, boat.z, S.envT, ENV.amp) * 0.55;
+    G.boat.group.position.set(boat.x, base + boat.y, boat.z);
+    G.boat.group.rotation.z = boat.roll;
+    G.boat.group.rotation.y = boat.yaw;
+    G.boat.group.rotation.x = boat.air ? -boat.vy * 0.028 : Math.sin(S.envT * 1.6) * 0.018 + boat.speed * 0.0016;
+    G.boat.group.visible = !(boat.invuln > 0 && Math.sin(S.envT * 38) > 0.1);
+
+    const k = clamp(boat.y / 2.0, 0, 1);
+    G.shadow.position.set(boat.x, 0.45 + waveH(boat.x, boat.z, S.envT, ENV.amp) * 0.4, boat.z - 0.2);
+    G.shadow.scale.set(2.3 + k * 1.2, 1, 4.7 + k * 1.6);
+    G.shadow.material.opacity = 0.34 * (1 - k * 0.75);
+
+    const sf = clamp((boat.speed - g.baseSpeed) / (g.maxSpeed - g.baseSpeed), 0, 1);
+    S.camX = lerp(S.camX, boat.x * 0.6, 1 - Math.exp(-c.lag * dt));
+    const back = S.mode === 'over' ? lerp(c.back, 13.5, clamp(S.overT / 1.2, 0, 1)) : lerp(c.back, c.backFast, sf);
+    let camY = c.height + boat.y * 0.5;
+    if (S.mode === 'ready' && !reducedMotion) camY += Math.sin(S.envT * 0.6) * 0.22;
+    if (S.shake > 0 && !reducedMotion){ S.camX += (Math.random() - 0.5) * S.shake * 0.6; camY += (Math.random() - 0.5) * S.shake * 0.45; }
+    G.camera.position.set(S.camX, camY, boat.z + back);
+    G.lookAt.set(boat.x * 0.9, c.lookHeight + boat.y * 0.45, boat.z - c.lookAhead);
+    G.camera.lookAt(G.lookAt);
+    const fovT = c.fov + (running ? sf * c.speedFov : 0);
+    S.fov = lerp(S.fov, fovT, 1 - Math.exp(-4 * dt));
+    G.camera.fov = S.fov;
+
+    updateWake(dt);
+    updateSpray(dt);
+    if (boat.speed > 3 && !boat.air){
+      S.sprayAcc += (boat.speed / g.maxSpeed) * 44 * dt;
+      while (S.sprayAcc >= 1){
+        S.sprayAcc -= 1;
+        const side = Math.random() < 0.5 ? -1 : 1, bow = Math.random() < 0.55;
+        spawnSpray(1, boat.x + side * (bow ? 0.5 : 1.05), 0.3, boat.z + (bow ? -2.4 : 2.5), bow ? 0.8 : 0.5, bow ? 0.55 : 0.85, side);
+      }
+    }
+  }
+
+  function update(dt){
+    S.envT += dt;
+    if (S.mode === 'run') S.runT += dt;
+    if (S.mode === 'over') S.overT += dt;
+    if (S.mode === 'run' && ENV.storm > 0.5 && !reducedMotion){
+      S.nextBolt -= dt;
+      if (S.nextBolt <= 0){ S.flash = 1; S.nextBolt = 2.5 + Math.random() * 5; }
+    }
+    S.flash = Math.max(0, S.flash - dt * 4.5);
+    S.shake = Math.max(0, S.shake - dt * 2.2);
+    computeEnv();
+    updateBoat(dt);
+    applyEnv();
+    if (S.toastT > 0){ S.toastT -= dt; if (S.toastT <= 0) dom.toast.classList.remove('show'); }
+    S.hudAcc = (S.hudAcc || 0) + dt;
+    if (S.hudAcc > 0.1){ S.hudAcc = 0; updateHud(); }
+    G.sky.position.copy(G.camera.position);
+    G.water.position.set(boat.x, 0, boat.z - 70);
+    G.city.group.position.set(CONFIG.skyline.x - boat.x * 4.0, 0, boat.z - CONFIG.skyline.distance);
+  }
+
+  /* =====================================================================
+     SCORE CARD PNG GENERATOR (with Sakina Travels Logo & Brand Palette)
+     ===================================================================== */
+  function rr(x, X, Y, W, H, R){ x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+  function spaced(x, v){ try { x.letterSpacing = v; } catch (e) {} }
+
+  function renderCard(){
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    const kn = Math.round(S.topSpeed * 1.94384);
+
+    // Light-luxury editorial card matching Sakina Travels palette (#ffffff, #261147, #5a2d9c, #c59b5f)
+    let g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#261147'); g.addColorStop(0.45, '#3b1c6e'); g.addColorStop(0.78, '#1b0f36'); g.addColorStop(1, '#0d1a38');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+    g = x.createRadialGradient(W * 0.5, H * 0.66, 0, W * 0.5, H * 0.66, W * 0.8);
+    g.addColorStop(0, 'rgba(197,155,95,.36)'); g.addColorStop(0.45, 'rgba(209,77,155,.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+    for (let i = 0; i < 90; i++){
+      const sx = (i * 397.3) % W, sy = (i * 151.7) % (H * 0.55);
+      x.fillStyle = 'rgba(255,255,255,' + (0.12 + (i % 5) * 0.08) + ')';
+      x.beginPath(); x.arc(sx, sy, 1 + (i % 3) * 0.6, 0, 6.283); x.fill();
+    }
+
+    // Gold frame
+    x.strokeStyle = 'rgba(246,217,142,.6)'; x.lineWidth = 3; rr(x, 36, 36, W - 72, H - 72, 44); x.stroke();
+
+    // Brand row WITH Sakina Travels Logo
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    let textX = 96;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      const lh = 56, lw = lh * (logoImg.naturalWidth / logoImg.naturalHeight);
+      x.drawImage(logoImg, 96, 82, lw, lh);
+      textX = 96 + lw + 18;
+    }
+    x.font = '700 36px "Playfair Display", Georgia, serif'; x.fillStyle = '#ffffff'; x.fillText('Sakina', textX, 124);
+    const sw = x.measureText('Sakina ').width; x.fillStyle = '#f6d98e'; x.fillText('Travels', textX + sw, 124);
+
+    x.textAlign = 'right'; x.font = '600 22px "Plus Jakarta Sans", sans-serif'; x.fillStyle = 'rgba(255,255,255,.82)';
+    spaced(x, '5px'); x.fillText('404 · DUBAI MARINA', W - 96, 122); spaced(x, '0px');
+
+    // Kicker
+    x.textAlign = 'left'; x.fillStyle = '#f6d98e'; x.font = '700 25px "Plus Jakarta Sans", sans-serif';
+    spaced(x, '8px'); x.fillText('SPEEDBOAT RUN · SCORE', 96, 224); spaced(x, '0px');
+
+    // Big score
+    const txt = S.score.toLocaleString('en-US');
+    x.font = '700 220px "Playfair Display", Georgia, serif';
+    const size = Math.min(220, 220 * 880 / x.measureText(txt).width);
+    x.font = '700 ' + Math.round(size) + 'px "Playfair Display", Georgia, serif';
+    const by = 262 + size * 0.74;
+    g = x.createLinearGradient(0, by - size * 0.72, 0, by); g.addColorStop(0, '#fff7e0'); g.addColorStop(0.5, '#f6d98e'); g.addColorStop(1, '#c59b5f');
+    x.fillStyle = g; x.fillText(txt, 92, by);
+
+    x.fillStyle = 'rgba(255,255,255,.86)'; x.font = '500 30px "Plus Jakarta Sans", sans-serif';
+    x.fillText(Math.floor(S.dist).toLocaleString('en-US') + ' m through Dubai Marina · best ' + S.best.toLocaleString('en-US'), 96, by + 54);
+
+    // Stat tiles
+    const tiles = [['DISTANCE', Math.floor(S.dist).toLocaleString('en-US') + ' m'], ['TOP SPEED', kn + ' kn'], ['CLEAN JUMPS', String(S.jumps)], ['NEAR MISSES', String(S.misses)]];
+    const tw = 430, th = 116, tx = [96, 554], ty = by + 92;
+    tiles.forEach((t, i) => {
+      const X = tx[i % 2], Y = ty + Math.floor(i / 2) * (th + 20);
+      x.fillStyle = 'rgba(255,255,255,.07)'; rr(x, X, Y, tw, th, 22); x.fill();
+      x.strokeStyle = 'rgba(246,217,142,.28)'; x.lineWidth = 2; rr(x, X, Y, tw, th, 22); x.stroke();
+      x.fillStyle = 'rgba(255,255,255,.68)'; x.font = '700 20px "Plus Jakarta Sans", sans-serif'; spaced(x, '4px'); x.fillText(t[0], X + 30, Y + 42); spaced(x, '0px');
+      x.fillStyle = '#ffffff'; x.font = '700 44px "Playfair Display", Georgia, serif'; x.fillText(t[1], X + 30, Y + 94);
+    });
+
+    // The 404 ring with boat
+    const cy = ty + 2 * th + 20 + 196, rx = 128, ry = 154, cx = W / 2;
+    x.save(); x.font = '700 250px "Playfair Display", Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    g = x.createLinearGradient(0, cy - 150, 0, cy + 150); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#c59b5f');
+    x.fillStyle = g; x.fillText('4', cx - rx - 140, cy + 6); x.fillText('4', cx + rx + 140, cy + 6);
+    x.restore();
+
+    x.save(); x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 6.283); x.clip();
+    g = x.createLinearGradient(0, cy - ry, 0, cy + ry); g.addColorStop(0, '#261147'); g.addColorStop(0.5, '#5a2d9c'); g.addColorStop(0.56, '#c59b5f'); g.addColorStop(0.57, '#0f3a5c'); g.addColorStop(1, '#082442');
+    x.fillStyle = g; x.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+    g = x.createRadialGradient(cx + 36, cy - 70, 0, cx + 36, cy - 70, 66); g.addColorStop(0, 'rgba(255,236,200,.95)'); g.addColorStop(0.3, 'rgba(255,200,130,.5)'); g.addColorStop(1, 'rgba(255,190,120,0)');
+    x.fillStyle = g; x.fillRect(cx - rx, cy - ry, rx * 2, 170);
+    for (let i = 0; i < 14; i++){ const yy = cy + 8 + i * 9 + (i % 3) * 2; x.fillStyle = 'rgba(255,205,130,' + Math.max(0, 0.5 - i * 0.032) + ')'; const ww = 30 + (i % 4) * 14; x.fillRect(cx + 40 - ww / 2, yy, ww, 3); }
+    x.strokeStyle = 'rgba(240,250,255,.75)'; x.lineWidth = 5; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(cx - 26, cy + 64); x.quadraticCurveTo(cx - 56, cy + 86, cx - 74, cy + 118); x.stroke();
+    x.beginPath(); x.moveTo(cx + 26, cy + 64); x.quadraticCurveTo(cx + 56, cy + 86, cx + 74, cy + 118); x.stroke();
+    x.save(); x.translate(cx, cy + 32); x.rotate(-0.06);
+    x.beginPath(); x.moveTo(0, -72); x.quadraticCurveTo(20, -30, 34, 2); x.lineTo(30, 58); x.lineTo(-30, 58); x.lineTo(-34, 2); x.quadraticCurveTo(-20, -30, 0, -72); x.closePath();
+    x.fillStyle = '#f4f1ea'; x.fill();
+    x.fillStyle = '#c59b5f'; x.fillRect(-33, 8, 66, 9);
+    x.beginPath(); x.moveTo(-16, -12); x.quadraticCurveTo(0, -32, 16, -12); x.lineTo(13, 0); x.lineTo(-13, 0); x.closePath(); x.fillStyle = '#12203a'; x.fill();
+    x.restore();
+    x.restore();
+
+    x.strokeStyle = '#c59b5f'; x.lineWidth = 16; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 6.283); x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, cy, rx + 13, ry + 13, 0, 0, 6.283); x.stroke();
+
+    // Footer text
+    g = x.createLinearGradient(0, H - 262, 0, H); g.addColorStop(0, 'rgba(13,26,56,0)'); g.addColorStop(1, 'rgba(13,26,56,.92)'); x.fillStyle = g; x.fillRect(44, H - 262, W - 88, 216);
+    x.textAlign = 'center'; x.fillStyle = '#ffffff'; x.font = '700 40px "Playfair Display", Georgia, serif'; x.fillText('Think you can beat it?', W / 2, H - 152);
+    x.fillStyle = 'rgba(255,255,255,.84)'; x.font = '500 25px "Plus Jakarta Sans", sans-serif'; x.fillText('Play the 404 speedboat run at sakinatravel.ae · +971 56 924 3872', W / 2, H - 106);
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '400 20px "Plus Jakarta Sans", sans-serif'; x.fillText('Sakina Travels · ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), W / 2, H - 68);
+    return c;
+  }
+
+  function unlockShare(){
+    dom.btnShare.disabled = false; dom.btnSave.disabled = false;
+    dom.status.textContent = 'Your score card is ready: share it or download the card.';
+  }
+  async function downloadCard(){
+    if (dom.btnSave.disabled) return;
+    try { await document.fonts.ready; } catch (e) {}
+    const c = renderCard();
+    const name = 'sakina-404-speedboat-score-' + S.score + '.png';
+    const save = (url, revoke) => {
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      if (revoke) setTimeout(() => URL.revokeObjectURL(url), 5000);
+      dom.status.textContent = 'Score card downloaded: ' + name;
+    };
+    if (c.toBlob) c.toBlob(blob => { if (blob) save(URL.createObjectURL(blob), true); else save(c.toDataURL('image/png'), false); }, 'image/png');
+    else save(c.toDataURL('image/png'), false);
+  }
+  async function shareScore(){
+    if (dom.btnShare.disabled) return;
+    const kn = Math.round(S.topSpeed * 1.94384);
+    const text = 'I scored ' + S.score + ' on the Sakina Travels 404 speedboat run: ' + Math.floor(S.dist) + ' m through Dubai\'s bay at ' + kn + ' kn. Think you can beat it?';
+    const url = location.href.split('#')[0];
+    if (navigator.share){
+      try { await navigator.share({ title: 'Sakina Travels · 404 Speedboat Run', text, url }); dom.status.textContent = 'Score shared.'; return; }
+      catch (err){ if (err && err.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(text + ' ' + url); dom.status.textContent = 'Score copied. Paste it in any chat.'; }
+    catch (err){ dom.status.textContent = 'Could not copy. Your score: ' + S.score + ' (' + Math.floor(S.dist) + ' m).'; }
+  }
+
+  const KEYMAP = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+  addEventListener('keydown', e => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const k = KEYMAP[e.code];
+    if (k){ keys[k] = true; e.preventDefault(); return; }
+    if (e.code === 'Space' || e.code === 'Enter'){
+      if (e.code === 'Space') e.preventDefault();
+      if (e.repeat) return;
+      if (e.code === 'Enter' && e.target && e.target.tagName === 'BUTTON') return;
+      doJump();
+    }
+  });
+  addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
+  addEventListener('blur', () => { keys.up = keys.down = keys.left = keys.right = false; });
+
+  dom.btnStart.addEventListener('click', () => { dom.btnStart.blur(); startRun(); });
+  dom.btnAgain.addEventListener('click', () => { dom.btnAgain.blur(); startRun(); });
+  dom.btnShare.addEventListener('click', shareScore);
+  dom.btnSave.addEventListener('click', downloadCard);
+  dom.zero.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    if (S.mode === 'ready') startRun(); else if (S.mode === 'over' && S.overT > 0.6) startRun();
+  });
+  dom.touch.querySelectorAll('button').forEach(btn => {
+    const k = btn.dataset.k;
+    const down = e => { e.preventDefault(); btn.classList.add('is-down'); if (k === 'jump') doJump(); else keys[k] = true; };
+    const up = () => { btn.classList.remove('is-down'); if (k !== 'jump') keys[k] = false; };
+    btn.addEventListener('pointerdown', down); btn.addEventListener('pointerup', up); btn.addEventListener('pointercancel', up); btn.addEventListener('pointerleave', up);
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+  });
+
+  function render(){
+    const r = dom.zero.getBoundingClientRect(), W = innerWidth, H = innerHeight, renderer = G.renderer, pr = renderer.getPixelRatio();
+    if (renderer.domElement.width !== Math.round(W * pr) || renderer.domElement.height !== Math.round(H * pr)) renderer.setSize(W, H, false);
+    const w = Math.round(r.width), h = Math.round(r.height);
+    if (w < 8 || h < 8) return;
+    const x = Math.round(r.left), y = Math.round(H - r.bottom);
+    renderer.setScissorTest(true);
+    renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h);
+    G.camera.aspect = w / h;
+    G.camera.fov = S.fov;
+    G.camera.updateProjectionMatrix();
+    G.spray.mat.uniforms.uScale.value = h * pr * 0.6;
+    renderer.render(G.scene, G.camera);
+    renderer.setScissorTest(false);
+  }
+  function frame(now){
+    S.raf = requestAnimationFrame(frame);
+    if (!S.lastT) S.lastT = now;
+    let dt = (now - S.lastT) / 1000; S.lastT = now;
+    if (!(dt > 0)) dt = 0.016;
+    dt = Math.min(dt, 0.05);
+    update(dt);
+    render();
+  }
+
+  function init(){
+    const renderer = new THREE.WebGLRenderer({ canvas: dom.canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x0a1b38, 1);
+    G.renderer = renderer;
+    G.scene = new THREE.Scene();
+    G.camera = new THREE.PerspectiveCamera(CONFIG.camera.fov, 0.72, 0.1, 1500);
+    G.lookAt = new THREE.Vector3();
+    G.sun = new THREE.DirectionalLight('#ffffff', 2.4); G.scene.add(G.sun); G.scene.add(G.sun.target);
+    G.hemi = new THREE.HemisphereLight('#bcd8ff', '#0a2a4a', 0.9); G.scene.add(G.hemi);
+    const glowTex = makeGlowTex(), foamTex = makeFoamTex();
+    buildMats();
+    G.sky = buildSky(); G.skyMat = G.sky.material; G.scene.add(G.sky);
+    G.water = buildWater(); G.waterMat = G.water.material; G.scene.add(G.water);
+    G.city = buildCity(glowTex); G.cityMats = G.city.mat; G.city.beaconMat = G.city.bmat; G.scene.add(G.city.group);
+    G.boat = buildBoat(); G.scene.add(G.boat.group);
+    const shadowGeo = new THREE.CircleGeometry(1, 22); shadowGeo.rotateX(-Math.PI / 2);
+    G.shadow = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ color: '#020814', transparent: true, opacity: 0.34, depthWrite: false }));
+    G.scene.add(G.shadow);
+    G.wake = buildWake(foamTex); G.scene.add(G.wake.mesh);
+    G.spray = buildSpray(glowTex); G.scene.add(G.spray.points);
+    G.rain = buildRain(); G.scene.add(G.rain.mesh);
+    initPools();
+    computeEnv(); updateBoat(0.016); applyEnv(); updateHud();
+    document.addEventListener('visibilitychange', () => { S.lastT = 0; keys.up = keys.down = keys.left = keys.right = false; SFX.setEngine(0, false, false); });
+    dom.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.add('no-webgl'); });
+    S.lastT = 0; S.raf = requestAnimationFrame(frame);
+  }
+
+  try {
+    init();
+  } catch (err) {
+    console.error('[404 speedboat]', err);
+    document.documentElement.classList.add('no-webgl');
+  }
+  </script>
 </body>
 </html>
