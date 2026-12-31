@@ -48,6 +48,14 @@ body.bi-body {
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 90%);
   pointer-events: none;
 }
+.bi-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
 .bi-body .article-hero .container {
   position: relative;
   z-index: 3;
@@ -58,6 +66,7 @@ body.bi-body {
   gap: 36px;
   align-items: center;
   text-align: left;
+  perspective: 1100px;
 }
 .bi-body .article-hero-inner {
   width: 100%;
@@ -114,22 +123,37 @@ body.bi-body {
   font-size: 0.84rem;
 }
 
-/* Cover image framed in tilted luxury mat on right */
+/* Cover image framed in interactive 3D tilt glass mat with moving sheen */
 .bi-body .article-cover-wrap {
+  position: relative;
   width: 100%;
   max-width: 500px;
   margin: 0 0 0 auto !important;
   border-radius: 20px;
   overflow: hidden;
   padding: 6px;
-  background: linear-gradient(135deg, rgba(233, 190, 116, 0.65), rgba(255, 255, 255, 0.18));
-  box-shadow: 0 28px 58px -18px rgba(10, 3, 24, 0.58);
-  transform: rotate(1.4deg);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  background: linear-gradient(135deg, rgba(233, 190, 116, 0.72), rgba(209, 77, 155, 0.32), rgba(255, 255, 255, 0.22));
+  box-shadow: 0 28px 58px -18px rgba(10, 3, 24, 0.62);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: perspective(1000px) rotateX(0deg) rotateY(-2deg) rotateZ(1.2deg);
+  transition: transform 0.25s ease-out, box-shadow 0.4s ease;
+}
+.bi-body .article-cover-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 243, 209, 0.34), transparent 52%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.bi-body .article-cover-wrap:hover::after {
+  opacity: 1;
 }
 .bi-body .article-cover-wrap:hover {
-  transform: rotate(0deg) translateY(-4px);
-  box-shadow: 0 34px 66px -18px rgba(10, 3, 24, 0.68);
+  box-shadow: 0 36px 72px -18px rgba(209, 77, 155, 0.35), 0 24px 48px -18px rgba(10, 3, 24, 0.72);
 }
 .bi-body .article-cover-wrap img {
   width: 100%;

@@ -21,6 +21,200 @@
   const sunEl = null;
   if (hero) {
     hero.querySelectorAll(".bi-sun, .bi-dune, .bi-walk").forEach((el) => el.remove());
+
+    // 2a. Interactive 3D perspective tilt + specular sheen on cover card
+    const coverCard = hero.querySelector(".article-cover-wrap");
+    if (coverCard && !calm) {
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        coverCard.style.transform = `perspective(1000px) rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg) translateZ(6px)`;
+        coverCard.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        coverCard.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+      }, { passive: true });
+      hero.addEventListener("pointerleave", () => {
+        coverCard.style.transform = "perspective(1000px) rotateX(0deg) rotateY(-2deg) rotateZ(1.2deg)";
+      });
+    }
+
+    // 2b. Live Three.js WebGL Aurora Wave + Orbital Rings + Interactive Stardust
+    if (!calm && !hero.querySelector(".bi-webgl-canvas")) {
+      const canvas = document.createElement("canvas");
+      canvas.className = "bi-webgl-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      hero.insertBefore(canvas, hero.firstChild);
+
+      import("https://esm.sh/three@0.170.0").then((THREE) => {
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+        } catch {
+          canvas.remove();
+          return;
+        }
+        const getSize = () => ({ w: hero.clientWidth || window.innerWidth, h: hero.clientHeight || 420 });
+        let { w, h } = getSize();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(46, w / h, 0.1, 100);
+        camera.position.set(0, 0.2, 9.2);
+
+        // Soft glowing sprite texture for stars & beacons
+        const glowC = document.createElement("canvas");
+        glowC.width = 64; glowC.height = 64;
+        const gCtx = glowC.getContext("2d");
+        const grad = gCtx.createRadialGradient(32, 32, 2, 32, 32, 32);
+        grad.addColorStop(0, "rgba(255,250,230,1)");
+        grad.addColorStop(0.4, "rgba(233,190,116,0.55)");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        gCtx.fillStyle = grad;
+        gCtx.fillRect(0, 0, 64, 64);
+        const glowTex = new THREE.CanvasTexture(glowC);
+
+        // 1) Flowing Silk Aurora Particle Wave
+        const waveCols = 42, waveRows = 14, waveCount = waveCols * waveRows;
+        const wavePos = new Float32Array(waveCount * 3);
+        const waveColors = new Float32Array(waveCount * 3);
+        const cPurple = new THREE.Color(0x8e56e8);
+        const cMagenta = new THREE.Color(0xd14d9b);
+        const cGold = new THREE.Color(0xe9be74);
+        for (let i = 0; i < waveCols; i++) {
+          for (let j = 0; j < waveRows; j++) {
+            const idx = i * waveRows + j;
+            const u = i / (waveCols - 1);
+            const v = j / (waveRows - 1);
+            wavePos[idx * 3] = (u - 0.5) * 20;
+            wavePos[idx * 3 + 1] = (v - 0.5) * 2.8 - 0.9;
+            wavePos[idx * 3 + 2] = -2.6 + (v - 0.5) * 2.6;
+            const col = u < 0.5 ? cPurple.clone().lerp(cMagenta, u * 2) : cMagenta.clone().lerp(cGold, (u - 0.5) * 2);
+            waveColors[idx * 3] = col.r;
+            waveColors[idx * 3 + 1] = col.g;
+            waveColors[idx * 3 + 2] = col.b;
+          }
+        }
+        const waveGeo = new THREE.BufferGeometry();
+        waveGeo.setAttribute("position", new THREE.BufferAttribute(wavePos, 3));
+        waveGeo.setAttribute("color", new THREE.BufferAttribute(waveColors, 3));
+        const waveMat = new THREE.PointsMaterial({
+          size: 0.14,
+          map: glowTex,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.72,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const aurora = new THREE.Points(waveGeo, waveMat);
+        scene.add(aurora);
+
+        // 2) Delicate Orbital Compass Rings + Travelling Flight Beacon
+        const orbitGroup = new THREE.Group();
+        orbitGroup.position.set(3.2, 0.25, -2.5);
+        const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xe9be74, transparent: true, opacity: 0.26, wireframe: false });
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.012, 8, 96), ringMat1);
+        ring1.rotation.set(1.15, 0.28, 0.1);
+        orbitGroup.add(ring1);
+
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.01, 8, 84), new THREE.MeshBasicMaterial({ color: 0xd14d9b, transparent: true, opacity: 0.24 }));
+        ring2.rotation.set(0.85, -0.5, 0.3);
+        orbitGroup.add(ring2);
+
+        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffe8b0 }));
+        orbitGroup.add(beacon);
+        scene.add(orbitGroup);
+
+        // 3) Interactive Stardust Burst Pool
+        const dustCount = 120;
+        const dustPos = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+          dustPos[i * 3] = (Math.random() - 0.5) * 18;
+          dustPos[i * 3 + 1] = (Math.random() - 0.5) * 7;
+          dustPos[i * 3 + 2] = -1.5 - Math.random() * 5;
+        }
+        const dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+        const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+          size: 0.12,
+          map: glowTex,
+          color: 0xf4d28b,
+          transparent: true,
+          opacity: 0.65,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        }));
+        scene.add(dust);
+
+        // Mouse parallax + playful tap ripple
+        const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+        let pulse = 0;
+        hero.addEventListener("pointermove", (e) => {
+          const r = hero.getBoundingClientRect();
+          ptr.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          ptr.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        }, { passive: true });
+        hero.addEventListener("pointerdown", () => { pulse = 1.0; }, { passive: true });
+
+        let heroVisible = true;
+        const heroObs = new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; }, { threshold: 0.02 });
+        heroObs.observe(hero);
+
+        window.addEventListener("resize", () => {
+          const s = getSize();
+          w = s.w; h = s.h;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        });
+
+        const clock = new THREE.Clock();
+        let t = 0;
+        renderer.setAnimationLoop(() => {
+          if (!heroVisible) return;
+          const dt = clock.getDelta();
+          t += dt;
+          ptr.x += (ptr.tx - ptr.x) * 0.05;
+          ptr.y += (ptr.ty - ptr.y) * 0.05;
+          pulse *= 0.94;
+
+          camera.position.x = ptr.x * 0.55;
+          camera.position.y = 0.2 - ptr.y * 0.35;
+          camera.lookAt(0, 0, -2);
+
+          // Undulate aurora wave vertices
+          const pArr = waveGeo.attributes.position.array;
+          for (let i = 0; i < waveCols; i++) {
+            for (let j = 0; j < waveRows; j++) {
+              const idx = i * waveRows + j;
+              const x = pArr[idx * 3];
+              const v = j / (waveRows - 1);
+              pArr[idx * 3 + 1] =
+                (v - 0.5) * 2.6 - 0.85 +
+                Math.sin(x * 0.42 + t * 1.1 + ptr.x * 1.2) * (0.42 + pulse * 0.4) +
+                Math.cos(v * 3.1 + t * 0.8) * 0.22;
+            }
+          }
+          waveGeo.attributes.position.needsUpdate = true;
+
+          // Spin orbital rings & beacon
+          ring1.rotation.z += dt * 0.14;
+          ring2.rotation.z -= dt * 0.2;
+          const ang = t * 0.72;
+          beacon.position.set(Math.cos(ang) * 2.65, Math.sin(ang) * 1.1, Math.sin(ang) * 2.4);
+          orbitGroup.rotation.y = ptr.x * 0.22;
+
+          // Drift stardust gently
+          dust.rotation.y = t * 0.015 + ptr.x * 0.08;
+          dust.position.y = Math.sin(t * 0.3) * 0.15;
+
+          renderer.render(scene, camera);
+        });
+      }).catch(() => {
+        canvas.remove();
+      });
+    }
   }
 
   // 3. Build Sticky TOC Rail on left side of article
