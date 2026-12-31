@@ -8,7 +8,7 @@
   const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.body.classList.add("bi-body");
 
-  // 1. Fixed camel progress bar
+  // 1. Sleek editorial reading progress bar (no camel emoji)
   if (!document.getElementById("biBar")) {
     const bar = document.createElement("div");
     bar.id = "biBar";
@@ -16,31 +16,11 @@
     document.body.appendChild(bar);
   }
 
-  // 2. Enhance sunset hero with sun, layered dunes & walking camel
+  // 2. Ensure hero container sits cleanly in editorial split layout (no desert/camel/sun)
   const hero = document.querySelector(".article-hero");
-  let sunEl = null;
-  if (hero && !hero.querySelector(".bi-sun")) {
-    sunEl = document.createElement("div");
-    sunEl.className = "bi-sun";
-    sunEl.setAttribute("aria-hidden", "true");
-    hero.appendChild(sunEl);
-
-    const dune = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    dune.setAttribute("class", "bi-dune");
-    dune.setAttribute("viewBox", "0 0 1200 300");
-    dune.setAttribute("preserveAspectRatio", "none");
-    dune.setAttribute("aria-hidden", "true");
-    dune.innerHTML =
-      '<path d="M0 130Q250 0 500 120T1200 80V300H0Z" fill="#5a2d9c" fill-opacity="0.55"></path>' +
-      '<path d="M0 220Q330 90 700 200T1200 180V300H0Z" fill="#c59b5f" fill-opacity="0.65"></path>' +
-      '<path d="M0 280Q400 220 800 270T1200 260V300H0Z" fill="#faf7fc"></path>';
-    hero.appendChild(dune);
-
-    const walker = document.createElement("span");
-    walker.className = "bi-walk";
-    walker.setAttribute("aria-hidden", "true");
-    walker.innerHTML = "<b>🐪</b>";
-    hero.appendChild(walker);
+  const sunEl = null;
+  if (hero) {
+    hero.querySelectorAll(".bi-sun, .bi-dune, .bi-walk").forEach((el) => el.remove());
   }
 
   // 3. Build Sticky TOC Rail on left side of article
