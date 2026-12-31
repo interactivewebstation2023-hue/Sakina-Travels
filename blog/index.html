@@ -82,12 +82,13 @@
       text-transform: uppercase;
     }
     .bj-hero h1 {
-      font-size: clamp(54px, 11vw, 148px);
-      line-height: 1;
+      font-size: clamp(40px, 6.8vw, 92px);
+      line-height: 1.06;
+      max-width: 980px;
       position: relative;
       z-index: 2;
       color: #ffffff;
-      margin: 0;
+      margin: 0 auto;
       padding: 0 12px;
       text-shadow: 0 8px 28px rgba(38, 17, 71, 0.38);
     }
@@ -455,9 +456,9 @@
       <i class="bj-cloud" style="top:34%;animation-duration:72s;animation-delay:-48s;transform:scale(.62)" aria-hidden="true"></i>
       <span class="bj-balloon" style="left:7%;top:26%" aria-hidden="true">🎈</span>
       <span class="bj-balloon" style="right:9%;top:20%;animation-delay:-2s" aria-hidden="true">🪂</span>
-      <span class="bj-eyebrow">Sakina Travels Journal</span>
-      <h1 id="bjTitle" aria-label="Go get lost">Go get lost</h1>
-      <p>Real UAE &amp; global travel stories from Sakina Travels. Tap anywhere in the sky to launch a paper plane.</p>
+      <span class="bj-eyebrow">Home / Sakina Travel Journal</span>
+      <h1 id="bjTitle" aria-label="Sakina Travel Journal & Guides">Sakina Travel Journal &amp; Guides</h1>
+      <p>Curated insider stories for UAE travellers — Dubai &amp; Abu Dhabi guides, visa checklists, luxury hotel reviews, and halal-friendly family itineraries.</p>
       <svg class="bj-hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 120Q200 0 420 100T820 90T1200 70V200H0Z" fill="#c59b5f" fill-opacity="0.72"></path>
         <path d="M0 170Q300 70 600 150T1200 130V200H0Z" fill="#faf7fc"></path>
@@ -511,33 +512,75 @@
       </div>
     </section>
 
-    <section class="bj-sec" style="padding-top:16px;">
-      <h2 class="bj-rv">Postcards from the road</h2>
-      <p class="bj-sec-sub bj-rv">Practical planning checklists written by our Abu Dhabi travel advisors.</p>
-      <div class="bj-cards">
-        <a href="/blog/halal-friendly-family-travel-uae/" class="bj-card bj-rv">
+    <section class="bj-sec" id="all-stories" style="padding-top:16px;">
+      <h2 class="bj-rv">All Travel Stories &amp; Guides</h2>
+      <p class="bj-sec-sub bj-rv">Explore all 7 curated insider guides written by our Abu Dhabi travel advisors.</p>
+      <div class="blog-filter-row bj-rv" id="blogFilterRow" style="margin-bottom:32px;justify-content:flex-start;">
+        <button type="button" class="blog-filter-btn is-active" data-cat="All Stories">All Stories</button>
+        <button type="button" class="blog-filter-btn" data-cat="Abu Dhabi Guide">Abu Dhabi Guide</button>
+        <button type="button" class="blog-filter-btn" data-cat="Dubai Guide">Dubai Guide</button>
+        <button type="button" class="blog-filter-btn" data-cat="Travel Tips">Travel Tips</button>
+        <button type="button" class="blog-filter-btn" data-cat="Visa Guidance">Visa Guidance</button>
+        <button type="button" class="blog-filter-btn" data-cat="Abu Dhabi &amp; Dubai">Abu Dhabi &amp; Dubai</button>
+        <button type="button" class="blog-filter-btn" data-cat="Luxury Stays">Luxury Stays</button>
+        <button type="button" class="blog-filter-btn" data-cat="Weekend Getaways">Weekend Getaways</button>
+      </div>
+      <div class="bj-cards" id="blogJournalGrid">
+        <a href="/blog/top-10-places-to-visit-in-abu-dhabi/" class="bj-card bj-rv" data-cat="Abu Dhabi Guide">
+          <div class="bj-pic">
+            <img src="/assets/attractions/sheikh-zayed-grand-mosque.webp" alt="Top 10 Places to Visit in Abu Dhabi: Best Places, Activities and Tips" loading="lazy" />
+          </div>
+          <h3>Top 10 Places to Visit in Abu Dhabi: Best Places, Activities and Tips</h3>
+          <p>Sheikh Zayed Grand Mosque, Qasr Al Watan, Louvre Abu Dhabi, Zayed National Museum, Jubail Mangrove Park, and Yas Island parks.</p>
+          <span class="bj-card-link">December 29, 2026 • 8 min read →</span>
+        </a>
+        <a href="/blog/dubai-sunset-to-night-guide/" class="bj-card bj-rv" data-cat="Dubai Guide">
+          <div class="bj-pic">
+            <img src="/assets/dubai-sunset.webp" alt="Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss" loading="lazy" />
+          </div>
+          <h3>Dubai Sunset to Night: 7 Iconic Experiences You Cannot Miss</h3>
+          <p>From eating dates in Al Seef souks and 4×4 Jeep desert safaris to Burj Khalifa At The Top and Marina yacht cruises.</p>
+          <span class="bj-card-link">December 2026 • 4 min read →</span>
+        </a>
+        <a href="/blog/halal-friendly-family-travel-uae/" class="bj-card bj-rv" data-cat="Travel Tips">
           <div class="bj-pic">
             <img src="/assets/services/tour-packages.webp" alt="How to Plan a Halal-Friendly Family Trip from the UAE" loading="lazy" />
           </div>
-          <h3>How to Plan a Halal-Friendly Family Trip</h3>
-          <p>Step-by-step guidance on halal-friendly resorts, private transfers, and stress-free itineraries across Europe and Asia.</p>
-          <span class="bj-card-link">Read the full guide →</span>
+          <h3>How to Plan a Halal-Friendly Family Trip from the UAE</h3>
+          <p>Our step-by-step guide to choosing halal-friendly resorts, private transfers, and stress-free itineraries across Europe and Asia.</p>
+          <span class="bj-card-link">December 2026 • 5 min read →</span>
         </a>
-        <a href="/blog/uae-residents-visa-checklist/" class="bj-card bj-rv">
+        <a href="/blog/uae-residents-visa-checklist/" class="bj-card bj-rv" data-cat="Visa Guidance">
           <div class="bj-pic">
-            <img src="/assets/services/visa-travel-documentation.webp" alt="UAE Residents Complete Checklist for Schengen, UK and Japan Visas" loading="lazy" />
+            <img src="/assets/services/visa-travel-documentation.webp" alt="UAE Residents’ Complete Checklist for Schengen, UK &amp; Japan Visas" loading="lazy" />
           </div>
-          <h3>Schengen, UK &amp; Japan Visa Checklist</h3>
+          <h3>UAE Residents’ Complete Checklist for Schengen, UK &amp; Japan Visas</h3>
           <p>Avoid embassy delays with our verified document checklist, travel insurance rules, and appointment tips from Abu Dhabi &amp; Dubai.</p>
-          <span class="bj-card-link">Read the visa checklist →</span>
+          <span class="bj-card-link">December 2026 • 4 min read →</span>
         </a>
-        <a href="/blog/yas-island-vs-dubai-theme-parks/" class="bj-card bj-rv">
+        <a href="/blog/yas-island-vs-dubai-theme-parks/" class="bj-card bj-rv" data-cat="Abu Dhabi &amp; Dubai">
           <div class="bj-pic">
-            <img src="/assets/attractions/ferrari-world-abu-dhabi.webp" alt="Yas Island vs Dubai Theme Parks" loading="lazy" />
+            <img src="/assets/attractions/ferrari-world-abu-dhabi.webp" alt="Yas Island vs Dubai Theme Parks: Which Should Your Family Pick?" loading="lazy" />
           </div>
-          <h3>Yas Island vs Dubai Theme Parks</h3>
+          <h3>Yas Island vs Dubai Theme Parks: Which Should Your Family Pick?</h3>
           <p>Compare Ferrari World, Warner Bros. World, SeaWorld Abu Dhabi, IMG Worlds, and Atlantis Aquaventure before you book.</p>
-          <span class="bj-card-link">Compare the parks →</span>
+          <span class="bj-card-link">December 2026 • 4 min read →</span>
+        </a>
+        <a href="/blog/top-luxury-hotels-dubai-abu-dhabi/" class="bj-card bj-rv" data-cat="Luxury Stays">
+          <div class="bj-pic">
+            <img src="/assets/hotels/jumeirah-marsa-al-arab.webp" alt="Top 5 Luxury Beachfront Hotels in Dubai &amp; Abu Dhabi for 2026" loading="lazy" />
+          </div>
+          <h3>Top 5 Luxury Beachfront Hotels in Dubai &amp; Abu Dhabi for 2026</h3>
+          <p>Inside Atlantis The Royal, Emirates Palace Mandarin Oriental, St. Regis Saadiyat Island, and Jumeirah Marsa Al Arab.</p>
+          <span class="bj-card-link">December 2026 • 5 min read →</span>
+        </a>
+        <a href="/blog/baku-vs-tbilisi-weekend-escape/" class="bj-card bj-rv" data-cat="Weekend Getaways">
+          <div class="bj-pic">
+            <img src="/assets/cities/baku.webp" alt="4 Nights in Baku or Tbilisi? Choosing Your Next Quick UAE Escape" loading="lazy" />
+          </div>
+          <h3>4 Nights in Baku or Tbilisi? Choosing Your Next Quick UAE Escape</h3>
+          <p>Just a 3-hour flight from Dubai — compare Azerbaijan’s Flame Towers and Caspian breeze with Georgia’s alpine peaks.</p>
+          <span class="bj-card-link">December 2026 • 4 min read →</span>
         </a>
       </div>
     </section>
@@ -581,11 +624,28 @@
       // Bouncing headline letters
       var titleEl = document.getElementById("bjTitle");
       if (titleEl) {
-        titleEl.innerHTML = "Go get lost".split(" ").map(function (w, n) {
+        var headline = "Sakina Travel Journal & Guides";
+        titleEl.innerHTML = headline.split(" ").map(function (w, n) {
           return '<span style="animation:none;white-space:nowrap">' + Array.from(w).map(function (c, i) {
-            return '<span aria-hidden="true" style="animation-delay:' + ((n * 4 + i) * 0.08) + 's">' + c + "</span>";
+            return '<span aria-hidden="true" style="animation-delay:' + ((n * 3 + i) * 0.04) + 's">' + c + "</span>";
           }).join("") + "</span>";
         }).join(" ");
+      }
+
+      // Category filter for all 7 blog cards
+      var fRow = document.getElementById("blogFilterRow");
+      var fCards = document.querySelectorAll("#blogJournalGrid .bj-card");
+      if (fRow) {
+        fRow.addEventListener("click", function (e) {
+          var btn = e.target.closest(".blog-filter-btn");
+          if (!btn) return;
+          fRow.querySelectorAll(".blog-filter-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          var cat = btn.getAttribute("data-cat");
+          fCards.forEach(function (card) {
+            card.style.display = (cat === "All Stories" || card.getAttribute("data-cat") === cat) ? "" : "none";
+          });
+        });
       }
 
       // Continuous destination ticker
