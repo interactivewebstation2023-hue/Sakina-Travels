@@ -489,7 +489,8 @@ body.bi-body {
   to { left: 104%; }
 }
 @keyframes biStep {
-  to { transform: translateY(-8px) rotate(5deg); }
+  from { transform: scaleX(-1) translateY(0) rotate(0deg); }
+  to { transform: scaleX(-1) translateY(-6px) rotate(3deg); }
 }
 
 @media (max-width: 1024px) {
