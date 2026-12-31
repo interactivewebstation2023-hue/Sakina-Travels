@@ -5153,11 +5153,20 @@ img {
    ========================================================= */
 .hotels-3d-hero {
   position: relative;
-  padding: 162px 0 104px;
-  background: radial-gradient(circle at 50% 20%, #2d1659 0%, #110726 82%);
+  padding: 172px 0 118px;
+  background: linear-gradient(180deg, #0d0620 0%, #24114b 58%, #3a1d66 88%, #160a2f 100%);
   color: #ffffff;
   text-align: center;
   overflow: hidden;
+}
+
+.hotels-3d-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 58% at 50% 54%, rgba(16, 7, 36, 0.56) 0%, rgba(16, 7, 36, 0.18) 65%, rgba(16, 7, 36, 0) 100%);
 }
 
 .hotels-3d-canvas {
@@ -5172,7 +5181,7 @@ img {
 .hotels-3d-hero .container {
   position: relative;
   z-index: 2;
-  text-shadow: 0 3px 22px rgba(8, 3, 20, 0.78);
+  text-shadow: 0 4px 26px rgba(8, 3, 20, 0.88);
 }
 
 .hotels-3d-hero h1 {
