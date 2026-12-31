@@ -26,8 +26,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/blog-inner.css" />
+  <link rel="stylesheet" href="/css/dubai-scroll-3d.css" />
 </head>
-<body>
+<body class="d3d-page">
+  <canvas id="dubaiScrollCanvas" aria-hidden="true"></canvas>
+  <div class="d3d-hud" aria-hidden="true">
+    <div class="d3d-hud-row">
+      <span class="d3d-hud-time" id="d3dTime">4:30 PM</span>
+      <span class="d3d-hud-chapter" id="d3dChapter">Golden Sand Dunes</span>
+    </div>
+    <div class="d3d-hud-track"><div class="d3d-hud-fill" id="d3dFill"></div></div>
+  </div>
   <div id="global-header"></div>
 
   <section class="article-hero">
@@ -170,5 +179,6 @@
   <script src="/js/subpage.js"></script>
   <script src="/js/layout.js"></script>
   <script src="/js/blog-inner.js"></script>
+  <script type="module" src="/js/dubai-scroll-3d.js"></script>
 </body>
 </html>

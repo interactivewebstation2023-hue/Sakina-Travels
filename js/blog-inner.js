@@ -39,7 +39,8 @@
     }
 
     // 2b. Live Three.js WebGL Aurora Wave + Orbital Rings + Interactive Stardust
-    if (!calm && !hero.querySelector(".bi-webgl-canvas")) {
+    // (Skip when full-page #dubaiScrollCanvas scene is active so only 1 WebGL context runs)
+    if (!calm && !hero.querySelector(".bi-webgl-canvas") && !document.getElementById("dubaiScrollCanvas")) {
       const canvas = document.createElement("canvas");
       canvas.className = "bi-webgl-canvas";
       canvas.setAttribute("aria-hidden", "true");
