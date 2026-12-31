@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="Holiday Packages from UAE — Sakina Travels" />
   <meta name="twitter:description" content="Handpicked international holidays departing from Dubai &amp; Abu Dhabi with flights, stays, and halal-friendly options." />
   <meta name="twitter:image" content="https://www.sakinatravel.ae/assets/logo-icon.webp" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae", "logo": "https://www.sakinatravel.ae/assets/logo-icon.webp", "image": "https://www.sakinatravel.ae/assets/logo-icon.webp", "description": "Handpicked international holidays departing from Dubai & Abu Dhabi with flights, stays, and halal-friendly options.", "telephone": ["+971569243872", "+971503871220"], "email": "info@sakinatravel.ae", "address": {"@type": "PostalAddress", "streetAddress": "F9RM+G5J", "addressLocality": "Abu Dhabi", "addressCountry": "AE"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae", "logo": "https://www.sakinatravel.ae/assets/logo-icon.webp", "image": "https://www.sakinatravel.ae/assets/logo-icon.webp", "description": "Handpicked international holidays departing from Dubai & Abu Dhabi with flights, stays, and halal-friendly options.", "telephone": ["+971569243872", "+971543768869"], "email": "info@sakinatravel.ae", "address": {"@type": "PostalAddress", "streetAddress": "Office No. 848, 8th Floor, Freej Al Qbeesat, Al Danah", "addressLocality": "Abu Dhabi", "postalCode": "22204", "addressCountry": "AE"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -91,6 +91,48 @@
 
       <div class="section-footer">
         <a href="/tour-list/" class="btn-secondary">View Complete Tour &amp; Hotel Directory →</a>
+      </div>
+
+      <!-- CUSTOM QUOTE FORM -->
+      <div id="custom-quote" style="margin-top:52px;padding:32px;border-radius:24px;background:linear-gradient(180deg,#ffffff 0%,#fbf8ff 100%);border:1px solid rgba(90,45,156,0.16);box-shadow:0 22px 54px rgba(38,17,71,0.08);">
+        <span class="section-eyebrow">TAILORED FROM UAE</span>
+        <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--brand-deep);margin:4px 0 8px;">Request a Custom Holiday Quote</h2>
+        <p style="color:var(--ink-soft);margin-bottom:20px;">Tell our Abu Dhabi &amp; Dubai specialists where you want to go — receive a personalised itinerary, flights &amp; halal-friendly hotel quote.</p>
+        <form class="contact-form" id="inquiryForm" style="padding:0;border:0;background:transparent;box-shadow:none;" toolname="submit_custom_holiday_quote" tooldescription="Request a tailored holiday package quote from Sakina Travel LLC.">
+          <input type="hidden" id="service" name="service" value="Custom Holiday Quote" />
+          <div class="form-field"><label for="name">Full name</label><input id="name" name="fullName" type="text" required placeholder="Enter your name" toolparamdescription="Full name of the traveller." /></div>
+          <div class="form-row">
+            <div class="form-field"><label for="phone">Mobile / WhatsApp</label><input id="phone" name="phone" type="tel" required placeholder="+971 5X XXX XXXX" toolparamdescription="Mobile or WhatsApp number." /></div>
+            <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="Your email" toolparamdescription="Email address for receiving the quote." /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="destination">Travel destination</label><input id="destination" name="destination" type="text" required placeholder="Country or city" toolparamdescription="Destination country or city." /></div>
+            <div class="form-field"><label for="travelDate">Travel date</label><input id="travelDate" name="travelDate" type="date" toolparamdescription="Preferred travel date (YYYY-MM-DD)." /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="adults">Adults</label><input id="adults" name="adults" type="number" min="1" value="2" toolparamdescription="Number of adult travellers." /></div>
+            <div class="form-field"><label for="children">Children</label><input id="children" name="children" type="number" min="0" value="0" toolparamdescription="Number of child travellers." /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="budget">Estimated budget (AED)</label><input id="budget" name="budget" type="text" placeholder="Enter budget" toolparamdescription="Estimated budget in AED." /></div>
+            <div class="form-field">
+              <label for="hotelCategory">Hotel category</label>
+              <select id="hotelCategory" name="hotelCategory" toolparamdescription="Preferred hotel category.">
+                <option value="">Select category</option>
+                <option>3-Star Value Stay</option>
+                <option>4-Star Deluxe Hotel</option>
+                <option>5-Star Luxury Resort</option>
+                <option>Ultra-Luxury / Boutique Villa</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field"><label for="message">Additional requirements / comments</label><textarea id="message" name="additionalRequirements" rows="3" placeholder="Tell us about your preferred itinerary, flights, hotels, sightseeing or special requirements." toolparamdescription="Additional requirements, preferences, or special requests."></textarea></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="submit" class="btn-call" style="flex:1;justify-content:center;border:0;cursor:pointer;padding:14px 24px;">Request Custom Quote →</button>
+            <a href="https://wa.me/971569243872" target="_blank" rel="noopener" class="btn-secondary" style="flex:1;justify-content:center;">Chat on WhatsApp →</a>
+          </div>
+          <p id="formStatus" style="margin:8px 0 0;font-size:0.9rem;font-weight:600;"></p>
+        </form>
       </div>
     </div>
   </section>

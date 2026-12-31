@@ -15,14 +15,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Category filter buttons (Packages, Hotels & Activities) + ?filter= URL param support
+  // Category filter buttons (supports space-separated multi-tags like "dubai parks")
   const filterBtns = document.querySelectorAll(".filter-btn");
   const filterItems = document.querySelectorAll("[data-category]");
   function applyFilter(cat) {
     filterBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-filter") === cat));
     filterItems.forEach((item) => {
-      const itemCat = item.getAttribute("data-category");
-      item.style.display = cat === "all" || itemCat === cat ? "" : "none";
+      const cats = (item.getAttribute("data-category") || "").toLowerCase().split(/\s+/).filter(Boolean);
+      item.style.display = cat === "all" || cats.includes(cat.toLowerCase()) ? "" : "none";
     });
   }
   if (filterBtns.length && filterItems.length) {
@@ -31,17 +31,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const urlFilter = new URLSearchParams(window.location.search).get("filter");
     if (urlFilter) applyFilter(urlFilter);
-  }
-
-  // Contact / Inquiry Form feedback
-  const inquiryForm = document.getElementById("inquiryForm");
-  const formStatus = document.getElementById("formStatus");
-  if (inquiryForm && formStatus) {
-    inquiryForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      formStatus.textContent = "Thank you! Our Dubai & Abu Dhabi travel concierge will contact you shortly.";
-      formStatus.style.color = "#5A2D9C";
-      inquiryForm.reset();
-    });
   }
 });

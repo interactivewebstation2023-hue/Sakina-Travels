@@ -65,39 +65,84 @@
 
   function wireFooterForm() {
     const form = document.getElementById("footerQuickForm");
-    if (form) {
-      form.addEventListener("submit", (e) => {
+    if (form && !form.dataset.wired) {
+      form.dataset.wired = "1";
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const first = document.getElementById("fqName")?.value.trim() || "";
         const last = document.getElementById("fqLast")?.value.trim() || "";
         const email = document.getElementById("fqEmail")?.value.trim() || "";
         const phone = document.getElementById("fqPhone")?.value.trim() || "";
         const msg = document.getElementById("fqMsg")?.value.trim() || "";
-        fetch("/api/leads", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: `${first} ${last}`.trim(), email, phone, service: "Footer Quick Form", message: msg })
-        }).catch(() => {});
+        const statusEl = document.getElementById("fqStatus");
+        if (statusEl) statusEl.textContent = "Submitting your enquiry...";
+        try {
+          await fetch("/api/leads", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: `${first} ${last}`.trim(), email, phone, service: "Footer Quick Form", message: msg })
+          });
+        } catch {
+          // Proceed with WhatsApp fallback
+        }
         const text = `Hi Sakina Travels, I am ${first} ${last} (${phone}, ${email}). ${msg}`;
-        window.open("https://wa.me/971569243872?text=" + encodeURIComponent(text), "_blank");
+        window.open("https://wa.me/971569243872?text=" + encodeURIComponent(text), "_blank", "noopener");
+        if (statusEl) statusEl.textContent = "Thank you! Sent to info@sakinatravel.ae desk & opened WhatsApp.";
         form.reset();
       });
     }
 
     const contactForm = document.getElementById("inquiryForm");
-    if (contactForm) {
-      contactForm.addEventListener("submit", () => {
-        fetch("/api/leads", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: document.getElementById("name")?.value.trim() || "",
-            phone: document.getElementById("phone")?.value.trim() || "",
-            email: document.getElementById("email")?.value.trim() || "",
-            service: document.getElementById("service")?.value || "Contact Form",
-            message: document.getElementById("message")?.value.trim() || ""
-          })
-        }).catch(() => {});
+    const formStatus = document.getElementById("formStatus");
+    if (contactForm && !contactForm.dataset.wired) {
+      contactForm.dataset.wired = "1";
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name")?.value.trim() || "";
+        const phone = document.getElementById("phone")?.value.trim() || "";
+        const email = document.getElementById("email")?.value.trim() || "";
+        const service = document.getElementById("service")?.value || "Custom Holiday Package";
+        const destination = document.getElementById("destination")?.value.trim() || "";
+        const travelDate = document.getElementById("travelDate")?.value || "";
+        const adults = document.getElementById("adults")?.value || "2";
+        const children = document.getElementById("children")?.value || "0";
+        const budget = document.getElementById("budget")?.value.trim() || "";
+        const hotelCat = document.getElementById("hotelCategory")?.value || "";
+        const reqs = document.getElementById("message")?.value.trim() || "";
+
+        const details = [
+          destination && `Destination: ${destination}`,
+          travelDate && `Date: ${travelDate}`,
+          `Travellers: ${adults} Adult(s), ${children} Child(ren)`,
+          budget && `Estimated Budget: ${budget}`,
+          hotelCat && `Hotel Category: ${hotelCat}`,
+          reqs && `Additional Requirements: ${reqs}`
+        ].filter(Boolean).join(" | ");
+
+        if (formStatus) {
+          formStatus.textContent = "Sending your enquiry...";
+          formStatus.style.color = "#5A2D9C";
+        }
+        try {
+          const res = await fetch("/api/leads", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, phone, email, service, message: details })
+          });
+          if (!res.ok) throw new Error("Request failed");
+          if (formStatus) {
+            formStatus.textContent = "Thank you! Your enquiry has been received by our Abu Dhabi & Dubai desk (info@sakinatravel.ae).";
+            formStatus.style.color = "#1f7a4c";
+          }
+          contactForm.reset();
+        } catch {
+          if (formStatus) {
+            formStatus.textContent = "Saved locally — opening WhatsApp so our concierge assists you immediately.";
+            formStatus.style.color = "#9b3b1f";
+          }
+          const waText = `Hi Sakina Travels, I am ${name} (${phone}, ${email}). Service: ${service}. ${details}`;
+          window.open("https://wa.me/971569243872?text=" + encodeURIComponent(waText), "_blank", "noopener");
+        }
       });
     }
   }

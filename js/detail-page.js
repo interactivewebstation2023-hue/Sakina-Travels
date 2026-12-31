@@ -36,12 +36,23 @@ document.addEventListener("DOMContentLoaded", () => {
   updateTotal();
 
   if (form) {
+    // Auto-inject "Additional Requirements / Comments" field if not already present in the form
+    if (!form.querySelector('#bookNotes')) {
+      const totalRow = form.querySelector('.booking-total');
+      if (totalRow) {
+        const notesLabel = document.createElement('label');
+        notesLabel.innerHTML = 'Additional Requirements / Comments<textarea id="bookNotes" name="additionalRequirements" rows="2" placeholder="Preferred flights, hotels, pickup location or special requests..." toolparamdescription="Additional requirements, preferences, or special requests." style="margin-top:4px;resize:vertical;"></textarea>';
+        form.insertBefore(notesLabel, totalRow);
+      }
+    }
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("bookName")?.value.trim() || "Guest";
       const date = dateInput?.value || "Flexible";
       const adults = getCount(adultsInput);
       const children = getCount(childrenInput);
+      const notes = document.getElementById("bookNotes")?.value.trim() || "";
 
       if (adults < 1) {
         if (msgEl) msgEl.textContent = "Please include at least 1 adult traveller.";
@@ -49,8 +60,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const priceNote = unitPrice > 0 ? `Estimated Total: ${totalEl?.textContent}` : "Requesting Option Price";
-      const text = `Hi Sakina Travels, I am ${name}. I'd like to book "${itemTitle}" on ${date} for ${adults} adult(s) and ${children} child(ren). ${priceNote}.`;
-      window.open("https://wa.me/971569243872?text=" + encodeURIComponent(text), "_blank");
+      const notesPart = notes ? ` Notes: ${notes}.` : "";
+      const summary = `${itemTitle} on ${date} for ${adults} adult(s) and ${children} child(ren). ${priceNote}.${notesPart}`;
+
+      fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, service: itemTitle, message: summary })
+      }).catch(() => {});
+
+      const text = `Hi Sakina Travels, I am ${name}. I'd like to book "${itemTitle}" on ${date} for ${adults} adult(s) and ${children} child(ren). ${priceNote}.${notesPart}`;
+      window.open("https://wa.me/971569243872?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   }
 

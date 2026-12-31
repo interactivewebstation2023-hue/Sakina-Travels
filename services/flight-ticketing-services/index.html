@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Flight Ticketing Services — Sakina Travels</title>
-  <meta name="description" content="End-to-end travel care from Sakina Travel LLC, Abu Dhabi &amp; Dubai." />
-  <meta name="keywords" content="Sakina Travels, Dubai travel agency, Abu Dhabi travel agency, UAE holiday packages, halal-friendly travel, Dubai activities, visa assistance UAE" />
+  <meta name="description" content="Worldwide flight ticketing from Abu Dhabi &amp; Dubai across Etihad Airways, Emirates, Qatar Airways, IndiGo, Air Arabia, flydubai, Turkish Airlines &amp; British Airways." />
+  <meta name="keywords" content="Sakina Travels, flight ticketing Abu Dhabi, Dubai flight booking, Etihad Airways, Emirates, Qatar Airways, IndiGo, Air Arabia, flydubai" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.sakinatravel.ae/services/flight-ticketing-services/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
@@ -13,76 +13,403 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sakina Travels" />
   <meta property="og:title" content="Flight Ticketing Services — Sakina Travels" />
-  <meta property="og:description" content="End-to-end travel care from Sakina Travel LLC, Abu Dhabi &amp; Dubai." />
+  <meta property="og:description" content="Book global Economy, Business &amp; First Class flights from UAE with Etihad, Emirates, Qatar Airways, IndiGo, Air Arabia &amp; partner airlines." />
   <meta property="og:url" content="https://www.sakinatravel.ae/services/flight-ticketing-services/" />
-  <meta property="og:image" content="https://www.sakinatravel.ae/assets/logo-icon.webp" />
+  <meta property="og:image" content="https://www.sakinatravel.ae/assets/activities/dubai-helicopter-services-by-heli-dubai.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Flight Ticketing Services — Sakina Travels" />
-  <meta name="twitter:description" content="End-to-end travel care from Sakina Travel LLC, Abu Dhabi &amp; Dubai." />
-  <meta name="twitter:image" content="https://www.sakinatravel.ae/assets/logo-icon.webp" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae", "logo": "https://www.sakinatravel.ae/assets/logo-icon.webp", "image": "https://www.sakinatravel.ae/assets/logo-icon.webp", "description": "End-to-end travel care from Sakina Travel LLC, Abu Dhabi & Dubai.", "telephone": ["+971569243872", "+971503871220"], "email": "info@sakinatravel.ae", "address": {"@type": "PostalAddress", "streetAddress": "F9RM+G5J", "addressLocality": "Abu Dhabi", "addressCountry": "AE"}}</script>
+  <meta name="twitter:description" content="Dedicated flight ticketing desk in Abu Dhabi &amp; Dubai with global airline partners." />
+  <meta name="twitter:image" content="https://www.sakinatravel.ae/assets/activities/dubai-helicopter-services-by-heli-dubai.webp" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Sakina Travel LLC", "url": "https://www.sakinatravel.ae", "logo": "https://www.sakinatravel.ae/assets/logo-icon.webp", "image": "https://www.sakinatravel.ae/assets/logo-icon.webp", "description": "Worldwide flight ticketing services from Abu Dhabi & Dubai.", "telephone": ["+971569243872", "+971543768869"], "email": "info@sakinatravel.ae", "address": {"@type": "PostalAddress", "streetAddress": "Office No. 848, 8th Floor, Freej Al Qbeesat, Al Danah", "addressLocality": "Abu Dhabi", "postalCode": "22204", "addressCountry": "AE"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .airline-partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 12px;
+    }
+    .airline-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 82px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid rgba(90, 45, 156, 0.14);
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(38, 17, 71, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .airline-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold, #c59b5f);
+    }
+    .airline-tile svg {
+      width: 100%;
+      max-width: 160px;
+      height: 44px;
+      display: block;
+    }
+    .airline-note {
+      font-size: 0.78rem;
+      color: var(--ink-soft, #5a4b73);
+      margin-bottom: 32px;
+    }
+    .flight-form-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fbf8ff 100%);
+      border: 1px solid rgba(90, 45, 156, 0.16);
+      border-radius: 24px;
+      padding: clamp(22px, 3vw, 34px);
+      box-shadow: 0 22px 54px rgba(38, 17, 71, 0.08);
+    }
+    .trip-type-tabs {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .trip-type-pill {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(90, 45, 156, 0.2);
+      background: #ffffff;
+      color: var(--brand-deep, #261147);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .trip-type-pill input {
+      accent-color: #5a2d9c;
+      margin: 0;
+    }
+    .trip-type-pill.is-active {
+      background: linear-gradient(135deg, #261147, #5a2d9c);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .flight-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .airline-partners-grid { grid-template-columns: repeat(2, 1fr); }
+      .flight-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <div id="global-header"></div>
 
-<section class="detail-hero">
-  <img src="/assets/activities/dubai-helicopter-services-by-heli-dubai.webp" alt="Flight Ticketing Services" class="detail-hero-bg"  decoding="async" />
-  <div class="container">
-    <div class="breadcrumb"><a href="/">Home</a> / <a href="/services/">Our Services</a> / <span>Service</span></div>
-    <h1>Flight Ticketing Services</h1>
-    <p>End-to-end travel care from Sakina Travel LLC, Abu Dhabi &amp; Dubai.</p>
-  </div>
-  <svg class="detail-hero-wave" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#1b0b38" opacity="0.55" d="M0,180 L0,115 Q280,55 580,105 T1200,80 L1200,180 Z"/>
-    <path fill="#c59b5f" opacity="0.45" d="M0,155 Q340,105 680,145 T1200,120 L1200,180 L0,180 Z"/>
-    <path fill="#ffffff" d="M0,165 Q400,120 780,162 T1200,148 L1200,180 L0,180 Z"/>
-  </svg>
-</section>
+  <section class="detail-hero">
+    <img src="/assets/activities/dubai-helicopter-services-by-heli-dubai.webp" alt="Flight Ticketing Services — Dubai &amp; Abu Dhabi" class="detail-hero-bg" decoding="async" />
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/services/">Our Services</a> / <span>Flight Ticketing</span></div>
+      <h1>Flight Ticketing Services</h1>
+      <p>Global Economy, Business &amp; First Class fares booked from Abu Dhabi &amp; Dubai with 24/7 schedule support.</p>
+    </div>
+    <svg class="detail-hero-wave" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#1b0b38" opacity="0.55" d="M0,180 L0,115 Q280,55 580,105 T1200,80 L1200,180 Z"/>
+      <path fill="#c59b5f" opacity="0.45" d="M0,155 Q340,105 680,145 T1200,120 L1200,180 L0,180 Z"/>
+      <path fill="#ffffff" d="M0,165 Q400,120 780,162 T1200,148 L1200,180 L0,180 Z"/>
+    </svg>
+  </section>
 
-<main class="container detail-grid-wrap">
-  <div class="detail-main">
-    <h2>Your Experience, Step by Step</h2>
-    <ol class="route-timeline" id="routeTimeline">
-      <span class="route-line-fill" id="routeLine"></span>
-      <li><b>1</b><h3>Highlight 01</h3><p>Flight &amp; Ticketing Services - Sakina Travel Menu Home</p></li>
-      <li><b>2</b><h3>Highlight 02</h3><p>Our Services Flight &amp; Ticketing Services</p></li>
-      <li><b>3</b><h3>Highlight 03</h3><p>Luxury Travel &amp; Concierge Services</p></li>
-      <li><b>4</b><h3>Highlight 04</h3><p>Hotel &amp; Accommodation Booking</p></li>
-      <li><b>5</b><h3>Highlight 05</h3><p>Experiential &amp; Adventure Activities</p></li>
-      <li><b>6</b><h3>Highlight 06</h3><p>Visa &amp; Travel Documentation</p></li>
-    </ol>
+  <main class="container detail-grid-wrap">
+    <div class="detail-main">
+      <h2>Major Airline Partners</h2>
+      <p style="color:var(--ink-soft);margin-bottom:10px;">We issue instant e-tickets and multi-city itineraries across leading UAE, Middle East, South Asia, and European carriers.</p>
 
-    <h2>What’s Included</h2>
-    <ul class="inclusion-chips">
-      <li>Dedicated UAE Specialist</li><li>Transparent Pricing</li><li>24/7 Concierge</li><li>Halal-Friendly Options</li>
-    </ul>
-
-    <h2>Location</h2>
-    <iframe class="detail-map" title="Map of Abu Dhabi, UAE" loading="lazy" src="https://maps.google.com/maps?q=Abu Dhabi, UAE&z=11&output=embed"></iframe>
-  </div>
-
-  <aside class="booking-arch" id="book">
-    <div class="booking-price">Custom Quote<small>Instant UAE Concierge Booking</small></div>
-    <form id="bookingForm" toolname="book_services_flight_ticketing_services" tooldescription="Request a booking or custom quote for Flight Ticketing Services with Sakina Travels." data-price="0.0" data-title="Flight Ticketing Services">
-      <label>Your name<input id="bookName" type="text" required placeholder="Full name"  name="fullName" toolparamdescription="Full name of the lead traveller."/></label>
-      <label>Travel date<input id="bookDate" type="date" required  name="travelDate" toolparamdescription="Preferred travel or activity date (YYYY-MM-DD)."/></label>
-      <div class="booking-two">
-        <label>Adults<input id="bookAdults" type="number" min="1" value="2"  name="adults" toolparamdescription="Number of adult travellers (1 or more)."/></label>
-        <label>Children<input id="bookChildren" type="number" min="0" value="0"  name="children" toolparamdescription="Number of child travellers (0 or more)."/></label>
+      <div class="airline-partners-grid" aria-label="Featured Airline Partners">
+        <!-- Etihad Airways -->
+        <div class="airline-tile" title="Etihad Airways">
+          <svg viewBox="0 0 180 56" role="img" aria-label="Etihad Airways">
+            <text x="90" y="18" text-anchor="middle" font-family="serif" font-size="13" fill="#B68B2E" font-weight="700">الاتحاد</text>
+            <text x="90" y="36" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="18" fill="#B68B2E" font-weight="700" letter-spacing="3">ETIHAD</text>
+            <text x="90" y="49" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" fill="#8D6E26" font-weight="700" letter-spacing="3.5">AIRWAYS</text>
+          </svg>
+        </div>
+        <!-- Emirates -->
+        <div class="airline-tile" title="Emirates">
+          <svg viewBox="0 0 180 56" role="img" aria-label="Emirates">
+            <rect x="18" y="16" width="24" height="24" rx="4" fill="#D71921" />
+            <text x="30" y="32" text-anchor="middle" font-family="serif" font-size="11" fill="#ffffff" font-weight="700">الإمارات</text>
+            <text x="108" y="35" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="22" fill="#D71921" font-weight="700">Emirates</text>
+          </svg>
+        </div>
+        <!-- Qatar Airways -->
+        <div class="airline-tile" title="Qatar Airways">
+          <svg viewBox="0 0 180 56" role="img" aria-label="Qatar Airways">
+            <text x="72" y="33" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="21" fill="#5C0632" font-weight="700" letter-spacing="1">QATAR</text>
+            <text x="72" y="44" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" fill="#5C0632" font-weight="700" letter-spacing="2">AIRWAYS</text>
+            <circle cx="144" cy="28" r="14" fill="#5C0632" />
+            <path d="M137 32 Q144 18 152 24 Q146 28 148 36 Z" fill="#ffffff" />
+          </svg>
+        </div>
+        <!-- IndiGo -->
+        <div class="airline-tile" title="IndiGo">
+          <svg viewBox="0 0 180 56" role="img" aria-label="IndiGo">
+            <text x="64" y="35" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" fill="#001B94" font-weight="800" letter-spacing="-0.5">IndiGo</text>
+            <g fill="#001B94">
+              <circle cx="122" cy="28" r="2.2"/><circle cx="129" cy="28" r="2.2"/><circle cx="136" cy="28" r="2.2"/><circle cx="143" cy="28" r="2.2"/>
+              <circle cx="136" cy="21" r="2.2"/><circle cx="142" cy="16" r="2.2"/><circle cx="136" cy="35" r="2.2"/><circle cx="142" cy="40" r="2.2"/>
+            </g>
+          </svg>
+        </div>
+        <!-- Air Arabia -->
+        <div class="airline-tile" title="Air Arabia">
+          <svg viewBox="0 0 180 56" role="img" aria-label="Air Arabia">
+            <text x="90" y="29" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" fill="#E30613" font-weight="800">AirArabia</text>
+            <text x="90" y="45" text-anchor="middle" font-family="serif" font-size="13" fill="#E30613" font-weight="700">العربية للطيران</text>
+          </svg>
+        </div>
+        <!-- flydubai -->
+        <div class="airline-tile" title="flydubai">
+          <svg viewBox="0 0 180 56" role="img" aria-label="flydubai">
+            <text x="90" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="800">
+              <tspan fill="#F47920">fly</tspan><tspan fill="#006EB6">dubai</tspan><tspan fill="#F47920">•</tspan>
+            </text>
+          </svg>
+        </div>
+        <!-- Turkish Airlines -->
+        <div class="airline-tile" title="Turkish Airlines">
+          <svg viewBox="0 0 180 56" role="img" aria-label="Turkish Airlines">
+            <circle cx="34" cy="28" r="14" fill="#C8102E" />
+            <path d="M27 33 Q33 21 43 24 Q35 28 38 36 Z" fill="#ffffff" />
+            <text x="112" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" fill="#232B38" font-weight="800" letter-spacing="1">TURKISH</text>
+            <text x="112" y="41" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#232B38" font-weight="700" letter-spacing="1">AIRLINES</text>
+          </svg>
+        </div>
+        <!-- British Airways -->
+        <div class="airline-tile" title="British Airways">
+          <svg viewBox="0 0 180 56" role="img" aria-label="British Airways">
+            <text x="80" y="34" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="14" fill="#075AAA" font-weight="700" letter-spacing="1">BRITISH AIRWAYS</text>
+            <path d="M148 25 Q162 20 170 23 Q158 31 146 28 Z" fill="#EB2226" />
+          </svg>
+        </div>
       </div>
-      <div class="booking-total"><span>Total</span><strong id="bookTotal"></strong></div>
-      <button type="submit" class="booking-btn">Send enquiry on WhatsApp</button>
-      <p class="booking-msg" id="bookMsg" role="alert"></p>
-    </form>
-  </aside>
-</main>
+      <p class="airline-note">* Airline trademarks and brand names belong to their respective carriers and are displayed solely to represent bookable flight routes.</p>
+
+      <!-- DEDICATED FLIGHT ENQUIRY FORM -->
+      <section class="flight-form-card" id="flight-enquiry" aria-labelledby="flightFormHeading">
+        <span class="section-eyebrow">DIRECT AIRLINE DESK</span>
+        <h2 id="flightFormHeading" style="margin-top:4px;margin-bottom:6px;">Dedicated Flight Enquiry Form</h2>
+        <p style="color:var(--ink-soft);margin-bottom:18px;">Compare one-way, return, or multi-city fares directly with our Abu Dhabi &amp; Dubai ticketing specialists.</p>
+
+        <form id="flightEnquiryForm" class="contact-form" style="padding:0;border:0;background:transparent;box-shadow:none;" toolname="request_flight_quote" tooldescription="Request a custom flight ticket quote from Sakina Travels across One-Way, Return, or Multi-City routes.">
+          <div class="trip-type-tabs" role="radiogroup" aria-label="Trip Type">
+            <label class="trip-type-pill is-active"><input type="radio" name="tripType" value="Return" checked toolparamdescription="Trip type: Return, One-Way, or Multi-City." /> Return</label>
+            <label class="trip-type-pill"><input type="radio" name="tripType" value="One-Way" toolparamdescription="Trip type: Return, One-Way, or Multi-City." /> One-Way</label>
+            <label class="trip-type-pill"><input type="radio" name="tripType" value="Multi-City" toolparamdescription="Trip type: Return, One-Way, or Multi-City." /> Multi-City</label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="flDep">Departure Airport</label>
+              <input id="flDep" name="departureAirport" type="text" required placeholder="e.g. AUH Abu Dhabi or DXB Dubai" toolparamdescription="Departure city or IATA airport code." />
+            </div>
+            <div class="form-field">
+              <label for="flArr">Arrival Airport</label>
+              <input id="flArr" name="arrivalAirport" type="text" required placeholder="e.g. LHR London, HND Tokyo, BKK Bangkok" toolparamdescription="Arrival city or IATA airport code." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="flOutDate">Travel Date</label>
+              <input id="flOutDate" name="travelDate" type="date" required toolparamdescription="Outbound departure date (YYYY-MM-DD)." />
+            </div>
+            <div class="form-field" id="flReturnWrap">
+              <label for="flRetDate">Return Date</label>
+              <input id="flRetDate" name="returnDate" type="date" toolparamdescription="Return flight date (YYYY-MM-DD)." />
+            </div>
+          </div>
+
+          <div class="flight-grid-3">
+            <div class="form-field">
+              <label for="flAdults">Adults (12+ yrs)</label>
+              <input id="flAdults" name="adults" type="number" min="1" value="1" required toolparamdescription="Number of adult passengers." />
+            </div>
+            <div class="form-field">
+              <label for="flChildren">Children (2–11 yrs)</label>
+              <input id="flChildren" name="children" type="number" min="0" value="0" toolparamdescription="Number of child passengers." />
+            </div>
+            <div class="form-field">
+              <label for="flInfants">Infants (&lt;2 yrs)</label>
+              <input id="flInfants" name="infants" type="number" min="0" value="0" toolparamdescription="Number of infant passengers." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="flCabin">Cabin Class</label>
+              <select id="flCabin" name="cabinClass" toolparamdescription="Preferred cabin class.">
+                <option>Economy</option>
+                <option>Premium Economy</option>
+                <option>Business Class</option>
+                <option>First Class</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="flAirline">Preferred Airline</label>
+              <select id="flAirline" name="preferredAirline" toolparamdescription="Preferred airline carrier.">
+                <option>Any Best-Fare Airline</option>
+                <option>Etihad Airways</option>
+                <option>Emirates</option>
+                <option>Qatar Airways</option>
+                <option>IndiGo</option>
+                <option>Air Arabia</option>
+                <option>flydubai</option>
+                <option>Turkish Airlines</option>
+                <option>British Airways</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flight-grid-3">
+            <div class="form-field">
+              <label for="flName">Full Name</label>
+              <input id="flName" name="fullName" type="text" required placeholder="Passenger / lead name" toolparamdescription="Full name of the traveller." />
+            </div>
+            <div class="form-field">
+              <label for="flPhone">Mobile / WhatsApp</label>
+              <input id="flPhone" name="phone" type="tel" required placeholder="+971 5X XXX XXXX" toolparamdescription="Phone or WhatsApp number." />
+            </div>
+            <div class="form-field">
+              <label for="flEmail">Email Address</label>
+              <input id="flEmail" name="email" type="email" required placeholder="you@example.com" toolparamdescription="Email address for receiving flight quotes." />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="flNotes">Additional Requirements / Comments</label>
+            <textarea id="flNotes" name="additionalRequirements" rows="3" placeholder="Mention extra baggage, wheelchair assistance, halal meals, multi-city stops, or flexible dates..." toolparamdescription="Additional requirements, multi-city legs, baggage, meal, or seat preferences."></textarea>
+          </div>
+
+          <button type="submit" class="btn-call" style="width:100%;justify-content:center;border:0;cursor:pointer;padding:15px 24px;font-size:0.95rem;">Request Flight Quote →</button>
+          <p id="flightStatus" style="margin:8px 0 0;font-size:0.9rem;font-weight:600;"></p>
+        </form>
+      </section>
+
+      <h2 style="margin-top:36px;">What’s Included With Our Ticketing Desk</h2>
+      <ul class="inclusion-chips">
+        <li>Multi-Airline Fare Comparison</li>
+        <li>24/7 Date Changes &amp; Rebooking</li>
+        <li>Halal Meal &amp; Seat Selection</li>
+        <li>Group &amp; Corporate Fares</li>
+      </ul>
+
+      <h2>Office Location</h2>
+      <iframe class="detail-map" title="Map of Freej Al Qbeesat, Al Danah, Abu Dhabi" loading="lazy" src="https://maps.google.com/maps?q=Freej+Al+Qbeesat,+Al+Danah,+Abu+Dhabi,+22204,+United+Arab+Emirates&z=14&output=embed"></iframe>
+    </div>
+
+    <aside class="booking-arch" id="book">
+      <div class="booking-price">Custom Quote<small>Instant UAE Concierge Ticketing</small></div>
+      <form id="bookingForm" toolname="book_services_flight_ticketing_services" tooldescription="Quickly request a flight booking or custom quote with Sakina Travels." data-price="0.0" data-title="Flight Ticketing Services">
+        <label>Your name<input id="bookName" type="text" required placeholder="Full name" name="fullName" toolparamdescription="Full name of the lead traveller."/></label>
+        <label>Travel date<input id="bookDate" type="date" required name="travelDate" toolparamdescription="Preferred travel date (YYYY-MM-DD)."/></label>
+        <div class="booking-two">
+          <label>Adults<input id="bookAdults" type="number" min="1" value="2" name="adults" toolparamdescription="Number of adult travellers (1 or more)."/></label>
+          <label>Children<input id="bookChildren" type="number" min="0" value="0" name="children" toolparamdescription="Number of child travellers (0 or more)."/></label>
+        </div>
+        <div class="booking-total"><span>Total</span><strong id="bookTotal">Custom Quote</strong></div>
+        <button type="submit" class="booking-btn">Send enquiry on WhatsApp</button>
+        <p class="booking-msg" id="bookMsg" role="alert"></p>
+      </form>
+    </aside>
+  </main>
+
   <div id="global-footer"></div>
   <script src="/js/subpage.js"></script>
   <script src="/js/detail-page.js"></script>
   <script src="/js/layout.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('flightEnquiryForm');
+      const pills = document.querySelectorAll('.trip-type-pill');
+      const retWrap = document.getElementById('flReturnWrap');
+      const retInput = document.getElementById('flRetDate');
+      const statusEl = document.getElementById('flightStatus');
+      const outInput = document.getElementById('flOutDate');
+      if (outInput) {
+        const now = new Date();
+        outInput.min = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      }
+      pills.forEach((pill) => {
+        const radio = pill.querySelector('input[type="radio"]');
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          if (radio && retWrap && retInput) {
+            const isOneWay = radio.value === 'One-Way';
+            retWrap.style.opacity = isOneWay ? '0.45' : '1';
+            retInput.disabled = isOneWay;
+            if (isOneWay) retInput.value = '';
+          }
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const tripType = form.querySelector('input[name="tripType"]:checked')?.value || 'Return';
+          const dep = document.getElementById('flDep')?.value.trim() || '';
+          const arr = document.getElementById('flArr')?.value.trim() || '';
+          const outDate = document.getElementById('flOutDate')?.value || '';
+          const retDate = document.getElementById('flRetDate')?.value || '';
+          const adults = document.getElementById('flAdults')?.value || '1';
+          const children = document.getElementById('flChildren')?.value || '0';
+          const infants = document.getElementById('flInfants')?.value || '0';
+          const cabin = document.getElementById('flCabin')?.value || 'Economy';
+          const airline = document.getElementById('flAirline')?.value || 'Any Best-Fare Airline';
+          const name = document.getElementById('flName')?.value.trim() || '';
+          const phone = document.getElementById('flPhone')?.value.trim() || '';
+          const email = document.getElementById('flEmail')?.value.trim() || '';
+          const notes = document.getElementById('flNotes')?.value.trim() || '';
+
+          const summary = [
+            `Trip: ${tripType}`,
+            `Route: ${dep} -> ${arr}`,
+            `Outbound: ${outDate}${retDate ? ` | Return: ${retDate}` : ''}`,
+            `Passengers: ${adults} Adult(s), ${children} Child(ren), ${infants} Infant(s)`,
+            `Cabin: ${cabin}`,
+            `Preferred Airline: ${airline}`,
+            notes && `Additional Requirements: ${notes}`
+          ].filter(Boolean).join(' | ');
+
+          if (statusEl) {
+            statusEl.textContent = 'Sending flight quote request...';
+            statusEl.style.color = '#5A2D9C';
+          }
+          try {
+            const res = await fetch('/api/leads', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, phone, email, service: 'Flight Quote Request', message: summary })
+            });
+            if (!res.ok) throw new Error('Request failed');
+            if (statusEl) {
+              statusEl.textContent = 'Flight quote requested! Sent to our ticketing desk (info@sakinatravel.ae) & opening WhatsApp.';
+              statusEl.style.color = '#1f7a4c';
+            }
+          } catch {
+            if (statusEl) {
+              statusEl.textContent = 'Opening WhatsApp to send your flight request immediately.';
+              statusEl.style.color = '#9b3b1f';
+            }
+          }
+          window.open('https://wa.me/971569243872?text=' + encodeURIComponent(`Hi Sakina Travels, I need a Flight Quote (${name}, ${phone}, ${email}): ${summary}`), '_blank', 'noopener');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

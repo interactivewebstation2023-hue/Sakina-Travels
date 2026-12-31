@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initFAQ();
   initPhysicsFAQs();
   initDestinationOvals();
-  initFooterForm();
 
   if (hasGSAP) {
     runLogoRevealPreloader(() => {
@@ -404,9 +403,8 @@ function initDestinationOvals() {
       hero: "/assets/cities/japan.webp",
       link: "/packages/japan-package/",
       slides: [
-        { img: "/assets/cities/japan.webp", title: "Kyoto Crimson Pagoda & Heritage Walk", price: "6-Day Package" },
-        { img: "/assets/dubai-night.webp", title: "Tokyo Neon Districts & Shibuya Crossing", price: "Halal-Friendly" },
-        { img: "/assets/cities/georgia.webp", title: "Mount Fuji Scenic Day Excursion", price: "Guided Tour" }
+        { img: "/assets/cities/japan.webp", title: "Kyoto Crimson Pagoda & Mount Fuji", price: "6-Day Package" },
+        { img: "/assets/services/tour-packages.webp", title: "Tokyo & Kyoto Bullet Train Itinerary", price: "Halal-Friendly" }
       ]
     },
     Thailand: {
@@ -414,35 +412,28 @@ function initDestinationOvals() {
       link: "/packages/thailand-package/",
       slides: [
         { img: "/assets/cities/thailand.webp", title: "Phuket & Phi Phi Limestone Lagoons", price: "8-Day Package" },
-        { img: "/assets/cities/bangkok.webp", title: "Bangkok Wat Arun & Chao Phraya Cruise", price: "6-Day Package" },
-        { img: "/assets/activities/aquaventure-water-park.webp", title: "Island Hopping & Snorkeling Cove", price: "Private Boat" }
+        { img: "/assets/cities/bangkok.webp", title: "Bangkok Wat Arun & Chao Phraya Cruise", price: "6-Day Package" }
       ]
     },
     Georgia: {
       hero: "/assets/cities/georgia.webp",
       link: "/packages/georgia-package/",
       slides: [
-        { img: "/assets/cities/georgia.webp", title: "Tbilisi Old Town & Narikala Fortress", price: "Custom Tour" },
-        { img: "/assets/dubai-editorial-left.webp", title: "Bakuriani & Kazbegi Alpine Cable Car", price: "UAE Departure" },
-        { img: "/assets/cities/baku.webp", title: "Caucasus Mountain Scenic Pass", price: "Private Guide" }
+        { img: "/assets/cities/georgia.webp", title: "Tbilisi Old Town & Bakuriani Alps", price: "Custom Tour" }
       ]
     },
     Azerbaijan: {
       hero: "/assets/cities/baku.webp",
       link: "/packages/baku-package/",
       slides: [
-        { img: "/assets/cities/baku.webp", title: "Baku Flame Towers & Caspian Boulevard", price: "4 Nights" },
-        { img: "/assets/cities/georgia.webp", title: "Icherisheher Old City & Maiden Tower", price: "City Tour" },
-        { img: "/assets/dubai-night.webp", title: "Shahdag Mountain Day Excursion", price: "Halal Dining" }
+        { img: "/assets/cities/baku.webp", title: "Baku Flame Towers & Caspian Boulevard", price: "4 Nights" }
       ]
     },
     USA: {
       hero: "/assets/cities/usa.webp",
       link: "/packages/usa-package/",
       slides: [
-        { img: "/assets/cities/usa.webp", title: "Manhattan Skyline & Brooklyn Bridge", price: "6-Day Tour" },
-        { img: "/assets/dubai-night.webp", title: "Times Square & Broadway Lights", price: "City Explorer" },
-        { img: "/assets/activities/dubai-helicopter-services-by-heli-dubai.webp", title: "Statue of Liberty Harbor Cruise", price: "Included" }
+        { img: "/assets/cities/usa.webp", title: "Manhattan Skyline & Brooklyn Bridge", price: "6-Day Tour" }
       ]
     }
   };

@@ -764,8 +764,7 @@ async function handleRequest(req, res) {
   if ((pathname === "/api/leads" || pathname === "/api/careers/apply") && req.method === "POST") {
     try {
       const body = await readBody(req);
-      const list = readJson(SUBMISSIONS_FILE, []);
-      list.unshift({
+      const entry = {
         id: "SUB-" + Date.now(),
         type: pathname.includes("careers") ? "career" : "lead",
         name: String(body.name || "").slice(0, 120),
@@ -773,11 +772,45 @@ async function handleRequest(req, res) {
         phone: String(body.phone || "").slice(0, 60),
         service: String(body.service || "").slice(0, 120),
         role: String(body.role || "").slice(0, 120),
-        message: String(body.message || "").slice(0, 1500),
+        message: String(body.message || "").slice(0, 2500),
         createdAt: new Date().toISOString()
-      });
+      };
+      const list = readJson(SUBMISSIONS_FILE, []);
+      list.unshift(entry);
       writeJson(SUBMISSIONS_FILE, list);
-      return sendJson(res, 201, { ok: true });
+
+      const targetEmail = process.env.ENQUIRY_EMAIL || "info@sakinatravel.ae";
+      let emailDispatched = false;
+      if (process.env.RESEND_API_KEY && typeof fetch === "function") {
+        try {
+          const mailRes = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              from: process.env.RESEND_FROM || "Sakina Travels Website <onboarding@resend.dev>",
+              to: [targetEmail],
+              reply_to: entry.email || undefined,
+              subject: `[Sakina Travels] New ${entry.service || entry.type} from ${entry.name || "Website Guest"}`,
+              text: [
+                `Reference: ${entry.id}`,
+                `Name: ${entry.name}`,
+                `Email: ${entry.email}`,
+                `Phone / WhatsApp: ${entry.phone}`,
+                `Service / Package: ${entry.service || entry.role}`,
+                `Details / Requirements:\n${entry.message}`,
+                `Submitted At: ${entry.createdAt}`
+              ].join("\n\n")
+            })
+          });
+          emailDispatched = mailRes.ok;
+        } catch {
+          emailDispatched = false;
+        }
+      }
+      return sendJson(res, 201, { ok: true, id: entry.id, targetEmail, emailDispatched });
     } catch (e) {
       return sendJson(res, 400, { error: e.message });
     }

@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="Contact Us — Sakina Travel LLC" />
   <meta name="twitter:description" content="24/7 UAE travel concierge in Abu Dhabi & Dubai." />
   <meta name="twitter:image" content="https://www.sakinatravel.ae/assets/dubai-sunset.webp" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Sakina Travel LLC","url":"https://www.sakinatravel.ae","logo":"https://www.sakinatravel.ae/assets/logo-icon.webp","telephone":["+971569243872","+971503871220"],"email":"info@sakinatravel.ae","address":{"@type":"PostalAddress","streetAddress":"F9RM+G5J","addressLocality":"Abu Dhabi","addressCountry":"AE"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Sakina Travel LLC","url":"https://www.sakinatravel.ae","logo":"https://www.sakinatravel.ae/assets/logo-icon.webp","telephone":["+971569243872","+971543768869"],"email":"info@sakinatravel.ae","address":{"@type":"PostalAddress","streetAddress":"Office No. 848, 8th Floor, Freej Al Qbeesat, Al Danah","addressLocality":"Abu Dhabi","postalCode":"22204","addressCountry":"AE"}}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,9 +52,9 @@
             <span class="ci-label">24/7 UAE Hotline</span>
             <strong>+971 56 924 3872</strong>
           </a>
-          <a href="tel:00971503871220" class="contact-info-pill">
+          <a href="tel:00971543768869" class="contact-info-pill">
             <span class="ci-label">Reservations Desk</span>
-            <strong>+971 50 387 1220</strong>
+            <strong>+971 54 376 8869</strong>
           </a>
           <a href="mailto:info@sakinatravel.ae" class="contact-info-pill">
             <span class="ci-label">Email Concierge</span>
@@ -62,7 +62,7 @@
           </a>
           <div class="contact-info-pill">
             <span class="ci-label">Abu Dhabi Office</span>
-            <strong>F9RM+G5J Abu Dhabi - UAE</strong>
+            <strong>Office No. 848, 8th Floor, Freej Al Qbeesat, Al Danah, Abu Dhabi, 22204, United Arab Emirates</strong>
           </div>
         </div>
       </div>
@@ -71,8 +71,8 @@
       <form class="contact-form contact-3d-form" id="inquiryForm" toolname="submit_contact_inquiry" tooldescription="Send a custom holiday, visa, hotel, or UAE activity inquiry to Sakina Travel LLC in Abu Dhabi.">
         <h2 style="font-family:var(--font-display);font-size:1.85rem;color:var(--brand-deep);">Send an Enquiry</h2>
         <div class="form-row">
-          <div class="form-field"><label for="name">Full Name</label><input id="name" name="fullName" type="text" required placeholder="Your full name" toolparamdescription="Full name of the traveller." /></div>
-          <div class="form-field"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" required placeholder="+971 5X XXX XXXX" toolparamdescription="Phone or WhatsApp number with country code." /></div>
+          <div class="form-field"><label for="name">Full Name</label><input id="name" name="fullName" type="text" required placeholder="Enter your name" toolparamdescription="Full name of the traveller." /></div>
+          <div class="form-field"><label for="phone">Mobile / WhatsApp</label><input id="phone" name="phone" type="tel" required placeholder="+971 5X XXX XXXX" toolparamdescription="Phone or WhatsApp number with country code." /></div>
         </div>
         <div class="form-row">
           <div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required placeholder="you@example.com" toolparamdescription="Email address for receiving the travel quote." /></div>
@@ -80,6 +80,7 @@
             <label for="service">Service / Package</label>
             <select id="service" name="service" toolparamdescription="Type of Sakina Travels service or package requested.">
               <option>Custom Holiday Package</option>
+              <option>Flight Ticket Enquiry</option>
               <option>Visa Assistance &amp; Paperwork</option>
               <option>Dubai &amp; Abu Dhabi Activities</option>
               <option>Luxury Hotel Booking</option>
@@ -88,9 +89,30 @@
             </select>
           </div>
         </div>
-        <div class="form-field"><label for="message">Tell Us About Your Trip</label><textarea id="message" name="message" rows="4" placeholder="Destination, travel dates, number of travellers..." toolparamdescription="Trip destination, preferred travel dates, and number of travellers."></textarea></div>
+        <div class="form-row">
+          <div class="form-field"><label for="destination">Travel Destination</label><input id="destination" name="destination" type="text" placeholder="Country or city (e.g. Dubai, Japan, Georgia)" toolparamdescription="Destination country or city." /></div>
+          <div class="form-field"><label for="travelDate">Travel Date</label><input id="travelDate" name="travelDate" type="date" toolparamdescription="Preferred travel date (YYYY-MM-DD)." /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label for="adults">Adults</label><input id="adults" name="adults" type="number" min="1" value="2" toolparamdescription="Number of adult travellers." /></div>
+          <div class="form-field"><label for="children">Children</label><input id="children" name="children" type="number" min="0" value="0" toolparamdescription="Number of child travellers." /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label for="budget">Estimated Budget (AED)</label><input id="budget" name="budget" type="text" placeholder="Enter budget (e.g. 12,000 AED)" toolparamdescription="Estimated trip budget in AED." /></div>
+          <div class="form-field">
+            <label for="hotelCategory">Hotel Category</label>
+            <select id="hotelCategory" name="hotelCategory" toolparamdescription="Preferred hotel star rating or category.">
+              <option value="">Select category</option>
+              <option>3-Star Value Stay</option>
+              <option>4-Star Deluxe Hotel</option>
+              <option>5-Star Luxury Resort</option>
+              <option>Ultra-Luxury / Boutique Villa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label for="message">Additional Requirements / Comments</label><textarea id="message" name="additionalRequirements" rows="3" placeholder="Tell us about your preferred itinerary, flights, hotels, sightseeing or special requirements." toolparamdescription="Additional requirements, preferred itinerary, flights, hotels, sightseeing, or special requests."></textarea></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <button type="submit" class="btn-call" style="flex:1;justify-content:center;border:0;cursor:pointer;padding:14px 24px;">Send Inquiry</button>
+          <button type="submit" class="btn-call" style="flex:1;justify-content:center;border:0;cursor:pointer;padding:14px 24px;">Send Enquiry →</button>
           <a href="https://wa.me/971569243872" target="_blank" rel="noopener" class="btn-secondary" style="flex:1;justify-content:center;">Chat on WhatsApp →</a>
         </div>
         <p id="formStatus" style="font-size:0.9rem;font-weight:600;"></p>
@@ -104,8 +126,9 @@
       <div class="section-header">
         <span class="section-eyebrow">VISIT US IN ABU DHABI</span>
         <h2 class="section-title">Find Sakina Travel LLC</h2>
+        <p class="section-desc">Office No. 848, 8th Floor, Freej Al Qbeesat, Al Danah, Abu Dhabi, 22204, United Arab Emirates</p>
       </div>
-      <iframe class="detail-map" style="height:380px;" title="Sakina Travel LLC Abu Dhabi Map" loading="lazy" src="https://maps.google.com/maps?q=Abu+Dhabi+UAE&z=11&output=embed"></iframe>
+      <iframe class="detail-map" style="height:380px;" title="Sakina Travel LLC Abu Dhabi Map — Al Danah, Abu Dhabi" loading="lazy" src="https://maps.google.com/maps?q=Freej+Al+Qbeesat,+Al+Danah,+Abu+Dhabi,+22204,+United+Arab+Emirates&z=14&output=embed"></iframe>
     </div>
   </section>
 
