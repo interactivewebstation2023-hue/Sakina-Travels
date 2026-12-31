@@ -1,22 +1,14 @@
 /* =========================================================
    SAKINA TRAVELS — INTERACTIVE INNER BLOG DESIGN SYSTEM
-   - Sunset hero with setting sun, layered dunes & walking camel
-   - Reading progress bar with camel tracker
-   - Wide 1320px layout with sticky TOC + generous article width
-   - Drop-cap lead, sticky-note tips, mid-article Activity/Hotel spotlights
-   - Interactive Pack Your Bag widget + Polaroid Read More Like This
+   Uses EXACT Sakina Travels brand palette & typography:
+   - Fonts: Playfair Display + Plus Jakarta Sans
+   - Colors: #261147, #5A2D9C, #D14D9B, #C59B5F, #E9BE74, #FAF7FC
    ========================================================= */
-:root {
-  --bi-ink: #1b2340;
-  --bi-sun: #ffb53d;
-  --bi-coral: #ff6f61;
-  --bi-sea: #0fa3a3;
-  --bi-cream: #fff8ec;
-}
 
 body.bi-body {
-  background: var(--bi-cream);
-  color: var(--bi-ink);
+  background: var(--bg-soft);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
@@ -27,7 +19,7 @@ body.bi-body {
   left: 0;
   height: 5px;
   width: 0;
-  background: linear-gradient(90deg, var(--bi-sun), var(--bi-coral));
+  background: linear-gradient(90deg, var(--gold-bright), var(--brand-magenta), var(--brand-purple));
   z-index: 1200;
   pointer-events: none;
   transition: width 0.08s linear;
@@ -39,17 +31,17 @@ body.bi-body {
   top: -10px;
   font-size: 22px;
   transform: scaleX(-1);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 2px 4px rgba(38, 17, 71, 0.28));
 }
 
-/* Dramatic Sunset Hero */
+/* Royal Twilight Sunset Hero */
 .bi-body .article-hero {
   position: relative;
   overflow: hidden;
   padding: 138px 20px 150px;
   text-align: center;
-  background: linear-gradient(180deg, #3b2a7a 0%, #e86a8a 58%, #ffc861 100%) !important;
-  color: #fff;
+  background: linear-gradient(180deg, var(--brand-deep) 0%, var(--brand-purple) 50%, var(--brand-magenta) 82%, var(--gold-bright) 100%) !important;
+  color: #ffffff;
 }
 .bi-body .article-hero .container {
   position: relative;
@@ -63,24 +55,16 @@ body.bi-body {
   justify-content: center;
 }
 .bi-body .article-hero .breadcrumb a {
-  color: #ffe3a3;
+  color: var(--gold-bright);
 }
 .bi-body .article-hero h1 {
-  font-family: "Fraunces", "Playfair Display", serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(2.3rem, 5.2vw, 4.4rem) !important;
   line-height: 1.08 !important;
   color: #ffffff !important;
   max-width: 980px;
   margin: 0 auto 18px !important;
-  text-shadow: 0 6px 26px rgba(32, 16, 62, 0.35);
-}
-.bi-body .article-hero h1 .bi-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-.bi-body .article-hero h1 .bi-char {
-  display: inline-block;
-  animation: biDrop 0.85s cubic-bezier(0.3, 1.65, 0.5, 1) backwards;
+  text-shadow: 0 6px 26px rgba(38, 17, 71, 0.4);
 }
 .bi-body .article-meta-bar {
   display: inline-flex;
@@ -89,10 +73,11 @@ body.bi-body {
   align-items: center;
   gap: 8px 12px;
   padding: 8px 18px;
-  border-radius: 999px;
-  background: rgba(27, 22, 56, 0.42);
+  border-radius: var(--radius-pill);
+  background: rgba(38, 17, 71, 0.46);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: #ffffff;
+  font-family: var(--font-sans);
   font-size: 0.92rem;
 }
 .bi-sun {
@@ -100,10 +85,10 @@ body.bi-body {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: #ffe9a8;
+  background: var(--gold-bright);
   left: calc(50% - 110px);
   bottom: 14%;
-  box-shadow: 0 0 95px rgba(255, 233, 168, 0.9);
+  box-shadow: 0 0 95px rgba(233, 190, 116, 0.85);
   pointer-events: none;
   z-index: 1;
 }
@@ -130,14 +115,14 @@ body.bi-body {
   animation: biStep 0.7s ease-in-out infinite alternate;
 }
 
-/* Cover image tucked gracefully below hero wave */
+/* Cover image framed cleanly below hero */
 .bi-body .article-cover-wrap {
   max-width: 1080px;
   margin: 28px auto 0;
   border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 28px 60px -20px rgba(27, 35, 64, 0.42);
-  border: 5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 28px 60px -20px rgba(38, 17, 71, 0.42);
+  border: 5px solid rgba(255, 255, 255, 0.9);
 }
 .bi-body .article-cover-wrap img {
   width: 100%;
@@ -146,7 +131,7 @@ body.bi-body {
   display: block;
 }
 
-/* Wide editorial layout: sticky TOC sidebar + spacious reading column */
+/* Wide editorial layout: sticky TOC sidebar + generous article column */
 .bi-body .article-layout {
   max-width: 1320px !important;
   width: 100%;
@@ -167,21 +152,21 @@ body.bi-body {
   gap: 20px;
 }
 .bi-body .article-toc {
-  background: #ffffff !important;
-  border: 1px solid rgba(27, 35, 64, 0.1) !important;
+  background: var(--bg-white) !important;
+  border: 1px solid var(--border-subtle) !important;
   border-radius: 22px !important;
   padding: 22px 20px !important;
   margin: 0 !important;
-  box-shadow: 0 14px 34px -18px rgba(27, 35, 64, 0.25);
+  box-shadow: var(--shadow-card);
 }
 .bi-body .article-toc-title {
-  font-family: "Fraunces", "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--bi-ink);
+  color: var(--brand-deep);
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 2px dashed rgba(255, 181, 61, 0.55);
+  border-bottom: 2px dashed var(--border-gold);
 }
 .bi-body .article-toc-list {
   list-style: none !important;
@@ -195,31 +180,32 @@ body.bi-body {
   display: block;
   padding: 7px 11px;
   border-radius: 10px;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   line-height: 1.35;
-  color: #464e6b;
+  color: var(--text-secondary);
   font-weight: 500;
   text-decoration: none;
   transition: background 0.2s, color 0.2s, padding-left 0.2s;
 }
 .bi-body .article-toc-list a:hover,
 .bi-body .article-toc-list a.is-active {
-  background: rgba(255, 111, 97, 0.12);
-  color: var(--bi-coral);
+  background: var(--bg-tint);
+  color: var(--brand-magenta);
   font-weight: 700;
   padding-left: 15px;
 }
 .bi-body .sidebar-cta {
   position: static !important;
-  background: linear-gradient(155deg, #27144d 0%, #46217a 100%) !important;
-  color: #fff !important;
+  background: linear-gradient(155deg, var(--brand-deep) 0%, var(--brand-purple) 100%) !important;
+  color: #ffffff !important;
   border-radius: 22px !important;
   padding: 24px 20px !important;
-  box-shadow: 0 18px 36px -16px rgba(39, 20, 77, 0.45);
+  box-shadow: 0 18px 36px -16px rgba(38, 17, 71, 0.45);
 }
 .bi-body .sidebar-cta h3 {
-  color: #ffe3a3 !important;
-  font-family: "Fraunces", "Playfair Display", serif;
+  color: var(--gold-bright) !important;
+  font-family: var(--font-display);
   margin-bottom: 8px;
 }
 .bi-body .sidebar-cta p {
@@ -229,7 +215,7 @@ body.bi-body {
   margin-bottom: 16px;
 }
 .bi-body .sidebar-cta .btn-ghost {
-  color: #fff !important;
+  color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.35) !important;
 }
 
@@ -237,64 +223,64 @@ body.bi-body {
 .bi-body .article-body {
   max-width: 920px !important;
   width: 100%;
-  font-family: "Figtree", "Plus Jakarta Sans", sans-serif;
-  font-size: 1.09rem !important;
+  font-family: var(--font-sans);
+  font-size: 1.08rem !important;
   line-height: 1.8 !important;
-  color: var(--bi-ink);
+  color: var(--text-primary);
 }
 .bi-body .article-lead {
-  font-size: 1.24rem !important;
+  font-size: 1.22rem !important;
   line-height: 1.72 !important;
-  color: #252d4f;
+  color: var(--text-secondary);
   margin-bottom: 28px;
 }
 .bi-body .article-lead::first-letter {
   float: left;
-  font-family: "Fraunces", "Playfair Display", serif;
-  font-size: 5.1rem;
+  font-family: var(--font-display);
+  font-size: 5rem;
   font-weight: 700;
   line-height: 0.86;
-  color: var(--bi-coral);
+  color: var(--brand-magenta);
   padding: 6px 14px 0 0;
 }
 .bi-body .article-body h2 {
-  font-family: "Fraunces", "Playfair Display", serif !important;
-  font-size: clamp(1.75rem, 2.8vw, 2.4rem) !important;
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem) !important;
   line-height: 1.18;
-  color: var(--bi-ink);
+  color: var(--brand-deep);
   margin: 44px 0 14px;
   scroll-margin-top: 105px;
 }
 .bi-body .article-takeaways {
-  background: #ffffff;
-  border-left: 6px solid var(--bi-sun);
+  background: var(--bg-white);
+  border-left: 6px solid var(--gold-warm);
   border-radius: 18px;
   padding: 24px 28px;
   margin: 28px 0 36px;
-  box-shadow: 0 14px 28px -18px rgba(27, 35, 64, 0.25);
+  box-shadow: var(--shadow-card);
 }
 .bi-body .article-takeaways h2 {
   margin-top: 0 !important;
   font-size: 1.45rem !important;
+  color: var(--brand-deep);
 }
-.bi-body .article-pullquote,
-.bi-body .bi-note {
-  background: #ffe27a !important;
-  border: 0 !important;
-  color: var(--bi-ink) !important;
+.bi-body .article-pullquote {
+  background: linear-gradient(135deg, var(--bg-tint) 0%, #fcf4e4 100%) !important;
+  border: 1px solid var(--border-gold) !important;
+  border-left: 6px solid var(--brand-magenta) !important;
+  color: var(--brand-deep) !important;
   padding: 28px 32px !important;
-  border-radius: 6px;
-  transform: rotate(-1.6deg);
-  box-shadow: 0 16px 26px -14px rgba(0, 0, 0, 0.28);
+  border-radius: 14px;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 16px 26px -14px rgba(38, 17, 71, 0.22);
   margin: 42px 0 !important;
-  font-family: "Fraunces", "Playfair Display", serif !important;
-  font-size: clamp(1.25rem, 2.1vw, 1.55rem) !important;
-  line-height: 1.42 !important;
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.22rem, 2vw, 1.5rem) !important;
+  line-height: 1.45 !important;
   transition: transform 0.35s ease;
 }
-.bi-body .article-pullquote:hover,
-.bi-body .bi-note:hover {
-  transform: rotate(0.8deg) scale(1.02);
+.bi-body .article-pullquote:hover {
+  transform: rotate(0.6deg) scale(1.015);
 }
 
 /* Mid-article Activity & Hotel Spotlight Strips */
@@ -303,11 +289,12 @@ body.bi-body {
 }
 .bi-spotlight-label {
   display: inline-block;
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--bi-coral);
+  color: var(--brand-magenta);
   margin-bottom: 10px;
 }
 .bi-spotlight-grid {
@@ -319,18 +306,19 @@ body.bi-body {
   display: flex;
   gap: 14px;
   align-items: center;
-  background: #ffffff;
-  border: 1px solid rgba(27, 35, 64, 0.08);
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
   border-radius: 18px;
   padding: 12px;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 12px 26px -16px rgba(27, 35, 64, 0.28);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 .bi-spotlight:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 36px -16px rgba(27, 35, 64, 0.35);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-hover);
 }
 .bi-spotlight img {
   width: 96px;
@@ -341,41 +329,44 @@ body.bi-body {
 }
 .bi-spotlight-kind {
   display: inline-block;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(15, 163, 163, 0.14);
-  color: #0b7d7d;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tint);
+  color: var(--brand-purple);
   margin-bottom: 4px;
 }
 .bi-spotlight-kind.is-hotel {
-  background: rgba(255, 181, 61, 0.24);
-  color: #8c5a00;
+  background: rgba(233, 190, 116, 0.26);
+  color: #7a5718;
 }
 .bi-spotlight h3 {
-  font-family: "Fraunces", "Playfair Display", serif;
-  font-size: 1rem;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.26;
   margin: 0 0 4px;
-  color: var(--bi-ink);
+  color: var(--brand-deep);
 }
 .bi-spotlight span.bi-spot-meta {
+  font-family: var(--font-sans);
   font-size: 0.82rem;
-  color: #5b627a;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
-/* Interactive Pack Your Bag widget */
+/* Interactive Pack Your Bag widget in Sakina Deep Purple & Gold */
 .bi-bag {
-  background: var(--bi-sea);
-  color: #fff;
-  border-radius: 28px;
+  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-purple) 100%);
+  color: #ffffff;
+  border-radius: 26px;
   padding: 30px 32px;
   margin: 46px 0;
-  box-shadow: 0 20px 42px -18px rgba(15, 163, 163, 0.45);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 20px 42px -18px rgba(38, 17, 71, 0.42);
 }
 .bi-bag-head {
   display: flex;
@@ -384,20 +375,21 @@ body.bi-body {
   margin-bottom: 14px;
 }
 .bi-bag-icon {
-  font-size: 56px;
+  font-size: 52px;
   line-height: 1;
   display: inline-block;
 }
 .bi-bag h3 {
-  font-family: "Fraunces", "Playfair Display", serif;
-  color: #fff;
-  font-size: 1.6rem;
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-size: 1.55rem;
   margin: 0 0 4px;
 }
 .bi-bag p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
 }
 .bi-bag-items {
   display: flex;
@@ -406,20 +398,20 @@ body.bi-body {
   margin-top: 14px;
 }
 .bi-bag button {
-  font-family: inherit;
-  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
   font-weight: 600;
-  border: 2px solid #fff;
+  border: 1.5px solid var(--gold-bright);
   background: transparent;
-  color: #fff;
-  border-radius: 999px;
+  color: #ffffff;
+  border-radius: var(--radius-pill);
   padding: 8px 18px;
   cursor: pointer;
   transition: transform 0.28s cubic-bezier(0.3, 1.7, 0.5, 1), background 0.2s, color 0.2s;
 }
 .bi-bag button[aria-pressed="true"] {
-  background: #fff;
-  color: var(--bi-ink);
+  background: var(--gold-bright);
+  color: var(--brand-deep);
   transform: rotate(-3deg) scale(1.06);
 }
 
@@ -427,12 +419,12 @@ body.bi-body {
 .bi-body .article-next-section {
   margin-top: 52px;
   padding-top: 32px;
-  border-top: 2px dashed rgba(27, 35, 64, 0.14);
+  border-top: 2px dashed var(--border-gold);
 }
 .bi-body .article-next-section h3 {
-  font-family: "Fraunces", "Playfair Display", serif !important;
+  font-family: var(--font-display) !important;
   font-size: 2rem !important;
-  color: var(--bi-ink) !important;
+  color: var(--brand-deep) !important;
   margin-bottom: 22px;
 }
 .bi-body .article-next-grid {
@@ -441,27 +433,33 @@ body.bi-body {
   gap: 28px !important;
 }
 .bi-body .article-next-card {
-  background: #fff !important;
-  border: 0 !important;
-  border-radius: 10px !important;
-  padding: 18px 18px 24px !important;
-  transform: rotate(-2deg);
-  box-shadow: 0 18px 34px -14px rgba(27, 35, 64, 0.28) !important;
-  transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+  background: var(--bg-white) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 14px !important;
+  padding: 20px 20px 24px !important;
+  transform: rotate(-1.8deg);
+  box-shadow: var(--shadow-card) !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease !important;
 }
 .bi-body .article-next-card:nth-child(even) {
-  transform: rotate(2deg);
+  transform: rotate(1.8deg);
 }
 .bi-body .article-next-card:hover {
-  transform: rotate(0deg) scale(1.04);
-  box-shadow: 0 26px 46px -16px rgba(27, 35, 64, 0.36) !important;
+  transform: rotate(0deg) scale(1.03);
+  border-color: var(--border-gold) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+.bi-body .article-next-card span {
+  font-family: var(--font-sans);
+  color: var(--brand-magenta);
+  font-weight: 600;
 }
 .bi-body .article-next-card h4 {
-  font-family: "Fraunces", "Playfair Display", serif;
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
   line-height: 1.28;
   margin-top: 8px;
-  color: var(--bi-ink);
+  color: var(--brand-deep);
 }
 
 .bi-rv {
@@ -480,9 +478,6 @@ body.bi-body {
   z-index: 1300;
 }
 
-@keyframes biDrop {
-  from { opacity: 0; transform: translateY(-70px) rotate(12deg); }
-}
 @keyframes biWalk {
   from { left: -80px; }
   to { left: 104%; }

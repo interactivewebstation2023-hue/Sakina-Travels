@@ -31,9 +31,9 @@
     dune.setAttribute("preserveAspectRatio", "none");
     dune.setAttribute("aria-hidden", "true");
     dune.innerHTML =
-      '<path d="M0 130Q250 0 500 120T1200 80V300H0Z" fill="#c8613b"></path>' +
-      '<path d="M0 220Q330 90 700 200T1200 180V300H0Z" fill="#e99a4b"></path>' +
-      '<path d="M0 280Q400 220 800 270T1200 260V300H0Z" fill="#fff8ec"></path>';
+      '<path d="M0 130Q250 0 500 120T1200 80V300H0Z" fill="#5a2d9c" fill-opacity="0.55"></path>' +
+      '<path d="M0 220Q330 90 700 200T1200 180V300H0Z" fill="#c59b5f" fill-opacity="0.65"></path>' +
+      '<path d="M0 280Q400 220 800 270T1200 260V300H0Z" fill="#faf7fc"></path>';
     hero.appendChild(dune);
 
     const walker = document.createElement("span");
