@@ -26,7 +26,7 @@ import * as THREE from "https://esm.sh/three@0.170.0";
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.34;
 
   const scene = new THREE.Scene();
   const cSunset = new THREE.Color(0x4a1d4f);
@@ -104,9 +104,9 @@ import * as THREE from "https://esm.sh/three@0.170.0";
   duneGroup.add(sunOrb);
   scene.add(duneGroup);
 
-  // ── CHAPTER 2: Museum of the Future Torus + Dubai Frame Arch ──
+  // ── CHAPTER 2: Museum of the Future Torus + Dubai Frame Arch (OPEN RIGHT beside #sec-2) ──
   const futureGroup = new THREE.Group();
-  futureGroup.position.set(2.8, 1.5, -14);
+  futureGroup.position.set(5.4, 1.8, -14);
   const torus = new THREE.Mesh(
     new THREE.TorusGeometry(2.35, 0.52, 20, 64),
     new THREE.MeshPhysicalMaterial({ color: 0xe6e0f0, metalness: 0.92, roughness: 0.16, emissive: 0x6f399e, emissiveIntensity: 0.22 })
@@ -135,9 +135,9 @@ import * as THREE from "https://esm.sh/three@0.170.0";
   futureGroup.add(frameGroup);
   scene.add(futureGroup);
 
-  // ── CHAPTER 3: Sculpted Y-Wing Burj Khalifa Tower ──
+  // ── CHAPTER 3: Sculpted Y-Wing Burj Khalifa Tower (OPEN LEFT beside #sec-3) ──
   const burjGroup = new THREE.Group();
-  burjGroup.position.set(-2.4, -3.5, -24);
+  burjGroup.position.set(-5.2, -3.5, -24);
   for (let i = 0; i < 16; i++) {
     const t = i / 16;
     const th = 0.62 * (1.05 - t * 0.14);

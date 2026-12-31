@@ -133,91 +133,150 @@ body.d3d-page {
   display: block;
 }
 
-/* Main frosted layout */
+/* Open Cinematic Layout — 3D World shines clearly beside every card */
 .d3d-page .section {
   background: transparent !important;
+  padding-top: 8px !important;
 }
 .d3d-page .article-layout {
-  max-width: 1320px !important;
+  max-width: 1380px !important;
   margin: 0 auto;
-  padding: 18px 24px 90px;
-  display: grid !important;
-  grid-template-columns: 280px minmax(0, 1fr) !important;
-  gap: 40px !important;
-  align-items: start;
+  padding: 10px 28px 90px;
+  display: block !important;
 }
 
-/* Sticky Frosted TOC Rail */
+/* Sleek Horizontal Sticky TOC Strip (never blocks the 3D canvas!) */
 .d3d-page .bi-toc-rail {
   position: -webkit-sticky;
   position: sticky;
-  top: 96px;
-  align-self: start;
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
+  top: 78px;
+  z-index: 30;
+  max-height: none;
+  overflow: visible;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
+  margin: 0 auto 48px !important;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(20, 9, 42, 0.56);
+  border: 1px solid rgba(233, 190, 116, 0.36);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.5);
 }
 .d3d-page .article-toc {
-  background: rgba(24, 11, 50, 0.58) !important;
-  border: 1px solid rgba(233, 190, 116, 0.32) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: #fff !important;
-  border-radius: 22px !important;
-  padding: 22px 20px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .d3d-page .article-toc-title {
   color: var(--gold-bright) !important;
-  border-bottom: 1px dashed rgba(233, 190, 116, 0.45) !important;
+  border-bottom: 0 !important;
+  margin: 0 !important;
+  padding: 0 10px 0 0 !important;
+  font-size: 0.9rem !important;
+  white-space: nowrap;
+}
+.d3d-page .article-toc-list {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 4px !important;
 }
 .d3d-page .article-toc-list a {
-  color: rgba(255, 255, 255, 0.84) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  padding: 5px 11px !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap;
 }
 .d3d-page .article-toc-list a:hover,
 .d3d-page .article-toc-list a.is-active {
-  background: rgba(233, 190, 116, 0.16) !important;
+  background: rgba(233, 190, 116, 0.2) !important;
   color: var(--gold-bright) !important;
+  padding-left: 11px !important;
 }
 .d3d-page .sidebar-cta {
-  background: linear-gradient(150deg, rgba(38, 17, 71, 0.78), rgba(90, 45, 156, 0.72)) !important;
-  border: 1px solid rgba(233, 190, 116, 0.4) !important;
-  backdrop-filter: blur(16px);
+  display: none !important;
 }
 
-/* Elevated Frosted Glass Story Chapters over the Live 3D World */
+/* Alternating Editorial Windows so 3D Landmarks are 100% VISIBLE */
 .d3d-page .article-body {
-  max-width: 920px !important;
-  color: rgba(255, 255, 255, 0.92) !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 .d3d-page .article-lead {
-  background: rgba(24, 11, 50, 0.52);
-  border: 1px solid rgba(233, 190, 116, 0.28);
-  backdrop-filter: blur(14px);
+  max-width: 560px;
+  margin: 4vh 0 16vh auto !important;
+  background: rgba(18, 8, 38, 0.44);
+  border: 1px solid rgba(233, 190, 116, 0.34);
+  backdrop-filter: blur(12px);
   padding: 28px 32px;
   border-radius: 24px;
   color: #f8f4ff !important;
-  margin-bottom: 42px;
 }
-.d3d-page .article-lead::first-letter {
-  color: var(--gold-bright) !important;
-}
-.d3d-page .article-takeaways,
-.d3d-page .article-section-block {
-  background: rgba(22, 10, 46, 0.58) !important;
-  border: 1px solid rgba(233, 190, 116, 0.28) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.d3d-page .article-takeaways {
+  max-width: 520px;
+  margin: 0 auto 14vh 0 !important;
+  background: rgba(18, 8, 38, 0.46) !important;
+  border: 1px solid rgba(233, 190, 116, 0.34) !important;
+  backdrop-filter: blur(12px);
   border-radius: 24px;
-  padding: 32px 34px;
-  margin: 42px 0 !important;
-  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.55);
-  transition: transform 0.35s ease, border-color 0.35s ease;
+  padding: 26px 30px;
+}
+.d3d-page .article-section-block {
+  max-width: 520px;
+  background: rgba(18, 8, 38, 0.44) !important;
+  border: 1px solid rgba(233, 190, 116, 0.36) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 28px 32px;
+  margin: 6vh 0 22vh !important;
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.52);
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+/* Odd chapters sit RIGHT (open 3D LEFT), Even chapters sit LEFT (open 3D RIGHT) */
+.d3d-page #sec-1,
+.d3d-page #sec-3 {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+.d3d-page #sec-2,
+.d3d-page #sec-4 {
+  margin-left: 0 !important;
+  margin-right: auto !important;
 }
 .d3d-page .article-section-block:hover {
-  border-color: rgba(233, 190, 116, 0.58) !important;
+  background: rgba(24, 11, 50, 0.62) !important;
+  border-color: rgba(233, 190, 116, 0.65) !important;
   transform: translateY(-4px);
+}
+.d3d-page .bi-spotlight-wrap {
+  max-width: 680px;
+  margin: 0 auto 10vh !important;
+}
+.d3d-page .article-pullquote {
+  max-width: 680px;
+  margin: 4vh auto 10vh !important;
+}
+.d3d-page .bi-bag,
+.d3d-page .article-packages-section,
+.d3d-page .article-next-section {
+  max-width: 980px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100%;
 }
 .d3d-page .article-body h2,
 .d3d-page .article-packages-section h3,
@@ -272,6 +331,20 @@ body.d3d-page {
     grid-template-columns: 1fr !important;
     gap: 24px !important;
   }
+  .d3d-page .article-lead,
+  .d3d-page .article-takeaways,
+  .d3d-page .article-section-block,
+  .d3d-page #sec-1,
+  .d3d-page #sec-2,
+  .d3d-page #sec-3,
+  .d3d-page #sec-4 {
+    max-width: 100% !important;
+    margin: 24px auto !important;
+  }
+  .d3d-page .bi-toc-rail {
+    position: static;
+    border-radius: 20px;
+  }
   .d3d-page .article-cover-wrap {
     margin: 0 auto !important;
     transform: none;
@@ -281,11 +354,6 @@ body.d3d-page {
     bottom: 16px;
     right: 16px;
     min-width: 152px;
-  }
-  .d3d-page .bi-toc-rail {
-    position: static;
-    max-height: none;
-    overflow: visible;
   }
 }
 @media (max-width: 640px) {
